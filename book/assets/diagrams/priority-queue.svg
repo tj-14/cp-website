@@ -19,9 +19,9 @@
       <text x="262" y="24" text-anchor="middle">C</text><text x="262" y="45" text-anchor="middle" fill="#526477">p=4</text>
       <text x="367" y="24" text-anchor="middle">D</text><text x="367" y="45" text-anchor="middle" fill="#526477">p=1</text>
     </g>
-    <path d="M540 114 H650" stroke="#2b5c84" stroke-width="3" marker-end="url(#arrow)" fill="none"/>
-    <text x="595" y="100" font-size="17" text-anchor="middle" fill="#526477">pop top</text>
-    <text x="650" y="122" font-size="24" text-anchor="middle">B</text>
+    <path d="M540 114 H635" stroke="#2b5c84" stroke-width="3" marker-end="url(#arrow)" fill="none"/>
+    <text x="587" y="100" font-size="17" text-anchor="middle" fill="#526477">pop top</text>
+    <text x="658" y="122" font-size="24" text-anchor="middle">B</text>
     <text x="90" y="178" font-size="18" fill="#526477">items are removed by priority, not insertion order</text>
   </g>
 </svg>

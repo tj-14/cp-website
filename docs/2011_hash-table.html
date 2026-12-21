@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="hash table เป็นโครงสร้างข้อมูลสำหรับเก็บคู่ key-value (dictionary) ที่ค้นหา เพิ่ม และลบได้เฉลี่ย O(1)">
+    <meta name="description" content="Array เข้าถึงช่องที่ i ได้ใน O(1) แต่ index ต้องเป็นจำนวนเต็มขนาดเล็ก ถ้าอยากใช้ชื่อคนหรือเลข 13 หลักเป็น index จะทำอย่างไร">
     <meta name="theme-color" content="#253241">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="คู่มือโอลิมปิกคอมพิวเตอร์">
     <meta property="og:locale" content="th_TH">
     <meta property="og:title" content="Hash Table | คู่มือโอลิมปิกคอมพิวเตอร์">
-    <meta property="og:description" content="hash table เป็นโครงสร้างข้อมูลสำหรับเก็บคู่ key-value (dictionary) ที่ค้นหา เพิ่ม และลบได้เฉลี่ย O(1)">
+    <meta property="og:description" content="Array เข้าถึงช่องที่ i ได้ใน O(1) แต่ index ต้องเป็นจำนวนเต็มขนาดเล็ก ถ้าอยากใช้ชื่อคนหรือเลข 13 หลักเป็น index จะทำอย่างไร">
     <meta property="og:url" content="https://tossatree.com/cp-website/2011_hash-table.html">
     <link rel="canonical" href="https://tossatree.com/cp-website/2011_hash-table.html">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,20 +102,25 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="hash-table">Hash Table<a class="heading-anchor" href="#hash-table" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="hash-table">Hash Table<a class="heading-anchor" href="#hash-table" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
-                    <li><a href="#idea">Idea</a></li>
+                    <li><a href="#แนวคิด">แนวคิด</a></li>
                     <li><a href="#polynomial-hashing">Polynomial hashing</a></li>
                     <li><a href="#ตัวอย่างโปรแกรม">ตัวอย่างโปรแกรม</a></li>
                     <li><a href="#collision">Collision</a></li>
@@ -125,57 +130,44 @@
                     <li><a href="#โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)</a></li>
                 </ul>
             </nav>
-<h4 id="idea">Idea<a class="heading-anchor" href="#idea" aria-hidden="true" tabindex="-1">#</a></h4>
-<ul>
-<li><p>hash table เป็นโครงสร้างข้อมูลสำหรับเก็บคู่ key-value (dictionary) ที่ค้นหา
-เพิ่ม และลบได้เฉลี่ย <span class="math inline">O(1)</span></p></li>
-<li><p>ใช้ <strong>hash function</strong> แปลง key เป็น index ของ array
-แล้วเก็บข้อมูลไว้ที่ช่องนั้น</p></li>
-</ul>
+<h2 id="แนวคิด">แนวคิด<a class="heading-anchor" href="#แนวคิด" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Array เข้าถึงช่องที่ <span class="math inline">i</span> ได้ใน <span
+class="math inline">O(1)</span> แต่ index ต้องเป็นจำนวนเต็มขนาดเล็ก
+ถ้าอยากใช้ชื่อคนหรือเลข 13 หลักเป็น index จะทำอย่างไร</p>
+<p><strong>Hash table</strong> แก้ปัญหานี้ด้วย <strong>hash function</strong>
+ซึ่งแปลง key ใด ๆ เป็นหมายเลขช่องของ array แล้วเก็บข้อมูลไว้ที่ช่องนั้น จึงค้นหา เพิ่ม
+และลบคู่ key-value ได้เฉลี่ย <span class="math inline">O(1)</span></p>
 <figure>
-<p><img
+<p><img alt="Hash table แบบ chaining: key ที่ได้ช่องเดียวกันถูกเก็บต่อกันเป็น list"
 src="assets/diagrams/hash-table.svg"
 style="width:88.0%" /></p>
-<figcaption><p>Hash table with chaining. Original diagram for this
-guide.</p></figcaption>
+<figcaption><p>Hash table แบบ chaining: key ที่ได้ช่องเดียวกันถูกเก็บต่อกันเป็น
+list</p></figcaption>
 </figure>
+<p>การหาช่องมีสองขั้นตอน</p>
+<pre><code>hash  = hash_function(key)    // แปลง key เป็นจำนวนเต็ม
+index = hash % array_size     // จำกัดให้อยู่ในช่วง 0 ถึง array_size - 1</code></pre>
+<p>hash function ที่ดีต้องมีสองคุณสมบัติ</p>
 <ul>
-<li><p>หัวใจหลักของการทำ hashing คือการกระจาย entries (key/value pairs)
-ไปไว้ในช่องต่างๆใน array ที่เรากำหนด</p></li>
-<li><p>เมื่อเรามี key แล้วกระบวนการนี้ควรจะคิด index ที่ key
-นี้ควรจะอาศัยอยู่</p></li>
+<li><p><strong>Deterministic</strong>: key เดิมต้องได้ค่าเดิมทุกครั้ง
+ไม่เช่นนั้นจะหาข้อมูลที่เคยเก็บไว้ไม่เจอ (จึงสุ่มค่าใหม่ทุกครั้งที่เรียกไม่ได้)</p></li>
+<li><p><strong>กระจายดี</strong>: key ที่ต่างกันควรกระจายไปทั่วทุกช่อง
+ไม่กองอยู่ไม่กี่ช่อง</p></li>
 </ul>
-<pre><code>index = f(key, array_size)</code></pre>
-<ul>
-<li><p>ตามปกติแล้วกระบวนการนี้จะมีสองขั้นตอน คือ</p></li>
-</ul>
-<pre><code>hash = hashfunc(key) // คิดค่า hash จาก hash function ของ key
-index = hash % array_size // mod ค่า hash ด้วย array_size เพื่อป้องกัน index error</code></pre>
-<ul>
-<li><p>ในกรณีนี้ การ hash จะไม่สนใจขนาดของ array
-แล้วค่อยจำกัดขอบเขตภายหลังด้วยการ modulo (%) ให้ index อยู่ในช่วง <span
-class="math inline">\left\lbrack 0,\text{ array\_size} - 1
-\right\rbrack</span></p></li>
-</ul>
-<h4 id="polynomial-hashing">Polynomial hashing<a class="heading-anchor" href="#polynomial-hashing" aria-hidden="true" tabindex="-1">#</a></h4>
-<ul>
-<li><p>ตัวอย่าง hash function หนึ่งคือ polynomial hashing
-ซึ่งมีลักษณะดังนี้</p></li>
-</ul>
+<h2 id="polynomial-hashing">Polynomial hashing<a class="heading-anchor" href="#polynomial-hashing" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>วิธีแปลงข้อความเป็นตัวเลขที่นิยมคือ <strong>polynomial hashing</strong> ให้
+<span class="math inline">s\lbrack i\rbrack</span> เป็นรหัส ASCII
+ของตัวอักษรที่ <span class="math inline">i</span> และ <span
+class="math inline">A</span>, <span class="math inline">B</span>
+เป็นค่าคงที่ที่เรากำหนด</p>
 <p><span class="math display">\left( s\lbrack 0\rbrack A^{n - 1} +
 s\lbrack 1\rbrack A^{n - 2} + \cdots + s\lbrack n - 1\rbrack A^{0}
 \right)\operatorname{mod}B</span></p>
-<ul>
-<li><p>โดย <span class="math inline">s\lbrack 0\rbrack,s\lbrack
-1\rbrack,\cdots,s\lbrack n - 1\rbrack</span> คือค่าของแต่ละตัวอักษรของ
-<strong>s</strong></p></li>
-<li><p>และ <strong>A</strong>, <strong>B</strong>
-เป็นค่าคงที่ที่เรากำหนด</p></li>
-</ul>
-<h5 id="ตัวอย่าง">ตัวอย่าง<a class="heading-anchor" href="#ตัวอย่าง" aria-hidden="true" tabindex="-1">#</a></h5>
-<ul>
-<li><p>คำว่า ALLEY จะมีค่าดังตาราง</p></li>
-</ul>
+<p>แต่ละตำแหน่งคูณด้วยกำลังของ <span class="math inline">A</span> ต่างกัน
+ลำดับของตัวอักษรจึงมีผล ถ้าแค่บวกรหัสรวมกัน <code>ab</code> กับ <code>ba</code>
+จะได้ค่าเท่ากันเสมอ</p>
+<h3 id="ตัวอย่าง">ตัวอย่าง<a class="heading-anchor" href="#ตัวอย่าง" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>คำว่า <code>ALLEY</code> มีรหัส ASCII ดังนี้</p>
 <table>
 <thead>
 <tr>
@@ -196,69 +188,60 @@ s\lbrack 1\rbrack A^{n - 2} + \cdots + s\lbrack n - 1\rbrack A^{0}
 </tr>
 </tbody>
 </table>
-<ul>
-<li><p>หากกำหนดให้ <strong>A</strong> = 3 และ <strong>B</strong> = 97
-จะทำให้ hash value มีค่าคือ</p></li>
-</ul>
+<p>ถ้าให้ <span class="math inline">A = 3</span> และ <span
+class="math inline">B = 97</span> จะได้</p>
 <p><span class="math display">\left( 65 \times 3^{4} + 76 \times 3^{3} +
 76 \times 3^{2} + 69 \times 3^{1} + 89 \times 3^{0}
 \right)\operatorname{mod}97 = 52</span></p>
-<ul>
-<li><p>เราก็สามารถกำหนดได้ว่าคำว่า ALLEY ควรจะอยู่ช่องที่ 52</p></li>
-</ul>
-<h4 id="ตัวอย่างโปรแกรม">ตัวอย่างโปรแกรม<a class="heading-anchor" href="#ตัวอย่างโปรแกรม" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><code>ALLEY</code> จึงอยู่ช่องที่ 52</p>
+<h2 id="ตัวอย่างโปรแกรม">ตัวอย่างโปรแกรม<a class="heading-anchor" href="#ตัวอย่างโปรแกรม" aria-hidden="true" tabindex="-1">#</a></h2>
 <pre
-class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;bits/stdc++.h&gt;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> <span class="kw">namespace</span> std<span class="op">;</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> A <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> B <span class="op">=</span> <span class="dv">97</span><span class="op">;</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>string hash_table<span class="op">[</span>B<span class="op">];</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> hash_function<span class="op">(</span>string s<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> sm <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="kw">auto</span> x <span class="op">:</span> s<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    sm <span class="op">*=</span> A<span class="op">;</span></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    sm <span class="op">+=</span> <span class="dt">int</span><span class="op">(</span>x<span class="op">);</span></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    sm <span class="op">%=</span> B<span class="op">;</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> sm<span class="op">;</span></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>  string s <span class="op">=</span> <span class="st">&quot;ALLEY&quot;</span><span class="op">;</span></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  printf<span class="op">(</span><span class="st">&quot;Hash value of </span><span class="sc">%s</span><span class="st"> is </span><span class="sc">%d\n</span><span class="st">&quot;</span><span class="op">,</span> s<span class="op">.</span>c_str<span class="op">(),</span> hash_function<span class="op">(</span>s<span class="op">));</span></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  hash_table<span class="op">[</span>hash_function<span class="op">(</span>s<span class="op">)]</span> <span class="op">=</span> s<span class="op">;</span></span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;bits/stdc++.h&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> <span class="kw">namespace</span> std<span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> A <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> B <span class="op">=</span> <span class="dv">97</span><span class="op">;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>string hash_table<span class="op">[</span>B<span class="op">];</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> hash_function<span class="op">(</span>string s<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> sm <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="kw">auto</span> x <span class="op">:</span> s<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    sm <span class="op">*=</span> A<span class="op">;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    sm <span class="op">+=</span> <span class="dt">int</span><span class="op">(</span>x<span class="op">);</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    sm <span class="op">%=</span> B<span class="op">;</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> sm<span class="op">;</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  string s <span class="op">=</span> <span class="st">&quot;ALLEY&quot;</span><span class="op">;</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  printf<span class="op">(</span><span class="st">&quot;Hash value of </span><span class="sc">%s</span><span class="st"> is </span><span class="sc">%d\n</span><span class="st">&quot;</span><span class="op">,</span> s<span class="op">.</span>c_str<span class="op">(),</span> hash_function<span class="op">(</span>s<span class="op">));</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  hash_table<span class="op">[</span>hash_function<span class="op">(</span>s<span class="op">)]</span> <span class="op">=</span> s<span class="op">;</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
 <p>ได้ output แบบนี้</p>
 <pre><code>Hash value of ALLEY is 52</code></pre>
-<h5 id="ข้อสังเกต">ข้อสังเกต<a class="heading-anchor" href="#ข้อสังเกต" aria-hidden="true" tabindex="-1">#</a></h5>
-<ul>
-<li><p>hash function ควรจะเป็น deterministic function
-ซึ่งหมายความว่าถึงเราจะรันกี่ครั้งก็ควรจะได้ค่าเดิมเสมอ</p></li>
-<li><p>ไม่อย่างนั้นเราจะไม่สามารถรู้ได้ว่าคำๆหนึ่งควรจะอยู่ที่ช่องอะไร
-หากรันสองครั้งแล้วค่าไม่เหมือนกัน</p></li>
-<li><p>ตัวอย่างของ nondeterministic function คือการ random ค่าขึ้นมา
-ทำให้ไม่มีการการันตีว่ารันสองครั้งแล้วจะได้ค่าเดิม</p></li>
-</ul>
-<h4 id="collision">Collision<a class="heading-anchor" href="#collision" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>ใน <code>hash_function</code> เราไม่ต้องคำนวณ <span
+class="math inline">A^{n - 1}</span> ตรง ๆ แต่คูณค่าสะสมด้วย <span
+class="math inline">A</span> แล้วบวกตัวถัดไป (Horner’s method) และ mod
+ทุกรอบเพื่อไม่ให้ overflow</p>
+<h2 id="collision">Collision<a class="heading-anchor" href="#collision" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ค่า hash ของ key ที่ต่างกันอาจได้ index เดียวกัน เรียกว่า
 <strong>collision</strong> เช่น ถ้า hash(“John Smith”) และ hash(“Sandra
 Dee”) เท่ากัน ทั้งสองต้องอยู่ช่องเดียวกัน collision หลีกเลี่ยงไม่ได้เพราะจำนวน key
 ที่เป็นไปได้มากกว่าจำนวนช่อง จึงต้องมีวิธีจัดการ</p>
-<h5 id="separate-chaining">Separate chaining<a class="heading-anchor" href="#separate-chaining" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="separate-chaining">Separate chaining<a class="heading-anchor" href="#separate-chaining" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>แต่ละช่องเก็บเป็น list ของทุก key ที่ hash มาลงช่องนั้น การค้นหาต้องไล่ list
 ในช่องนั้น</p>
-<h5 id="open-addressing-linear-probing">Open addressing (linear probing)<a class="heading-anchor" href="#open-addressing-linear-probing" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="open-addressing-linear-probing">Open addressing (linear probing)<a class="heading-anchor" href="#open-addressing-linear-probing" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>แต่ละช่องเก็บได้ key เดียว ถ้าช่องที่คำนวณได้ไม่ว่าง ให้ขยับไปช่องถัดไปเรื่อย ๆ
 จนเจอช่องว่าง การค้นหาเดินแบบเดียวกันและหยุดเมื่อเจอ key หรือเจอช่องว่าง</p>
 <p>ลอง insert และ search ทั้งสองวิธี แล้วเลือกตัวอย่าง “ชนกันเยอะ” (7, 14, 21, 28
 หาร 7 ลงตัวจึงลงช่อง 0 ทั้งหมด ส่วน 3 แสดงว่า key อื่นก็โดนกลุ่มนี้ขวางได้) เพื่อดูว่า key
 กองรวมกันอย่างไร</p>
 <div class="widget" data-widget="hash-table"><noscript><p>เปิด JavaScript เพื่อใช้งานแบบฝึกโต้ตอบนี้</p></noscript></div>
-<h4 id="เปรียบเทียบ">เปรียบเทียบ<a class="heading-anchor" href="#เปรียบเทียบ" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="เปรียบเทียบ">เปรียบเทียบ<a class="heading-anchor" href="#เปรียบเทียบ" aria-hidden="true" tabindex="-1">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -297,44 +280,47 @@ function กระจายดีและ <span class="math inline">\alpha</spa
 ทุก operation จะเป็น <strong>เฉลี่ย</strong> <span
 class="math inline">O(1)</span> ตารางที่ใช้จริงจึงขยายขนาดเมื่อ <span
 class="math inline">\alpha</span> สูงเกินไป (คล้าย dynamic array)</p>
-<h4 id="hash-table-ใน-stl">Hash table ใน STL<a class="heading-anchor" href="#hash-table-ใน-stl" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="hash-table-ใน-stl">Hash table ใน STL<a class="heading-anchor" href="#hash-table-ใน-stl" aria-hidden="true" tabindex="-1">#</a></h2>
 <pre
-class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>unordered_map<span class="op">&lt;</span>string<span class="op">,</span> <span class="dt">int</span><span class="op">&gt;</span> cnt<span class="op">;</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>cnt<span class="op">[</span><span class="st">&quot;apple&quot;</span><span class="op">]++;</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> cnt<span class="op">.</span>count<span class="op">(</span><span class="st">&quot;apple&quot;</span><span class="op">);</span>  <span class="co">// 1</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>unordered_set<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> seen<span class="op">;</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>seen<span class="op">.</span>insert<span class="op">(</span><span class="dv">42</span><span class="op">);</span></span></code></pre>
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>unordered_map<span class="op">&lt;</span>string<span class="op">,</span> <span class="dt">int</span><span class="op">&gt;</span> cnt<span class="op">;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>cnt<span class="op">[</span><span class="st">&quot;apple&quot;</span><span class="op">]++;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> cnt<span class="op">.</span>count<span class="op">(</span><span class="st">&quot;apple&quot;</span><span class="op">);</span>  <span class="co">// 1</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>unordered_set<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> seen<span class="op">;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>seen<span class="op">.</span>insert<span class="op">(</span><span class="dv">42</span><span class="op">);</span></span></code></pre>
 <p>ใช้งานเหมือน <code>map</code> และ <code>set</code> แต่ไม่เรียงลำดับ
-และเร็วกว่าเฉลี่ย <span class="math inline">O(1)</span></p>
-<h5 id="ระวัง-anti-hash-test">ระวัง anti-hash test<a class="heading-anchor" href="#ระวัง-anti-hash-test" aria-hidden="true" tabindex="-1">#</a></h5>
+และเร็วกว่า คือเฉลี่ย <span class="math inline">O(1)</span> ต่อครั้ง</p>
+<h3 id="ระวัง-anti-hash-test">ระวัง anti-hash test<a class="heading-anchor" href="#ระวัง-anti-hash-test" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>hash ของจำนวนเต็มใน STL คือค่าเดิม ผู้ตั้งโจทย์จึงสร้าง input ให้ทุก key ชนกันได้
 ทำให้ <code>unordered_map</code> ช้าเป็น <span
 class="math inline">O(n)</span> ต่อครั้ง (เกิดจริงบน Codeforces) ถ้ากังวลให้ใช้
 <code>map</code> หรือใส่ hash function ที่สุ่มด้วยเวลา</p>
 <pre
-class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> SafeHash <span class="op">{</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">static</span> <span class="dt">uint64_t</span> splitmix64<span class="op">(</span><span class="dt">uint64_t</span> x<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    x <span class="op">+=</span> <span class="bn">0x9e3779b97f4a7c15</span><span class="op">;</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> <span class="op">(</span>x <span class="op">^</span> <span class="op">(</span>x <span class="op">&gt;&gt;</span> <span class="dv">30</span><span class="op">))</span> <span class="op">*</span> <span class="bn">0xbf58476d1ce4e5b9</span><span class="op">;</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> <span class="op">(</span>x <span class="op">^</span> <span class="op">(</span>x <span class="op">&gt;&gt;</span> <span class="dv">27</span><span class="op">))</span> <span class="op">*</span> <span class="bn">0x94d049bb133111eb</span><span class="op">;</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x <span class="op">^</span> <span class="op">(</span>x <span class="op">&gt;&gt;</span> <span class="dv">31</span><span class="op">);</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">size_t</span> <span class="kw">operator</span><span class="op">()(</span><span class="dt">uint64_t</span> x<span class="op">)</span> <span class="at">const</span> <span class="op">{</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">static</span> <span class="at">const</span> <span class="dt">uint64_t</span> seed <span class="op">=</span> chrono<span class="op">::</span>steady_clock<span class="op">::</span>now<span class="op">().</span>time_since_epoch<span class="op">().</span>count<span class="op">();</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> splitmix64<span class="op">(</span>x <span class="op">+</span> seed<span class="op">);</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>unordered_map<span class="op">&lt;</span><span class="dt">long</span> <span class="dt">long</span><span class="op">,</span> <span class="dt">int</span><span class="op">,</span> SafeHash<span class="op">&gt;</span> safeMap<span class="op">;</span></span></code></pre>
-<h4 id="string-hashing">String hashing<a class="heading-anchor" href="#string-hashing" aria-hidden="true" tabindex="-1">#</a></h4>
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> SafeHash <span class="op">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">static</span> <span class="dt">uint64_t</span> splitmix64<span class="op">(</span><span class="dt">uint64_t</span> x<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    x <span class="op">+=</span> <span class="bn">0x9e3779b97f4a7c15</span><span class="op">;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> <span class="op">(</span>x <span class="op">^</span> <span class="op">(</span>x <span class="op">&gt;&gt;</span> <span class="dv">30</span><span class="op">))</span> <span class="op">*</span> <span class="bn">0xbf58476d1ce4e5b9</span><span class="op">;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> <span class="op">(</span>x <span class="op">^</span> <span class="op">(</span>x <span class="op">&gt;&gt;</span> <span class="dv">27</span><span class="op">))</span> <span class="op">*</span> <span class="bn">0x94d049bb133111eb</span><span class="op">;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x <span class="op">^</span> <span class="op">(</span>x <span class="op">&gt;&gt;</span> <span class="dv">31</span><span class="op">);</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">size_t</span> <span class="kw">operator</span><span class="op">()(</span><span class="dt">uint64_t</span> x<span class="op">)</span> <span class="at">const</span> <span class="op">{</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">static</span> <span class="at">const</span> <span class="dt">uint64_t</span> seed <span class="op">=</span> chrono<span class="op">::</span>steady_clock<span class="op">::</span>now<span class="op">().</span>time_since_epoch<span class="op">().</span>count<span class="op">();</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> splitmix64<span class="op">(</span>x <span class="op">+</span> seed<span class="op">);</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>unordered_map<span class="op">&lt;</span><span class="dt">long</span> <span class="dt">long</span><span class="op">,</span> <span class="dt">int</span><span class="op">,</span> SafeHash<span class="op">&gt;</span> safeMap<span class="op">;</span></span></code></pre>
+<h2 id="string-hashing">String hashing<a class="heading-anchor" href="#string-hashing" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Polynomial hash ไม่ได้ใช้แค่ทำตาราง ยังใช้ <strong>เทียบ string ได้ใน <span
 class="math inline">O(1)</span></strong> ถ้าคำนวณ hash ของทุก prefix ไว้ก่อน
 ซึ่งเป็นพื้นฐานของ Rabin-Karp สำหรับค้นหา pattern ใน string (ดูบท Ad-hoc)
 ในการใช้จริงควรใช้ modulo เป็นจำนวนเฉพาะขนาดใหญ่ เช่น <span
 class="math inline">10^{9} + 7</span> และ <span
-class="math inline">A</span> ที่สุ่ม เพื่อให้โอกาสชนกันน้อยมาก</p>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+class="math inline">A</span> ที่สุ่ม เพื่อให้โอกาสที่ string สองตัวชนกันน้อยมาก
+แต่ถ้าต้องเทียบ string จำนวนมากพร้อมกัน (เช่น หาว่ามีตัวซ้ำใน <span
+class="math inline">10^{5}</span> ตัวหรือไม่) โอกาสที่จะมีสักคู่ชนกันจะสูงขึ้นมาก
+ให้ใช้ hash สองชุดที่ modulo ต่างกันคู่กัน</p>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -350,10 +336,10 @@ Set</a> และ <a
 href="https://programming.in.th/">programming.in.th</a></p>
 
 <script defer src="assets/widgets/hash-table.js"></script>
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="2000_graph-structure.html" class="prev">Graph Structure</a>
                 <a href="2009_review.html" class="next">Review</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

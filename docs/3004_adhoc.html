@@ -19,12 +19,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -89,18 +89,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="ad-hoc">Ad-hoc<a class="heading-anchor" href="#ad-hoc" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="ad-hoc">Ad-hoc<a class="heading-anchor" href="#ad-hoc" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#หลักการ">หลักการ</a></li>
                     <li><a href="#วิธีคิด">วิธีคิด</a></li>
@@ -111,7 +116,7 @@
                     <li><a href="#โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)</a></li>
                 </ul>
             </nav>
-<h4 id="หลักการ">หลักการ<a class="heading-anchor" href="#หลักการ" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="หลักการ">หลักการ<a class="heading-anchor" href="#หลักการ" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Ad-hoc คือโจทย์ที่ไม่มีสูตรหรือ data structure ตายตัว
 จุดสำคัญอยู่ที่การอ่านเงื่อนไขให้ครบ แปลงเงื่อนไขเป็นขั้นตอนที่ชัด แล้ว implement
 อย่างระวัง</p>
@@ -122,7 +127,7 @@
 <li><p>การจัดรูปแบบ input/output</p></li>
 <li><p>การใช้ string, array, map หรือ set ให้เหมาะกับข้อมูล</p></li>
 </ul>
-<h4 id="วิธีคิด">วิธีคิด<a class="heading-anchor" href="#วิธีคิด" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="วิธีคิด">วิธีคิด<a class="heading-anchor" href="#วิธีคิด" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ขั้นตอนที่แนะนำเวลาเจอโจทย์ ad-hoc</p>
 <ul>
 <li><p>เขียนตัวอย่างด้วยมือก่อน 2-3 ชุด</p></li>
@@ -133,7 +138,7 @@
 <li><p>ทดสอบ edge cases เช่น input ว่าง, ค่าเท่ากัน, ค่าเล็กสุด,
 ค่าใหญ่สุด</p></li>
 </ul>
-<h4 id="simulation">Simulation<a class="heading-anchor" href="#simulation" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="simulation">Simulation<a class="heading-anchor" href="#simulation" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>โจทย์ simulation ให้ทำตามกติกาทีละขั้น เหมาะกับการเขียนฟังก์ชันเล็ก ๆ แยกส่วน</p>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">char</span> command <span class="op">:</span> commands<span class="op">)</span> <span class="op">{</span></span>
@@ -143,7 +148,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
 <p>ข้อผิดพลาดที่พบบ่อยคือ update state ผิดลำดับ เช่น
 ควรตรวจชนกำแพงก่อนหรือหลังขยับตำแหน่ง</p>
-<h4 id="counting-and-frequency">Counting and frequency<a class="heading-anchor" href="#counting-and-frequency" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="counting-and-frequency">Counting and frequency<a class="heading-anchor" href="#counting-and-frequency" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>หลายโจทย์ ad-hoc แก้ด้วยการนับความถี่</p>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>map<span class="op">&lt;</span>string<span class="op">,</span> <span class="dt">int</span><span class="op">&gt;</span> cnt<span class="op">;</span></span>
@@ -156,7 +161,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#c
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> x <span class="op">:</span> a<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  cnt<span class="op">[</span>x<span class="op">]++;</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h4 id="string">String<a class="heading-anchor" href="#string" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="string">String<a class="heading-anchor" href="#string" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>โจทย์ string มีทั้งแบบง่าย เช่น นับตัวอักษร ตรวจ palindrome และแบบยาก เช่น
 pattern matching</p>
 <p>ตัวอย่างตรวจ palindrome</p>
@@ -172,7 +177,7 @@ role="doc-noteref"><sup>1</sup></a></p></li>
 <li><p>Knuth-Morris-Pratt <a href="#fn2" class="footnote-ref"
 id="fnref2" role="doc-noteref"><sup>2</sup></a></p></li>
 </ul>
-<h4 id="checklist-ก่อนส่ง">Checklist ก่อนส่ง<a class="heading-anchor" href="#checklist-ก่อนส่ง" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="checklist-ก่อนส่ง">Checklist ก่อนส่ง<a class="heading-anchor" href="#checklist-ก่อนส่ง" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>อ่าน constraint แล้ว complexity เพียงพอหรือไม่</p></li>
 <li><p>ตรวจ index ว่าใช้ 0-based หรือ 1-based</p></li>
@@ -181,7 +186,7 @@ id="fnref2" role="doc-noteref"><sup>2</sup></a></p></li>
 <code>getline</code></p></li>
 <li><p>ลอง test ด้วยตัวอย่างที่คิดเอง ไม่ใช่เฉพาะ sample</p></li>
 </ul>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -208,10 +213,10 @@ href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="4000_dp.html" class="prev">Dynamic Programming Advanced</a>
                 <a href="3005_divide-conquer.html" class="next">Divide and Conquer</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

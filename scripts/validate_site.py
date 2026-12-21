@@ -78,6 +78,14 @@ def check_page(path: Path) -> list[str]:
     if "<body" in text and "</head>" in text and text.find("<body") < text.find("</head>"):
         errors.append(f"{path.name}: body starts before head ends")
 
+    h1_count = len(re.findall(r"<h1\b", text, flags=re.I))
+    if h1_count != 1:
+        errors.append(f"{path.name}: expected 1 <h1>, found {h1_count}")
+
+    for img in re.findall(r"<img\b[^>]*>", text, flags=re.I):
+        if not re.search(r'\balt="[^"]+"', img):
+            errors.append(f"{path.name}: image without alt text: {img}")
+
     if re.search(r"<li>\s*</li>", text, re.I):
         errors.append(f"{path.name}: empty list item")
 

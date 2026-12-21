@@ -1,29 +1,10 @@
-#import "template/ilm.typ": *
+#import "template/book.typ": book
 
-#set text(lang: "th", font: ("Avenir Book", "Sarabun"))
-
-#show: ilm.with(
+#show: book.with(
   title: [a way in competitive programming],
-
-
-
+  subtitle: [แนวทางเริ่มเขียนโปรแกรมเชิงแข่งขัน],
   author: "ทศพร แสงจ้า",
-  // date: datetime(year: 2024, month: 03, day: 19),
-  abstract: [
-   แนวทางเริ่มเขียนโปรแกรมเชิงแข่งขัน
-  ],
-  // chapter-pagebreak: false,
-  // bibliography: bibliography("refs.bib"),
-  // figure-index: (enabled: true),
-  // table-index: (enabled: true),
-  // listing-index: (enabled: true),
-)
-
-#show table.cell.where(y: 0): strong
-#set table(
-  stroke: (x, y) => if y == 0 {
-    (bottom: 0.7pt + black)
-  },
+  url: "https://tossatree.com/cp-website/",
 )
 
 = บทนำ
@@ -56,6 +37,7 @@
 #include "content/3001_array-manipulation.typ"
 #include "content/3002_search.typ"
 #include "content/3003_dynamic-programming.typ"
+#include "content/4000_dp.typ"
 #include "content/3004_adhoc.typ"
 #include "content/3005_divide-conquer.typ"
 #include "content/3100_graph-algorithm.typ"
@@ -71,5 +53,3 @@
 = จิปาถะ
 
 #include "content/9000_resources.typ"
-
-// #include "content/4000_dp.typ"

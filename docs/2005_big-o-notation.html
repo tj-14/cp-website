@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="big-o-notation">Big O Notation<a class="heading-anchor" href="#big-o-notation" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="big-o-notation">Big O Notation<a class="heading-anchor" href="#big-o-notation" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#ทำไมต้องวิเคราะห์ความเร็ว">ทำไมต้องวิเคราะห์ความเร็ว</a></li>
                     <li><a href="#motivation-problem">Motivation problem</a></li>
@@ -126,7 +131,7 @@
                     <li><a href="#โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)</a></li>
                 </ul>
             </nav>
-<h4 id="ทำไมต้องวิเคราะห์ความเร็ว">ทำไมต้องวิเคราะห์ความเร็ว<a class="heading-anchor" href="#ทำไมต้องวิเคราะห์ความเร็ว" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ทำไมต้องวิเคราะห์ความเร็ว">ทำไมต้องวิเคราะห์ความเร็ว<a class="heading-anchor" href="#ทำไมต้องวิเคราะห์ความเร็ว" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ในการแข่งขัน โปรแกรมต้องตอบถูก <strong>และ</strong>
 ทำงานเสร็จภายในเวลาที่กำหนด (มักเป็น 1 วินาที) การออกแบบวิธีที่ถูกแต่ช้ามักง่าย
 ความท้าทายอยู่ที่การหาวิธีที่เร็วพอ</p>
@@ -135,7 +140,7 @@
 class="math inline">n</span> โตขึ้น โดยเขียนด้วยสัญลักษณ์ <span
 class="math inline">O(\cdots)</span> ทำให้รู้ว่าวิธีไหนผ่านเวลาได้
 <strong>ก่อน</strong> ลงมือเขียนโค้ด</p>
-<h4 id="motivation-problem">Motivation problem<a class="heading-anchor" href="#motivation-problem" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="motivation-problem">Motivation problem<a class="heading-anchor" href="#motivation-problem" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>โค้ดสองชุดนี้ ชุดไหนเร็วกว่ากันเมื่อ <span class="math inline">n =
 10^{5}</span></p>
 <pre
@@ -185,8 +190,8 @@ class="math inline">O\left( n\log n \right)</span></p></li>
 </tbody>
 </table>
 <p>บทเรียน: อย่านับแค่จำนวนชั้นของ loop ให้ดูว่าแต่ละชั้นวนกี่รอบจริง</p>
-<h4 id="กฎการคำนวณ">กฎการคำนวณ<a class="heading-anchor" href="#กฎการคำนวณ" aria-hidden="true" tabindex="-1">#</a></h4>
-<h5 id="loop">Loop<a class="heading-anchor" href="#loop" aria-hidden="true" tabindex="-1">#</a></h5>
+<h2 id="กฎการคำนวณ">กฎการคำนวณ<a class="heading-anchor" href="#กฎการคำนวณ" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="loop">Loop<a class="heading-anchor" href="#loop" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Loop ที่วน <span class="math inline">n</span> รอบเป็น <span
 class="math inline">O(n)</span> และ loop ซ้อน <span
 class="math inline">k</span> ชั้นที่แต่ละชั้นวน <span
@@ -196,7 +201,7 @@ n^{k} \right)</span></p>
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;=</span> n<span class="op">;</span> i<span class="op">++)</span>        <span class="co">// O(n)</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> j <span class="op">&lt;=</span> n<span class="op">;</span> j<span class="op">++)</span>      <span class="co">// O(n) ต่อรอบนอก</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    work<span class="op">();</span>                         <span class="co">// รวม O(n^2)</span></span></code></pre>
-<h5 id="ไม่สนค่าคงที่และพจน์ที่เล็กกว่า">ไม่สนค่าคงที่และพจน์ที่เล็กกว่า<a class="heading-anchor" href="#ไม่สนค่าคงที่และพจน์ที่เล็กกว่า" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="ไม่สนค่าคงที่และพจน์ที่เล็กกว่า">ไม่สนค่าคงที่และพจน์ที่เล็กกว่า<a class="heading-anchor" href="#ไม่สนค่าคงที่และพจน์ที่เล็กกว่า" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Big O สนใจแค่ <strong>อันดับการเติบโต</strong> (order of magnitude) loop
 ที่วน <span class="math inline">3n</span>, <span class="math inline">n +
 5</span> หรือ <span class="math inline">\frac{n}{2}</span> รอบ เป็น <span
@@ -205,24 +210,24 @@ class="math inline">n^{2} + 100n</span> เป็น <span
 class="math inline">O\left( n^{2} \right)</span> เพราะเมื่อ <span
 class="math inline">n</span> ใหญ่ <span class="math inline">n^{2}</span>
 ครอบงำทั้งหมด</p>
-<h5 id="หลาย-phase-ต่อกัน">หลาย phase ต่อกัน<a class="heading-anchor" href="#หลาย-phase-ต่อกัน" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="หลาย-phase-ต่อกัน">หลาย phase ต่อกัน<a class="heading-anchor" href="#หลาย-phase-ต่อกัน" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ถ้าทำงานหลายช่วงต่อกัน complexity รวมคือของช่วงที่ช้าที่สุด (bottleneck) เช่น
 <span class="math inline">O(n) + O\left( n^{2} \right) + O(n) = O\left(
 n^{2} \right)</span></p>
-<h5 id="หลายตัวแปร">หลายตัวแปร<a class="heading-anchor" href="#หลายตัวแปร" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="หลายตัวแปร">หลายตัวแปร<a class="heading-anchor" href="#หลายตัวแปร" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ถ้าขนาด input มีหลายค่า ให้เขียนด้วยหลายตัวแปร เช่น loop <span
 class="math inline">n</span> รอบซ้อน loop <span
 class="math inline">m</span> รอบเป็น <span
 class="math inline">O(nm)</span> และ BFS บนกราฟเป็น <span
 class="math inline">O(n + m)</span></p>
-<h5 id="loop-ที่หารครึ่ง">Loop ที่หารครึ่ง<a class="heading-anchor" href="#loop-ที่หารครึ่ง" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="loop-ที่หารครึ่ง">Loop ที่หารครึ่ง<a class="heading-anchor" href="#loop-ที่หารครึ่ง" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> n<span class="op">;</span> i <span class="op">&gt;</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">/=</span> <span class="dv">2</span><span class="op">)</span> work<span class="op">();</span>  <span class="co">// O(log n)</span></span></code></pre>
 <p><span class="math inline">n</span> ถูกหารครึ่งได้ประมาณ <span
 class="math inline">\log_{2}n</span> ครั้งก่อนเหลือ 0 เช่น <span
 class="math inline">\log_{2}10^{6} \approx 20</span> นี่คือที่มาของความเร็วของ
 binary search</p>
-<h5 id="recursion">Recursion<a class="heading-anchor" href="#recursion" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="recursion">Recursion<a class="heading-anchor" href="#recursion" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>เวลาของ recursion = (จำนวนครั้งที่ฟังก์ชันถูกเรียก) <span
 class="math inline">\times</span> (งานในแต่ละครั้ง)</p>
 <pre
@@ -237,7 +242,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#c
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  g<span class="op">(</span>n <span class="op">-</span> <span class="dv">1</span><span class="op">);</span></span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
 <p>ดูภาพต้นไม้การเรียกฟังก์ชันได้ใน widget ของบท Recursion</p>
-<h4 id="complexity-classes-ที่พบบ่อย">Complexity classes ที่พบบ่อย<a class="heading-anchor" href="#complexity-classes-ที่พบบ่อย" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="complexity-classes-ที่พบบ่อย">Complexity classes ที่พบบ่อย<a class="heading-anchor" href="#complexity-classes-ที่พบบ่อย" aria-hidden="true" tabindex="-1">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -295,7 +300,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#c
 </tr>
 </tbody>
 </table>
-<h4 id="ประเมินว่าผ่านเวลาหรือไม่">ประเมินว่าผ่านเวลาหรือไม่<a class="heading-anchor" href="#ประเมินว่าผ่านเวลาหรือไม่" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ประเมินว่าผ่านเวลาหรือไม่">ประเมินว่าผ่านเวลาหรือไม่<a class="heading-anchor" href="#ประเมินว่าผ่านเวลาหรือไม่" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>แทน <span class="math inline">n</span> สูงสุดลงใน complexity
 แล้วเทียบกับประมาณ <span class="math inline">10^{8}</span> คำสั่งต่อวินาที เช่น
 <span class="math inline">n = 10^{5}</span> กับ <span
@@ -309,14 +314,14 @@ class="math inline">10^{10}</span> คำสั่ง ใช้ราว 100 ว
 \right)</span> แต่ถ้า <span class="math inline">n \leq 2 \times
 10^{5}</span> ต้องคิดวิธี <span class="math inline">O\left( n\log n
 \right)</span> หรือเร็วกว่า (ดูตารางในบทการเขียนโปรแกรมเชิงแข่งขัน)</p>
-<h5 id="ค่าคงที่ก็มีผล">ค่าคงที่ก็มีผล<a class="heading-anchor" href="#ค่าคงที่ก็มีผล" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="ค่าคงที่ก็มีผล">ค่าคงที่ก็มีผล<a class="heading-anchor" href="#ค่าคงที่ก็มีผล" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Big O ไม่บอกค่าคงที่ วิธี <span class="math inline">O(n)</span> ที่ทำ <span
 class="math inline">50n</span> คำสั่งอาจช้ากว่าวิธี <span
 class="math inline">O\left( n\log n \right)</span> ที่เขียนเรียบง่าย ถ้า
 complexity อยู่ใกล้ขอบ (เช่น <span class="math inline">10^{8}</span> ถึง
 <span class="math inline">10^{9}</span>) ให้ระวังค่าคงที่ เช่น ใช้
 <code>map</code> ซึ่งช้ากว่า array หลายเท่า</p>
-<h4 id="ต้นทุนที่ซ่อนอยู่">ต้นทุนที่ซ่อนอยู่<a class="heading-anchor" href="#ต้นทุนที่ซ่อนอยู่" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ต้นทุนที่ซ่อนอยู่">ต้นทุนที่ซ่อนอยู่<a class="heading-anchor" href="#ต้นทุนที่ซ่อนอยู่" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>บางคำสั่งดูเหมือนบรรทัดเดียวแต่ไม่ใช่ <span
 class="math inline">O(1)</span></p>
 <table>
@@ -356,7 +361,7 @@ Array)</td>
 </tr>
 </tbody>
 </table>
-<h4 id="space-complexity">Space complexity<a class="heading-anchor" href="#space-complexity" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="space-complexity">Space complexity<a class="heading-anchor" href="#space-complexity" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>วิเคราะห์หน่วยความจำได้ด้วย Big O เช่นกัน และโจทย์มักจำกัดหน่วยความจำ (เช่น 256
 MB)</p>
 <ul>
@@ -366,7 +371,7 @@ MB)</p>
 <li><p>array 2 มิติขนาด <span class="math inline">10^{4} \times
 10^{4}</span> ของ <code>int</code> ใช้ 400 MB เกินแน่นอน</p></li>
 </ul>
-<h4 id="ลองคิด">ลองคิด<a class="heading-anchor" href="#ลองคิด" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ลองคิด">ลองคิด<a class="heading-anchor" href="#ลองคิด" aria-hidden="true" tabindex="-1">#</a></h2>
 <ol>
 <li><p><code>for (int i = 1; i * i &lt;= n; i++)</code> วนกี่รอบ</p></li>
 <li><p>ถ้า <span class="math inline">n \leq 10^{6}</span> วิธี <span
@@ -376,7 +381,7 @@ class="math inline">O\left( n\sqrt{n} \right)</span> ผ่านเวลา 1
 ครั้งบน array ขนาด <span class="math inline">n</span> มี complexity
 เท่าไร</p></li>
 </ol>
-<h5 id="เฉลย">เฉลย<a class="heading-anchor" href="#เฉลย" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="เฉลย">เฉลย<a class="heading-anchor" href="#เฉลย" aria-hidden="true" tabindex="-1">#</a></h3>
 <ol>
 <li><p>ประมาณ <span class="math inline">\sqrt{n}</span> รอบ: <span
 class="math inline">O\left( \sqrt{n} \right)</span></p></li>
@@ -385,7 +390,7 @@ class="math inline">O\left( \sqrt{n} \right)</span></p></li>
 <li><p><span class="math inline">O\left( n\log n + q\log n
 \right)</span></p></li>
 </ol>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -404,10 +409,10 @@ Set</a> และ <a
 href="https://programming.in.th/">programming.in.th</a></p>
 
 <script defer src="assets/widgets/complexity.js"></script>
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="1001_basic.html" class="prev">การเขียนโปรแกรมเชิงแข่งขัน</a>
                 <a href="2010_stack-queue.html" class="next">Stack and Queue</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

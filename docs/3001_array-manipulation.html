@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,23 +102,30 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="array-manipulation">Array Manipulation<a class="heading-anchor" href="#array-manipulation" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="array-manipulation">Array Manipulation<a class="heading-anchor" href="#array-manipulation" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#คำอธิบาย">คำอธิบาย</a></li>
                     <li><a href="#motivation-problem">Motivation problem</a></li>
                     <li><a href="#prefix-sum">Prefix sum</a></li>
                     <li><a href="#difference-array">Difference array</a></li>
+                    <li><a href="#maximum-subarray">Maximum subarray</a></li>
+                    <li><a href="#two-pointers-บนช่วง">Two pointers บนช่วง</a></li>
                     <li><a href="#prefix-sum-สองมิติ">Prefix sum สองมิติ</a></li>
                     <li><a href="#fenwick-tree">Fenwick Tree</a></li>
                     <li><a href="#segment-tree">Segment Tree</a></li>
@@ -127,7 +134,7 @@
                     <li><a href="#โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)</a></li>
                 </ul>
             </nav>
-<h4 id="คำอธิบาย">คำอธิบาย<a class="heading-anchor" href="#คำอธิบาย" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="คำอธิบาย">คำอธิบาย<a class="heading-anchor" href="#คำอธิบาย" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>โจทย์กลุ่ม array manipulation คือโจทย์ที่มีข้อมูลเรียงเป็นลำดับ
 แล้วต้องตอบคำถามหรือแก้ไขค่าในช่วงของ array ให้เร็วกว่าไล่ดูทุกช่องทุกครั้ง</p>
 <p>ตัวอย่างคำถามที่พบบ่อย</p>
@@ -139,7 +146,7 @@ l,r\rbrack</span></p></li>
 <li><p>หาค่าน้อยสุดหรือมากสุดในช่วง</p></li>
 <li><p>นับจำนวนค่าที่ตรงเงื่อนไขบางอย่าง</p></li>
 </ul>
-<h4 id="motivation-problem">Motivation problem<a class="heading-anchor" href="#motivation-problem" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="motivation-problem">Motivation problem<a class="heading-anchor" href="#motivation-problem" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ถ้ามี array ขนาด <span class="math inline">n</span> และมีคำถาม <span
 class="math inline">q</span> ครั้ง แต่ละครั้งถามผลรวมตั้งแต่ตำแหน่ง <span
 class="math inline">l</span> ถึง <span class="math inline">r</span>
@@ -154,24 +161,32 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 เวลารวมจะเป็น <span class="math inline">O(nq)</span> ซึ่งช้าเกินไปเมื่อ <span
 class="math inline">n,q</span> มีค่าประมาณ <span
 class="math inline">10^{5}</span></p>
-<h4 id="prefix-sum">Prefix sum<a class="heading-anchor" href="#prefix-sum" aria-hidden="true" tabindex="-1">#</a></h4>
-<p>ถ้า array ไม่มีการแก้ไขค่า เราสามารถ preprocess ด้วย prefix sum ได้</p>
+<h2 id="prefix-sum">Prefix sum<a class="heading-anchor" href="#prefix-sum" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>ถ้า array ไม่มีการแก้ไขค่า ให้คำนวณผลรวมสะสมเก็บไว้ก่อน: <code>pref[i]</code>
+= ผลรวมของ <code>a[1]</code> ถึง <code>a[i]</code> (บทนี้ใช้ index เริ่มที่ 1
+เพื่อให้ <code>pref[0] = 0</code> ใช้ได้โดยไม่ต้องเช็คกรณีพิเศษ)</p>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pref<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;=</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  pref<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> pref<span class="op">[</span>i <span class="op">-</span> <span class="dv">1</span><span class="op">]</span> <span class="op">+</span> a<span class="op">[</span>i<span class="op">];</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<p>ผลรวมช่วง <span class="math inline">\lbrack l,r\rbrack</span> คือ</p>
-<p><code>pref[r] - pref[l-1]</code></p>
+<p>ผลรวมช่วง <span class="math inline">\lbrack l,r\rbrack</span> คือ
+<code>pref[r] - pref[l-1]</code> เพราะเอาผลรวมถึง <span
+class="math inline">r</span> มาตัดส่วนที่อยู่ก่อน <span
+class="math inline">l</span> ออก (ให้ <code>pref</code> เป็น
+<code>long long</code> เพราะผลรวมมักเกิน <code>int</code>)</p>
 <p>เวลา preprocess คือ <span class="math inline">O(n)</span> และตอบแต่ละ
 query ได้ใน <span class="math inline">O(1)</span></p>
-<h4 id="difference-array">Difference array<a class="heading-anchor" href="#difference-array" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="difference-array">Difference array<a class="heading-anchor" href="#difference-array" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ถ้าโจทย์ให้เพิ่มค่า <span class="math inline">x</span> ทุกตำแหน่งในช่วง <span
 class="math inline">\lbrack l,r\rbrack</span> หลายครั้ง แล้วค่อยถามค่า array
 สุดท้าย ใช้ difference array ได้</p>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>diff<span class="op">[</span>l<span class="op">]</span> <span class="op">+=</span> x<span class="op">;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>diff<span class="op">[</span>r <span class="op">+</span> <span class="dv">1</span><span class="op">]</span> <span class="op">-=</span> x<span class="op">;</span></span></code></pre>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>diff<span class="op">[</span>r <span class="op">+</span> <span class="dv">1</span><span class="op">]</span> <span class="op">-=</span> x<span class="op">;</span>  <span class="co">// diff ต้องมีขนาดอย่างน้อย n + 2</span></span></code></pre>
+<p>บรรทัดแรกแปลว่า “ตั้งแต่ <span class="math inline">l</span> เป็นต้นไปบวก
+<span class="math inline">x</span>” และบรรทัดที่สองแปลว่า “หยุดบวกหลังจาก
+<span class="math inline">r</span>”</p>
 <p>หลังจากทำทุก update แล้ว คำนวณค่าจริงด้วย prefix sum ของ
 <code>diff</code></p>
 <pre
@@ -184,7 +199,55 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#c
 <p>ลองคลิกสองช่องเพื่อดูว่าผลรวมช่วงมาจาก prefix sum สองค่าอย่างไร
 แล้วเปลี่ยนเป็นโหมด difference array เพื่อเพิ่มค่าทั้งช่วงหลายครั้ง</p>
 <div class="widget" data-widget="prefix-sum"><noscript><p>เปิด JavaScript เพื่อใช้งานแบบฝึกโต้ตอบนี้</p></noscript></div>
-<h4 id="prefix-sum-สองมิติ">Prefix sum สองมิติ<a class="heading-anchor" href="#prefix-sum-สองมิติ" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="maximum-subarray">Maximum subarray<a class="heading-anchor" href="#maximum-subarray" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>โจทย์</strong>: หาช่วงที่ติดกัน (ไม่ว่าง) ที่ผลรวมมากที่สุด</p>
+<p>ให้ <code>cur</code> = ผลรวมมากสุดของช่วงที่ <strong>จบที่ตำแหน่ง <span
+class="math inline">i</span></strong> พอดี มีสองทางเลือก: ต่อจากช่วงที่จบที่
+<span class="math inline">i - 1</span> หรือเริ่มช่วงใหม่ที่ <span
+class="math inline">i</span> วิธีนี้เรียกว่า <strong>Kadane’s
+algorithm</strong> ใช้เวลา <span class="math inline">O(n)</span></p>
+<pre
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> <span class="dt">long</span> cur <span class="op">=</span> a<span class="op">[</span><span class="dv">1</span><span class="op">],</span> best <span class="op">=</span> a<span class="op">[</span><span class="dv">1</span><span class="op">];</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">2</span><span class="op">;</span> i <span class="op">&lt;=</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  cur <span class="op">=</span> max<span class="op">((</span><span class="dt">long</span> <span class="dt">long</span><span class="op">)</span>a<span class="op">[</span>i<span class="op">],</span> cur <span class="op">+</span> a<span class="op">[</span>i<span class="op">]);</span>  <span class="co">// เริ่มใหม่ หรือต่อจากเดิม</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  best <span class="op">=</span> max<span class="op">(</span>best<span class="op">,</span> cur<span class="op">);</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
+<p>เริ่มที่ <code>a[1]</code> ไม่ใช่ 0 เพราะถ้าทุกค่าติดลบ
+คำตอบคือค่าที่ติดลบน้อยที่สุด</p>
+<h2 id="two-pointers-บนช่วง">Two pointers บนช่วง<a class="heading-anchor" href="#two-pointers-บนช่วง" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>โจทย์</strong>: array มีแต่ <strong>จำนวนบวก</strong>
+มีกี่ช่วงที่ผลรวมเท่ากับ <span class="math inline">x</span> (เมื่อ <span
+class="math inline">x \geq 1</span>)</p>
+<p>เมื่อเลื่อนขอบขวา <code>r</code> ผลรวมเพิ่มขึ้น และเมื่อเลื่อนขอบซ้าย
+<code>l</code> ผลรวมลดลง จึงไม่ต้องย้อน <code>l</code> กลับเลย</p>
+<pre
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> l <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> <span class="dt">long</span> sum <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> ways <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> r <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> r <span class="op">&lt;=</span> n<span class="op">;</span> r<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  sum <span class="op">+=</span> a<span class="op">[</span>r<span class="op">];</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span> <span class="op">(</span>sum <span class="op">&gt;</span> x<span class="op">)</span> sum <span class="op">-=</span> a<span class="op">[</span>l<span class="op">++];</span>  <span class="co">// เกินแล้ว ตัดทางซ้ายออก</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>sum <span class="op">==</span> x<span class="op">)</span> ways<span class="op">++;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
+<p>แม้มี <code>while</code> ซ้อนอยู่ แต่ <code>l</code> เลื่อนได้ไม่เกิน <span
+class="math inline">n</span> ครั้งตลอดทั้งโปรแกรม เวลารวมจึงเป็น <span
+class="math inline">O(n)</span></p>
+<p>ถ้ามี <strong>ค่าติดลบ</strong> วิธีนี้ใช้ไม่ได้ เพราะตัดทางซ้ายแล้วผลรวมอาจเพิ่มขึ้น
+ให้ใช้ prefix sum คู่กับ <code>map</code> แทน: ช่วง <span
+class="math inline">\lbrack l,r\rbrack</span> มีผลรวม <span
+class="math inline">x</span> เมื่อ <code>pref[l-1] = pref[r] - x</code>
+จึงนับว่าเคยเจอค่านั้นกี่ครั้ง ใช้เวลา <span class="math inline">O\left( n\log n
+\right)</span></p>
+<pre
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>map<span class="op">&lt;</span><span class="dt">long</span> <span class="dt">long</span><span class="op">,</span> <span class="dt">int</span><span class="op">&gt;</span> seen<span class="op">;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>seen<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">1</span><span class="op">;</span>  <span class="co">// pref[0]</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> <span class="dt">long</span> pref <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> ways <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> r <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> r <span class="op">&lt;=</span> n<span class="op">;</span> r<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  pref <span class="op">+=</span> a<span class="op">[</span>r<span class="op">];</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">auto</span> it <span class="op">=</span> seen<span class="op">.</span>find<span class="op">(</span>pref <span class="op">-</span> x<span class="op">);</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>it <span class="op">!=</span> seen<span class="op">.</span>end<span class="op">())</span> ways <span class="op">+=</span> it<span class="op">-&gt;</span>second<span class="op">;</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  seen<span class="op">[</span>pref<span class="op">]++;</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
+<h2 id="prefix-sum-สองมิติ">Prefix sum สองมิติ<a class="heading-anchor" href="#prefix-sum-สองมิติ" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>สำหรับตาราง ให้ <code>P[i][j]</code> เป็นผลรวมของสี่เหลี่ยมตั้งแต่ <span
 class="math inline">(1,1)</span> ถึง <span
 class="math inline">(i,j)</span> ผลรวมของสี่เหลี่ยม <span
@@ -192,14 +255,14 @@ class="math inline">\left( r_{1},c_{1} \right)</span> ถึง <span
 class="math inline">\left( r_{2},c_{2} \right)</span> หาได้ใน <span
 class="math inline">O(1)</span> ด้วยหลัก inclusion-exclusion</p>
 <pre
-class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;=</span> n<span class="op">;</span> i<span class="op">++)</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> j <span class="op">&lt;=</span> m<span class="op">;</span> j<span class="op">++)</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    P<span class="op">[</span>i<span class="op">][</span>j<span class="op">]</span> <span class="op">=</span> a<span class="op">[</span>i<span class="op">][</span>j<span class="op">]</span> <span class="op">+</span> P<span class="op">[</span>i <span class="op">-</span> <span class="dv">1</span><span class="op">][</span>j<span class="op">]</span> <span class="op">+</span> P<span class="op">[</span>i<span class="op">][</span>j <span class="op">-</span> <span class="dv">1</span><span class="op">]</span> <span class="op">-</span> P<span class="op">[</span>i <span class="op">-</span> <span class="dv">1</span><span class="op">][</span>j <span class="op">-</span> <span class="dv">1</span><span class="op">];</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> <span class="dt">long</span> rect<span class="op">(</span><span class="dt">int</span> r1<span class="op">,</span> <span class="dt">int</span> c1<span class="op">,</span> <span class="dt">int</span> r2<span class="op">,</span> <span class="dt">int</span> c2<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> P<span class="op">[</span>r2<span class="op">][</span>c2<span class="op">]</span> <span class="op">-</span> P<span class="op">[</span>r1 <span class="op">-</span> <span class="dv">1</span><span class="op">][</span>c2<span class="op">]</span> <span class="op">-</span> P<span class="op">[</span>r2<span class="op">][</span>c1 <span class="op">-</span> <span class="dv">1</span><span class="op">]</span> <span class="op">+</span> P<span class="op">[</span>r1 <span class="op">-</span> <span class="dv">1</span><span class="op">][</span>c1 <span class="op">-</span> <span class="dv">1</span><span class="op">];</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h4 id="fenwick-tree">Fenwick Tree<a class="heading-anchor" href="#fenwick-tree" aria-hidden="true" tabindex="-1">#</a></h4>
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;=</span> n<span class="op">;</span> i<span class="op">++)</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> j <span class="op">&lt;=</span> m<span class="op">;</span> j<span class="op">++)</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    P<span class="op">[</span>i<span class="op">][</span>j<span class="op">]</span> <span class="op">=</span> a<span class="op">[</span>i<span class="op">][</span>j<span class="op">]</span> <span class="op">+</span> P<span class="op">[</span>i <span class="op">-</span> <span class="dv">1</span><span class="op">][</span>j<span class="op">]</span> <span class="op">+</span> P<span class="op">[</span>i<span class="op">][</span>j <span class="op">-</span> <span class="dv">1</span><span class="op">]</span> <span class="op">-</span> P<span class="op">[</span>i <span class="op">-</span> <span class="dv">1</span><span class="op">][</span>j <span class="op">-</span> <span class="dv">1</span><span class="op">];</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> <span class="dt">long</span> rect<span class="op">(</span><span class="dt">int</span> r1<span class="op">,</span> <span class="dt">int</span> c1<span class="op">,</span> <span class="dt">int</span> r2<span class="op">,</span> <span class="dt">int</span> c2<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> P<span class="op">[</span>r2<span class="op">][</span>c2<span class="op">]</span> <span class="op">-</span> P<span class="op">[</span>r1 <span class="op">-</span> <span class="dv">1</span><span class="op">][</span>c2<span class="op">]</span> <span class="op">-</span> P<span class="op">[</span>r2<span class="op">][</span>c1 <span class="op">-</span> <span class="dv">1</span><span class="op">]</span> <span class="op">+</span> P<span class="op">[</span>r1 <span class="op">-</span> <span class="dv">1</span><span class="op">][</span>c1 <span class="op">-</span> <span class="dv">1</span><span class="op">];</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
+<h2 id="fenwick-tree">Fenwick Tree<a class="heading-anchor" href="#fenwick-tree" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Fenwick Tree หรือ Binary Indexed Tree ใช้ตอบ range sum และ point update
 ได้เร็ว</p>
 <ul>
@@ -209,78 +272,87 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#c
 \right)</span></p></li>
 <li><p>ใช้หน่วยความจำ <span class="math inline">O(n)</span></p></li>
 </ul>
+<p>ช่อง <code>bit[i]</code> เก็บผลรวมของช่วงยาว <code>i &amp; -i</code> (บิต
+1 ที่ต่ำสุดของ <span class="math inline">i</span>) ที่จบที่ <span
+class="math inline">i</span> เช่น <code>bit[6]</code> เก็บ
+<code>a[5] + a[6]</code> และ <code>bit[8]</code> เก็บ <code>a[1]</code>
+ถึง <code>a[8]</code> การหาผลรวม 1 ถึง 7 จึงใช้แค่สามช่อง:
+<code>bit[7] + bit[6] + bit[4]</code></p>
 <pre
-class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">long</span> <span class="dt">long</span><span class="op">&gt;</span> bit<span class="op">(</span>n <span class="op">+</span> <span class="dv">1</span><span class="op">);</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> add<span class="op">(</span><span class="dt">int</span> idx<span class="op">,</span> <span class="dt">long</span> <span class="dt">long</span> val<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(;</span> idx <span class="op">&lt;=</span> n<span class="op">;</span> idx <span class="op">+=</span> idx <span class="op">&amp;</span> <span class="op">-</span>idx<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    bit<span class="op">[</span>idx<span class="op">]</span> <span class="op">+=</span> val<span class="op">;</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> <span class="dt">long</span> sum<span class="op">(</span><span class="dt">int</span> idx<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">long</span> <span class="dt">long</span> res <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(;</span> idx <span class="op">&gt;</span> <span class="dv">0</span><span class="op">;</span> idx <span class="op">-=</span> idx <span class="op">&amp;</span> <span class="op">-</span>idx<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    res <span class="op">+=</span> bit<span class="op">[</span>idx<span class="op">];</span></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> res<span class="op">;</span></span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> <span class="dt">long</span> range_sum<span class="op">(</span><span class="dt">int</span> l<span class="op">,</span> <span class="dt">int</span> r<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> sum<span class="op">(</span>r<span class="op">)</span> <span class="op">-</span> sum<span class="op">(</span>l <span class="op">-</span> <span class="dv">1</span><span class="op">);</span></span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">long</span> <span class="dt">long</span><span class="op">&gt;</span> bit<span class="op">(</span>n <span class="op">+</span> <span class="dv">1</span><span class="op">);</span>  <span class="co">// index เริ่มที่ 1 เสมอ (ถ้า idx = 0 add จะวนไม่จบ)</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> add<span class="op">(</span><span class="dt">int</span> idx<span class="op">,</span> <span class="dt">long</span> <span class="dt">long</span> val<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(;</span> idx <span class="op">&lt;=</span> n<span class="op">;</span> idx <span class="op">+=</span> idx <span class="op">&amp;</span> <span class="op">-</span>idx<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    bit<span class="op">[</span>idx<span class="op">]</span> <span class="op">+=</span> val<span class="op">;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> <span class="dt">long</span> sum<span class="op">(</span><span class="dt">int</span> idx<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">long</span> <span class="dt">long</span> res <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(;</span> idx <span class="op">&gt;</span> <span class="dv">0</span><span class="op">;</span> idx <span class="op">-=</span> idx <span class="op">&amp;</span> <span class="op">-</span>idx<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    res <span class="op">+=</span> bit<span class="op">[</span>idx<span class="op">];</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> res<span class="op">;</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> <span class="dt">long</span> range_sum<span class="op">(</span><span class="dt">int</span> l<span class="op">,</span> <span class="dt">int</span> r<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> sum<span class="op">(</span>r<span class="op">)</span> <span class="op">-</span> sum<span class="op">(</span>l <span class="op">-</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
 <p>ใช้กับโจทย์ Dynamic Range Sum Queries <a href="#fn1"
 class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>
 ได้โดยตรง</p>
-<h4 id="segment-tree">Segment Tree<a class="heading-anchor" href="#segment-tree" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="segment-tree">Segment Tree<a class="heading-anchor" href="#segment-tree" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Segment Tree เหมาะเมื่อ operation ซับซ้อนกว่า sum เช่น min, max, gcd หรือมี
-range update</p>
+range update (ต้องเพิ่ม lazy propagation ดูบท Advanced Data Structures)</p>
+<p>แต่ละ node เก็บคำตอบของช่วงหนึ่ง root เก็บทั้ง array
+และลูกสองตัวเก็บครึ่งซ้ายกับครึ่งขวา ช่วงใด ๆ จึงประกอบจาก node ไม่เกิน <span
+class="math inline">O\left( \log n \right)</span> ตัว</p>
 <ul>
 <li><p>build: <span class="math inline">O(n)</span></p></li>
 <li><p>query ช่วง: <span class="math inline">O\left( \log n
 \right)</span></p></li>
 <li><p>update หนึ่งตำแหน่ง: <span class="math inline">O\left( \log n
 \right)</span></p></li>
-<li><p>ใช้หน่วยความจำประมาณ <span
-class="math inline">O(4n)</span></p></li>
+<li><p>ใช้หน่วยความจำ <span class="math inline">O(n)</span> โดยจอง <span
+class="math inline">4n</span> ช่องก็พอเสมอ</p></li>
 </ul>
 <pre
-class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">long</span> <span class="dt">long</span><span class="op">&gt;</span> seg<span class="op">(</span><span class="dv">4</span> <span class="op">*</span> n<span class="op">);</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">// node เก็บผลรวมของช่วง [l, r] ลูกคือ 2*node และ 2*node+1</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> build<span class="op">(</span><span class="dt">int</span> node<span class="op">,</span> <span class="dt">int</span> l<span class="op">,</span> <span class="dt">int</span> r<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>l <span class="op">==</span> r<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    seg<span class="op">[</span>node<span class="op">]</span> <span class="op">=</span> a<span class="op">[</span>l<span class="op">];</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span><span class="op">;</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> mid <span class="op">=</span> <span class="op">(</span>l <span class="op">+</span> r<span class="op">)</span> <span class="op">/</span> <span class="dv">2</span><span class="op">;</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  build<span class="op">(</span>node <span class="op">*</span> <span class="dv">2</span><span class="op">,</span> l<span class="op">,</span> mid<span class="op">);</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  build<span class="op">(</span>node <span class="op">*</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> mid <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> r<span class="op">);</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  seg<span class="op">[</span>node<span class="op">]</span> <span class="op">=</span> seg<span class="op">[</span>node <span class="op">*</span> <span class="dv">2</span><span class="op">]</span> <span class="op">+</span> seg<span class="op">[</span>node <span class="op">*</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">1</span><span class="op">];</span></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> update<span class="op">(</span><span class="dt">int</span> node<span class="op">,</span> <span class="dt">int</span> l<span class="op">,</span> <span class="dt">int</span> r<span class="op">,</span> <span class="dt">int</span> pos<span class="op">,</span> <span class="dt">long</span> <span class="dt">long</span> val<span class="op">)</span> <span class="op">{</span>  <span class="co">// a[pos] = val</span></span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>l <span class="op">==</span> r<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    seg<span class="op">[</span>node<span class="op">]</span> <span class="op">=</span> val<span class="op">;</span></span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span><span class="op">;</span></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> mid <span class="op">=</span> <span class="op">(</span>l <span class="op">+</span> r<span class="op">)</span> <span class="op">/</span> <span class="dv">2</span><span class="op">;</span></span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>pos <span class="op">&lt;=</span> mid<span class="op">)</span> update<span class="op">(</span>node <span class="op">*</span> <span class="dv">2</span><span class="op">,</span> l<span class="op">,</span> mid<span class="op">,</span> pos<span class="op">,</span> val<span class="op">);</span></span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span> update<span class="op">(</span>node <span class="op">*</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> mid <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> r<span class="op">,</span> pos<span class="op">,</span> val<span class="op">);</span></span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>  seg<span class="op">[</span>node<span class="op">]</span> <span class="op">=</span> seg<span class="op">[</span>node <span class="op">*</span> <span class="dv">2</span><span class="op">]</span> <span class="op">+</span> seg<span class="op">[</span>node <span class="op">*</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">1</span><span class="op">];</span></span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> <span class="dt">long</span> query<span class="op">(</span><span class="dt">int</span> node<span class="op">,</span> <span class="dt">int</span> l<span class="op">,</span> <span class="dt">int</span> r<span class="op">,</span> <span class="dt">int</span> ql<span class="op">,</span> <span class="dt">int</span> qr<span class="op">)</span> <span class="op">{</span>  <span class="co">// ผลรวม a[ql..qr]</span></span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>qr <span class="op">&lt;</span> l <span class="op">||</span> r <span class="op">&lt;</span> ql<span class="op">)</span> <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span>              <span class="co">// ไม่ทับกันเลย</span></span>
-<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>ql <span class="op">&lt;=</span> l <span class="op">&amp;&amp;</span> r <span class="op">&lt;=</span> qr<span class="op">)</span> <span class="cf">return</span> seg<span class="op">[</span>node<span class="op">];</span>    <span class="co">// อยู่ในช่วงทั้งหมด</span></span>
-<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> mid <span class="op">=</span> <span class="op">(</span>l <span class="op">+</span> r<span class="op">)</span> <span class="op">/</span> <span class="dv">2</span><span class="op">;</span></span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> query<span class="op">(</span>node <span class="op">*</span> <span class="dv">2</span><span class="op">,</span> l<span class="op">,</span> mid<span class="op">,</span> ql<span class="op">,</span> qr<span class="op">)</span> <span class="op">+</span> query<span class="op">(</span>node <span class="op">*</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> mid <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> r<span class="op">,</span> ql<span class="op">,</span> qr<span class="op">);</span></span>
-<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a><span class="co">// เรียกใช้: build(1, 1, n); update(1, 1, n, pos, val); query(1, 1, n, l, r);</span></span></code></pre>
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">long</span> <span class="dt">long</span><span class="op">&gt;</span> seg<span class="op">(</span><span class="dv">4</span> <span class="op">*</span> n<span class="op">);</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co">// node เก็บผลรวมของช่วง [l, r] ลูกคือ 2*node และ 2*node+1</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> build<span class="op">(</span><span class="dt">int</span> node<span class="op">,</span> <span class="dt">int</span> l<span class="op">,</span> <span class="dt">int</span> r<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>l <span class="op">==</span> r<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    seg<span class="op">[</span>node<span class="op">]</span> <span class="op">=</span> a<span class="op">[</span>l<span class="op">];</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> mid <span class="op">=</span> <span class="op">(</span>l <span class="op">+</span> r<span class="op">)</span> <span class="op">/</span> <span class="dv">2</span><span class="op">;</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  build<span class="op">(</span>node <span class="op">*</span> <span class="dv">2</span><span class="op">,</span> l<span class="op">,</span> mid<span class="op">);</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  build<span class="op">(</span>node <span class="op">*</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> mid <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> r<span class="op">);</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  seg<span class="op">[</span>node<span class="op">]</span> <span class="op">=</span> seg<span class="op">[</span>node <span class="op">*</span> <span class="dv">2</span><span class="op">]</span> <span class="op">+</span> seg<span class="op">[</span>node <span class="op">*</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">1</span><span class="op">];</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> update<span class="op">(</span><span class="dt">int</span> node<span class="op">,</span> <span class="dt">int</span> l<span class="op">,</span> <span class="dt">int</span> r<span class="op">,</span> <span class="dt">int</span> pos<span class="op">,</span> <span class="dt">long</span> <span class="dt">long</span> val<span class="op">)</span> <span class="op">{</span>  <span class="co">// a[pos] = val</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>l <span class="op">==</span> r<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    seg<span class="op">[</span>node<span class="op">]</span> <span class="op">=</span> val<span class="op">;</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> mid <span class="op">=</span> <span class="op">(</span>l <span class="op">+</span> r<span class="op">)</span> <span class="op">/</span> <span class="dv">2</span><span class="op">;</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>pos <span class="op">&lt;=</span> mid<span class="op">)</span> update<span class="op">(</span>node <span class="op">*</span> <span class="dv">2</span><span class="op">,</span> l<span class="op">,</span> mid<span class="op">,</span> pos<span class="op">,</span> val<span class="op">);</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span> update<span class="op">(</span>node <span class="op">*</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> mid <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> r<span class="op">,</span> pos<span class="op">,</span> val<span class="op">);</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>  seg<span class="op">[</span>node<span class="op">]</span> <span class="op">=</span> seg<span class="op">[</span>node <span class="op">*</span> <span class="dv">2</span><span class="op">]</span> <span class="op">+</span> seg<span class="op">[</span>node <span class="op">*</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">1</span><span class="op">];</span></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> <span class="dt">long</span> query<span class="op">(</span><span class="dt">int</span> node<span class="op">,</span> <span class="dt">int</span> l<span class="op">,</span> <span class="dt">int</span> r<span class="op">,</span> <span class="dt">int</span> ql<span class="op">,</span> <span class="dt">int</span> qr<span class="op">)</span> <span class="op">{</span>  <span class="co">// ผลรวม a[ql..qr]</span></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>qr <span class="op">&lt;</span> l <span class="op">||</span> r <span class="op">&lt;</span> ql<span class="op">)</span> <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span>              <span class="co">// ไม่ทับกันเลย</span></span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>ql <span class="op">&lt;=</span> l <span class="op">&amp;&amp;</span> r <span class="op">&lt;=</span> qr<span class="op">)</span> <span class="cf">return</span> seg<span class="op">[</span>node<span class="op">];</span>    <span class="co">// อยู่ในช่วงทั้งหมด</span></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> mid <span class="op">=</span> <span class="op">(</span>l <span class="op">+</span> r<span class="op">)</span> <span class="op">/</span> <span class="dv">2</span><span class="op">;</span></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> query<span class="op">(</span>node <span class="op">*</span> <span class="dv">2</span><span class="op">,</span> l<span class="op">,</span> mid<span class="op">,</span> ql<span class="op">,</span> qr<span class="op">)</span> <span class="op">+</span> query<span class="op">(</span>node <span class="op">*</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> mid <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> r<span class="op">,</span> ql<span class="op">,</span> qr<span class="op">);</span></span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a><span class="co">// เรียกใช้: build(1, 1, n); update(1, 1, n, pos, val); query(1, 1, n, l, r);</span></span></code></pre>
 <p>เปลี่ยน <code>+</code> เป็น <code>min</code>, <code>max</code> หรือ
 <code>gcd</code> (และค่าที่คืนเมื่อไม่ทับกันเป็น identity ของ operation นั้น) ก็ได้
 segment tree สำหรับ operation อื่นทันที</p>
-<h4 id="เลือกใช้อะไรดี">เลือกใช้อะไรดี<a class="heading-anchor" href="#เลือกใช้อะไรดี" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="เลือกใช้อะไรดี">เลือกใช้อะไรดี<a class="heading-anchor" href="#เลือกใช้อะไรดี" aria-hidden="true" tabindex="-1">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -293,7 +365,7 @@ segment tree สำหรับ operation อื่นทันที</p>
 <tbody>
 <tr>
 <td>Prefix sum</td>
-<td><span class="math inline">O(1)</span> หลัง preprocess</td>
+<td><span class="math inline">O(n)</span> ต้องคำนวณใหม่</td>
 <td><span class="math inline">O(1)</span></td>
 <td>ไม่มีการแก้ค่า</td>
 </tr>
@@ -317,7 +389,7 @@ segment tree สำหรับ operation อื่นทันที</p>
 </tr>
 </tbody>
 </table>
-<h4 id="แหล่งฝึก">แหล่งฝึก<a class="heading-anchor" href="#แหล่งฝึก" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="แหล่งฝึก">แหล่งฝึก<a class="heading-anchor" href="#แหล่งฝึก" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>Fenwick Tree <a href="#fn2" class="footnote-ref" id="fnref2"
 role="doc-noteref"><sup>2</sup></a></p></li>
@@ -328,7 +400,7 @@ id="fnref4" role="doc-noteref"><sup>4</sup></a></p></li>
 <li><p>Visualgo Segment Tree <a href="#fn5" class="footnote-ref"
 id="fnref5" role="doc-noteref"><sup>5</sup></a></p></li>
 </ul>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -337,9 +409,11 @@ Queries</a> (prefix sum)</p></li>
 <li><p><a href="https://cses.fi/problemset/task/1652">Forest Queries</a>
 (prefix sum 2 มิติ)</p></li>
 <li><p><a href="https://cses.fi/problemset/task/1660">Subarray Sums
-I</a></p></li>
+I</a> (two pointers)</p></li>
+<li><p><a href="https://cses.fi/problemset/task/1661">Subarray Sums
+II</a> (prefix sum + map)</p></li>
 <li><p><a href="https://cses.fi/problemset/task/1643">Maximum Subarray
-Sum</a></p></li>
+Sum</a> (Kadane)</p></li>
 <li><p><a href="https://cses.fi/problemset/task/1648">Dynamic Range Sum
 Queries</a> (Fenwick / segment tree)</p></li>
 <li><p><a href="https://cses.fi/problemset/task/1649">Dynamic Range
@@ -371,10 +445,10 @@ href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </section>
 
 <script defer src="assets/widgets/prefix-sum.js"></script>
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="3000_greedy-algorithm.html" class="prev">Greedy Algorithm</a>
                 <a href="3002_search.html" class="next">Search</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

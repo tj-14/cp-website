@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="graph-algorithm">Graph Algorithm<a class="heading-anchor" href="#graph-algorithm" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="graph-algorithm">Graph Algorithm<a class="heading-anchor" href="#graph-algorithm" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#graph-traversal">Graph traversal</a></li>
                     <li><a href="#graph-applications">Graph applications</a></li>
@@ -139,10 +144,10 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  adj<span class="op">[</span>u<span class="op">].</span>push_back<span class="op">(</span>v<span class="op">);</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  adj<span class="op">[</span>v<span class="op">].</span>push_back<span class="op">(</span>u<span class="op">);</span>  <span class="co">// ลบบรรทัดนี้ถ้าเป็น directed graph</span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h4 id="graph-traversal">Graph traversal<a class="heading-anchor" href="#graph-traversal" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="graph-traversal">Graph traversal<a class="heading-anchor" href="#graph-traversal" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>การเดินสำรวจกราฟ (traversal) คือการเยี่ยมทุกโหนดที่ไปถึงได้จากจุดเริ่มต้น
 โดยแต่ละโหนดเยี่ยมเพียงครั้งเดียว มีสองแบบหลัก</p>
-<h5 id="breadth-first-search-bfs">Breadth-First Search (BFS)<a class="heading-anchor" href="#breadth-first-search-bfs" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="breadth-first-search-bfs">Breadth-First Search (BFS)<a class="heading-anchor" href="#breadth-first-search-bfs" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>BFS เยี่ยมโหนดเป็น <strong>ชั้น</strong> ตามระยะห่างจากจุดเริ่มต้น: ระยะ 0,
 ระยะ 1, ระยะ 2, … โดยใช้ <strong>queue</strong> (เข้าก่อนออกก่อน)</p>
 <p>เพราะเยี่ยมตามลำดับระยะทาง <code>dist[v]</code> ที่ได้จึงเป็น
@@ -161,7 +166,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    q<span class="op">.</span>push<span class="op">(</span>v<span class="op">);</span></span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h5 id="depth-first-search-dfs">Depth-First Search (DFS)<a class="heading-anchor" href="#depth-first-search-dfs" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="depth-first-search-dfs">Depth-First Search (DFS)<a class="heading-anchor" href="#depth-first-search-dfs" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>DFS เดิน <strong>ลึก</strong> ไปเรื่อย ๆ จนไปต่อไม่ได้ แล้วจึงถอยกลับ
 (backtrack) มาลองทางอื่น เขียนด้วย recursion ได้สั้นที่สุด</p>
 <pre
@@ -211,8 +216,8 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#c
 </tr>
 </tbody>
 </table>
-<h4 id="graph-applications">Graph applications<a class="heading-anchor" href="#graph-applications" aria-hidden="true" tabindex="-1">#</a></h4>
-<h5 id="connected-components">Connected components<a class="heading-anchor" href="#connected-components" aria-hidden="true" tabindex="-1">#</a></h5>
+<h2 id="graph-applications">Graph applications<a class="heading-anchor" href="#graph-applications" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="connected-components">Connected components<a class="heading-anchor" href="#connected-components" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>วนทุกโหนด ถ้าเจอโหนดที่ยังไม่ถูกเยี่ยม แปลว่าเจอ component ใหม่ ให้ DFS จากโหนดนั้น
 กราฟ <strong>connected</strong> ก็ต่อเมื่อมีเพียง 1 component</p>
 <pre
@@ -223,7 +228,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#c
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    dfs<span class="op">(</span>u<span class="op">);</span></span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h5 id="grid-เป็นกราฟ">Grid เป็นกราฟ<a class="heading-anchor" href="#grid-เป็นกราฟ" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="grid-เป็นกราฟ">Grid เป็นกราฟ<a class="heading-anchor" href="#grid-เป็นกราฟ" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ตาราง (grid) คือกราฟที่แต่ละช่องเป็นโหนด และเชื่อมกับช่องข้างเคียง 4 ทิศ ไม่ต้องสร้าง
 <code>adj</code> จริง ให้คำนวณเพื่อนบ้านตอนเดิน</p>
 <pre
@@ -240,7 +245,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#c
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
 <p>ระวัง: grid ขนาด <span class="math inline">1000 \times 1000</span>
 อาจทำให้ recursion ลึกถึงหนึ่งล้านชั้น ถ้าเสี่ยงให้ใช้ BFS แทน</p>
-<h5 id="cycle-detection-undirected">Cycle detection (undirected)<a class="heading-anchor" href="#cycle-detection-undirected" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="cycle-detection-undirected">Cycle detection (undirected)<a class="heading-anchor" href="#cycle-detection-undirected" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ระหว่าง DFS ถ้าเจอเพื่อนบ้านที่เคยเยี่ยมแล้ว <strong>และไม่ใช่ parent</strong>
 ที่เพิ่งเดินมา แปลว่ามี cycle</p>
 <pre
@@ -256,7 +261,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#c
 โหนดและไม่มี cycle จะมี edge พอดี <span class="math inline">c - 1</span> เส้น
 (เป็นต้นไม้) (ถ้ากราฟมี edge ซ้ำระหว่างคู่เดิม ต้องเช็คด้วย id ของ edge แทน
 parent)</p>
-<h5 id="bipartite-check">Bipartite check<a class="heading-anchor" href="#bipartite-check" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="bipartite-check">Bipartite check<a class="heading-anchor" href="#bipartite-check" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>กราฟเป็น <strong>bipartite</strong>
 ถ้าระบายสีโหนดด้วยสองสีได้โดยโหนดที่ติดกันมีสีต่างกันเสมอ ให้ BFS
 แล้วระบายเพื่อนบ้านด้วยสีตรงข้าม ถ้าเจอเพื่อนบ้านสีเดียวกันแปลว่าไม่ใช่ bipartite (มี
@@ -282,14 +287,14 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#c
 <span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
 <span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h4 id="weighted-shortest-path">Weighted shortest path<a class="heading-anchor" href="#weighted-shortest-path" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="weighted-shortest-path">Weighted shortest path<a class="heading-anchor" href="#weighted-shortest-path" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>เมื่อ edge มีน้ำหนัก BFS ใช้ไม่ได้อีกแล้ว เพราะ path ที่ผ่าน edge
 น้อยกว่าอาจยาวกว่า</p>
 <p>ทุกอัลกอริทึมในส่วนนี้ใช้ขั้นตอน <strong>relax</strong> เหมือนกัน: ถ้าไป
 <code>v</code> ผ่าน <code>u</code> แล้วสั้นกว่าเดิมให้อัปเดต</p>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>dist<span class="op">[</span>u<span class="op">]</span> <span class="op">+</span> w <span class="op">&lt;</span> dist<span class="op">[</span>v<span class="op">])</span> dist<span class="op">[</span>v<span class="op">]</span> <span class="op">=</span> dist<span class="op">[</span>u<span class="op">]</span> <span class="op">+</span> w<span class="op">;</span></span></code></pre>
-<h5 id="dijkstra-s-algorithm">Dijkstra’s Algorithm<a class="heading-anchor" href="#dijkstra-s-algorithm" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="dijkstra-s-algorithm">Dijkstra’s Algorithm<a class="heading-anchor" href="#dijkstra-s-algorithm" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ใช้กับกราฟที่ <strong>ไม่มี edge น้ำหนักติดลบ</strong> เลือกโหนดที่
 <code>dist</code> น้อยที่สุดที่ยังไม่ได้ยืนยันด้วย priority queue
 โหนดนั้นจะมีระยะถูกต้องแน่นอน แล้ว relax เพื่อนบ้านของมัน</p>
@@ -313,12 +318,13 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb9-1"><a href="#c
 <p>Time complexity <span class="math inline">O\left( (n + m)\log n
 \right)</span> ระวังใช้ <code>long long</code> เมื่อผลรวมน้ำหนักอาจเกิน <span
 class="math inline">2^{31}</span></p>
-<h5 id="bellman-ford">Bellman-Ford<a class="heading-anchor" href="#bellman-ford" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="bellman-ford">Bellman-Ford<a class="heading-anchor" href="#bellman-ford" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Relax <strong>ทุก edge</strong> ซ้ำ <span class="math inline">n -
 1</span> รอบ (shortest path ไม่มี cycle จึงมี edge ไม่เกิน <span
 class="math inline">n - 1</span> เส้น) ใช้ได้แม้มีน้ำหนักติดลบ ถ้ารอบที่ <span
 class="math inline">n</span> ยัง relax ได้อีก แปลว่ามี <strong>negative
-cycle</strong> ที่ไปถึงได้จาก <span class="math inline">s</span></p>
+cycle</strong> ที่ไปถึงได้จาก <span class="math inline">s</span> (ถ้าต้องหา
+negative cycle ที่ใดก็ได้ในกราฟ ให้เริ่มด้วย <code>dist = 0</code> ทุกโหนด)</p>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> Edge <span class="op">{</span> <span class="dt">int</span> u<span class="op">,</span> v<span class="op">;</span> <span class="dt">long</span> <span class="dt">long</span> w<span class="op">;</span> <span class="op">};</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span>Edge<span class="op">&gt;</span> edges<span class="op">;</span></span>
@@ -335,12 +341,12 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb10-1"><a href="#
 <span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>dist<span class="op">[</span>u<span class="op">]</span> <span class="op">!=</span> INF <span class="op">&amp;&amp;</span> dist<span class="op">[</span>u<span class="op">]</span> <span class="op">+</span> w <span class="op">&lt;</span> dist<span class="op">[</span>v<span class="op">])</span> negativeCycle <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
 <span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
 <p>Time complexity <span class="math inline">O(nm)</span></p>
-<h5 id="floyd-warshall">Floyd-Warshall<a class="heading-anchor" href="#floyd-warshall" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="floyd-warshall">Floyd-Warshall<a class="heading-anchor" href="#floyd-warshall" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>หาระยะสั้นสุดของ <strong>ทุกคู่</strong> โหนด <code>d[i][j]</code> หลังรอบที่
 <code>k</code> คือระยะสั้นสุดที่ใช้โหนด <span class="math inline">0..k</span>
 เป็นจุดกลางทาง (นี่คือ DP) ต้องวน <code>k</code> เป็น loop นอกสุดเสมอ</p>
 <pre
-class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">// เริ่มต้น: d[i][i] = 0, d[u][v] = w ถ้ามี edge, ที่เหลือ = INF</span></span>
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">// เริ่มต้น: d[i][i] = 0, d[u][v] = w ที่น้อยสุดถ้ามี edge ซ้ำ, ที่เหลือ = INF</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> k <span class="op">&lt;</span> n<span class="op">;</span> k<span class="op">++)</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> n<span class="op">;</span> j<span class="op">++)</span></span>
@@ -349,7 +355,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb11-1"><a href="#
 <p>Time complexity <span class="math inline">O\left( n^{3}
 \right)</span> จึงใช้ได้กับ <span class="math inline">n</span> ไม่เกินประมาณ
 500</p>
-<h5 id="เลือกใช้อะไรดี">เลือกใช้อะไรดี<a class="heading-anchor" href="#เลือกใช้อะไรดี" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="เลือกใช้อะไรดี">เลือกใช้อะไรดี<a class="heading-anchor" href="#เลือกใช้อะไรดี" aria-hidden="true" tabindex="-1">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -386,11 +392,11 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb11-1"><a href="#
 </tr>
 </tbody>
 </table>
-<h4 id="minimum-spanning-tree-mst">Minimum Spanning Tree (MST)<a class="heading-anchor" href="#minimum-spanning-tree-mst" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="minimum-spanning-tree-mst">Minimum Spanning Tree (MST)<a class="heading-anchor" href="#minimum-spanning-tree-mst" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Spanning tree คือการเลือก edge <span class="math inline">n - 1</span>
 เส้นที่เชื่อมทุกโหนดโดยไม่มี cycle MST คือ spanning tree ที่ผลรวมน้ำหนักน้อยที่สุด เช่น
 สร้างถนนให้ทุกเมืองไปถึงกันได้โดยค่าใช้จ่ายน้อยที่สุด</p>
-<h5 id="union-find-disjoint-set-union">Union-Find (Disjoint Set Union)<a class="heading-anchor" href="#union-find-disjoint-set-union" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="union-find-disjoint-set-union">Union-Find (Disjoint Set Union)<a class="heading-anchor" href="#union-find-disjoint-set-union" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>เก็บว่าแต่ละโหนดอยู่กลุ่มไหน รองรับสองคำสั่ง: <code>find(x)</code>
 หาตัวแทนของกลุ่ม และ <code>unite(a, b)</code> รวมสองกลุ่ม เมื่อใช้ path
 compression และ union by size แต่ละคำสั่งเร็วจนเกือบเป็น <span
@@ -411,7 +417,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb12-1"><a href="#
 <span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="kw">true</span><span class="op">;</span></span>
 <span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
 <span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="co">// เริ่มต้น: par[i] = i, sz[i] = 1</span></span></code></pre>
-<h5 id="kruskal-s-algorithm">Kruskal’s Algorithm<a class="heading-anchor" href="#kruskal-s-algorithm" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="kruskal-s-algorithm">Kruskal’s Algorithm<a class="heading-anchor" href="#kruskal-s-algorithm" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>เรียง edge จากน้ำหนักน้อยไปมาก แล้วหยิบทีละเส้น ถ้าเส้นนั้นไม่ทำให้เกิด cycle
 (สองปลายอยู่คนละกลุ่ม) ให้เลือกใส่ MST</p>
 <pre
@@ -428,7 +434,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb13-1"><a href="#
 <span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="co">// ถ้า used &lt; n - 1 แปลว่ากราฟไม่ connected จึงไม่มี MST</span></span></code></pre>
 <p>Time complexity <span class="math inline">O\left( m\log m
 \right)</span> จากการ sort</p>
-<h5 id="prim-s-algorithm">Prim’s Algorithm<a class="heading-anchor" href="#prim-s-algorithm" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="prim-s-algorithm">Prim’s Algorithm<a class="heading-anchor" href="#prim-s-algorithm" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>เริ่มจากโหนดเดียว แล้วขยายต้นไม้ทีละโหนดด้วย edge ที่เบาที่สุดที่ออกจากต้นไม้ เขียนคล้าย
 Dijkstra</p>
 <pre
@@ -448,10 +454,10 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb14-1"><a href="#
 <span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
 <p>Time complexity <span class="math inline">O\left( m\log m
 \right)</span></p>
-<h4 id="tree-algorithms">Tree algorithms<a class="heading-anchor" href="#tree-algorithms" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="tree-algorithms">Tree algorithms<a class="heading-anchor" href="#tree-algorithms" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ต้นไม้ (tree) คือกราฟ connected ที่ไม่มี cycle มี <span class="math inline">n
 - 1</span> edge และมี path เดียวระหว่างทุกคู่โหนด</p>
-<h5 id="diameter">Diameter<a class="heading-anchor" href="#diameter" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="diameter">Diameter<a class="heading-anchor" href="#diameter" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Diameter คือ path ที่ยาวที่สุดในต้นไม้ หาได้ด้วยการ BFS/DFS สองครั้ง</p>
 <ol>
 <li><p>เริ่มจากโหนดใดก็ได้ <span class="math inline">a</span>
@@ -463,7 +469,7 @@ class="math inline">c</span></p></li>
 class="math inline">c</span> คือ diameter</p></li>
 </ol>
 <p>(อีกวิธีคือ DP บนต้นไม้: ที่แต่ละโหนด รวมความลึกของลูกสองสายที่ลึกที่สุด)</p>
-<h5 id="lowest-common-ancestor-lca">Lowest Common Ancestor (LCA)<a class="heading-anchor" href="#lowest-common-ancestor-lca" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="lowest-common-ancestor-lca">Lowest Common Ancestor (LCA)<a class="heading-anchor" href="#lowest-common-ancestor-lca" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>LCA ของ <span class="math inline">a</span> และ <span
 class="math inline">b</span> คือบรรพบุรุษร่วมที่ลึกที่สุด ใช้ <strong>binary
 lifting</strong>: เก็บ <code>up[j][v]</code> = บรรพบุรุษชั้นที่ <span
@@ -471,7 +477,7 @@ class="math inline">2^{j}</span> ของ <code>v</code> แล้วกระ�
 class="math inline">2^{j}</span> ทำให้ตอบแต่ละคำถามได้ใน <span
 class="math inline">O\left( \log n \right)</span></p>
 <pre
-class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> LOG <span class="op">=</span> <span class="dv">17</span><span class="op">;</span>  <span class="co">// 2^17 &gt; 100000</span></span>
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> LOG <span class="op">=</span> <span class="dv">18</span><span class="op">;</span>  <span class="co">// 2^18 &gt; 200000 (n สูงสุดของโจทย์ CSES)</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> up<span class="op">[</span>LOG<span class="op">][</span>N<span class="op">],</span> depth<span class="op">[</span>N<span class="op">];</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> dfs<span class="op">(</span><span class="dt">int</span> u<span class="op">,</span> <span class="dt">int</span> p<span class="op">)</span> <span class="op">{</span></span>
@@ -494,17 +500,17 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb15-1"><a href="#
 <span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> up<span class="op">[</span><span class="dv">0</span><span class="op">][</span>a<span class="op">];</span></span>
 <span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
 <span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a><span class="co">// เรียก dfs(root, root) ก่อน ราก (root) จะเป็นบรรพบุรุษของตัวเอง</span></span></code></pre>
-<h5 id="euler-tour-technique">Euler Tour Technique<a class="heading-anchor" href="#euler-tour-technique" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="euler-tour-technique">Euler Tour Technique<a class="heading-anchor" href="#euler-tour-technique" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>DFS แล้วบันทึกเวลาเข้า <code>tin[u]</code> และเวลาออก
 <code>tout[u]</code> ของแต่ละโหนด subtree ของ <code>u</code>
 จะกลายเป็นช่วงต่อเนื่อง <code>[tin[u], tout[u]]</code> ใน array จึงใช้ prefix
 sum หรือ segment tree ตอบคำถามเกี่ยวกับ subtree ได้ (อ่านเพิ่ม: USACO Guide
 Euler Tour <a href="#fn1" class="footnote-ref" id="fnref1"
 role="doc-noteref"><sup>1</sup></a> และโจทย์ CSES Subtree Queries)</p>
-<h4 id="strongly-connected-components-scc">Strongly Connected Components (SCC)<a class="heading-anchor" href="#strongly-connected-components-scc" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="strongly-connected-components-scc">Strongly Connected Components (SCC)<a class="heading-anchor" href="#strongly-connected-components-scc" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ใน directed graph กลุ่มโหนดที่ <strong>ทุกคู่เดินไปหากันได้ทั้งสองทาง</strong>
 เรียกว่า SCC</p>
-<h5 id="kosaraju-s-algorithm">Kosaraju’s Algorithm<a class="heading-anchor" href="#kosaraju-s-algorithm" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="kosaraju-s-algorithm">Kosaraju’s Algorithm<a class="heading-anchor" href="#kosaraju-s-algorithm" aria-hidden="true" tabindex="-1">#</a></h3>
 <ol>
 <li><p>DFS บนกราฟเดิม และเก็บโหนดลง list ตามลำดับที่ <strong>ออกจาก</strong>
 DFS (post-order)</p></li>
@@ -535,7 +541,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb16-1"><a href="#
 <span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>comp<span class="op">[</span>u<span class="op">]</span> <span class="op">==</span> <span class="op">-</span><span class="dv">1</span><span class="op">)</span> dfs2<span class="op">(</span>u<span class="op">,</span> count<span class="op">++);</span></span>
 <span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
 <p>Time complexity <span class="math inline">O(n + m)</span></p>
-<h4 id="ลองคิด">ลองคิด<a class="heading-anchor" href="#ลองคิด" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ลองคิด">ลองคิด<a class="heading-anchor" href="#ลองคิด" aria-hidden="true" tabindex="-1">#</a></h2>
 <ol>
 <li><p>บนกราฟตัวอย่างใน widget ถ้าเริ่มที่โหนด 7 โหนดไหนถูกเยี่ยมเป็นลำดับสุดท้ายใน
 BFS</p></li>
@@ -544,7 +550,7 @@ BFS</p></li>
 <li><p>ใน Floyd-Warshall ถ้าย้าย loop <code>k</code>
 ไปไว้ในสุดจะเกิดอะไรขึ้น</p></li>
 </ol>
-<h5 id="เฉลย">เฉลย<a class="heading-anchor" href="#เฉลย" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="เฉลย">เฉลย<a class="heading-anchor" href="#เฉลย" aria-hidden="true" tabindex="-1">#</a></h3>
 <ol>
 <li><p>โหนด 0 (ระยะ 3) ลองตรวจด้วย widget ได้</p></li>
 <li><p>ตัวอย่าง edge <span class="math inline">s \rightarrow a</span>
@@ -558,7 +564,7 @@ class="math inline">a</span> ออกจาก priority queue ที่ระ�
 <li><p>คำตอบผิด เพราะตอนคำนวณ <code>d[i][j]</code> ค่า
 <code>d[i][k]</code> และ <code>d[k][j]</code> ยังไม่ได้ใช้จุดกลางครบ</p></li>
 </ol>
-<h4 id="เพิ่มเติม">เพิ่มเติม<a class="heading-anchor" href="#เพิ่มเติม" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="เพิ่มเติม">เพิ่มเติม<a class="heading-anchor" href="#เพิ่มเติม" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>ตะลุยโจทย์ Graph ระดับโหดใน Competitive Programming (aquablitz11) <a
 href="#fn2" class="footnote-ref" id="fnref2"
@@ -581,7 +587,7 @@ id="fnref9" role="doc-noteref"><sup>9</sup></a> ต่อยอดจาก Dijk
 <li><p>Johnson’s algorithm ใช้ Bellman-Ford ปรับน้ำหนักให้ไม่ติดลบ แล้วรัน
 Dijkstra จากทุกโหนด</p></li>
 </ul>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -610,7 +616,7 @@ II</a> (LCA)</p></li>
 <li><p><a href="https://cses.fi/problemset/task/1683">Planets and
 Kingdoms</a> (SCC)</p></li>
 </ul>
-<h5 id="โจทย์จาก-mwit-grader">โจทย์จาก MWIT Grader<a class="heading-anchor" href="#โจทย์จาก-mwit-grader" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="โจทย์จาก-mwit-grader">โจทย์จาก MWIT Grader<a class="heading-anchor" href="#โจทย์จาก-mwit-grader" aria-hidden="true" tabindex="-1">#</a></h3>
 <ul>
 <li><p>Search: <a
 href="https://grader.mwit.ac.th/problem/vance">vance</a> (DFS
@@ -680,10 +686,10 @@ href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </section>
 
 <script defer src="assets/widgets/graph-traversal.js"></script>
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="3005_divide-conquer.html" class="prev">Divide and Conquer</a>
                 <a href="3101_topo-sort.html" class="next">Topological Sort</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

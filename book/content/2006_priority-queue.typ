@@ -6,11 +6,11 @@
 === คำอธิบาย
 
 - Priority queue คล้าย queue แต่สมาชิกแต่ละตัวมี *priority* และตัวที่ priority สูงสุดจะถูกนำออกก่อนเสมอ ไม่ว่าจะเข้ามาเมื่อไร
-- ถ้า priority เท่ากัน `priority_queue` ของ STL *ไม่รับประกัน* ว่าตัวไหนออกก่อน ถ้าลำดับสำคัญให้ใส่ค่าที่ใช้ตัดสินเพิ่ม เช่น เก็บ pair ของ (priority, ลำดับที่เข้า)
+- ถ้า priority เท่ากัน `priority_queue` ของ STL *ไม่รับประกัน* ว่าตัวไหนออกก่อน ถ้าลำดับสำคัญให้ใส่ค่าที่ใช้ตัดสินเพิ่ม เช่น เก็บ pair ของ (priority, ลำดับที่เข้า) โดยใน max-heap ให้เก็บลำดับเป็นค่าติดลบ เพื่อให้ตัวที่เข้าก่อนออกก่อน
 
 #figure(
   image("../assets/diagrams/priority-queue.svg", width: 86%),
-  caption: [Priority queue removes the highest-priority item first. Original diagram for this guide.],
+  caption: [B ถูกนำออกก่อน เพราะมี priority สูงสุด (p=8) แม้ไม่ได้เข้ามาก่อน],
 )
 
 === Operations

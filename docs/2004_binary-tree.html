@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="binary-tree">Binary Tree<a class="heading-anchor" href="#binary-tree" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="binary-tree">Binary Tree<a class="heading-anchor" href="#binary-tree" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#คำอธิบาย">คำอธิบาย</a></li>
                     <li><a href="#คำศัพท์">คำศัพท์</a></li>
@@ -126,19 +131,19 @@
                     <li><a href="#โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)</a></li>
                 </ul>
             </nav>
-<h4 id="คำอธิบาย">คำอธิบาย<a class="heading-anchor" href="#คำอธิบาย" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="คำอธิบาย">คำอธิบาย<a class="heading-anchor" href="#คำอธิบาย" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><strong>Tree</strong> คือโครงสร้างข้อมูลแบบลำดับชั้น (hierarchical) ต่างจาก
 array, linked list, stack และ queue ที่เป็นเชิงเส้น <strong>Binary
 tree</strong> คือ tree ที่แต่ละ node มีลูกได้ไม่เกินสองตัว เรียกว่า <strong>left
 child</strong> และ <strong>right child</strong></p>
 <figure>
-<p><img
+<p><img alt="Binary tree: L และ R เป็นลูกซ้ายและลูกขวาของ root"
 src="assets/diagrams/binary-tree.svg"
 style="width:82.0%" /></p>
-<figcaption><p>Binary tree. Original diagram for this
-guide.</p></figcaption>
+<figcaption><p>Binary tree: L และ R เป็นลูกซ้ายและลูกขวาของ
+root</p></figcaption>
 </figure>
-<h4 id="คำศัพท์">คำศัพท์<a class="heading-anchor" href="#คำศัพท์" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="คำศัพท์">คำศัพท์<a class="heading-anchor" href="#คำศัพท์" aria-hidden="true" tabindex="-1">#</a></h2>
 <pre><code>       j        &lt;-- root (depth 0)
      /   \
     f     k     &lt;-- depth 1
@@ -158,7 +163,7 @@ guide.</p></figcaption>
 <li><p><strong>height</strong> ของ tree: depth ที่มากที่สุด (tree ด้านบนสูง
 2)</p></li>
 </ul>
-<h4 id="ชนิดของ-binary-tree">ชนิดของ binary tree<a class="heading-anchor" href="#ชนิดของ-binary-tree" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ชนิดของ-binary-tree">ชนิดของ binary tree<a class="heading-anchor" href="#ชนิดของ-binary-tree" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p><strong>Full</strong>: ทุก node มีลูก 0 หรือ 2 ตัว</p></li>
 <li><p><strong>Complete</strong>: ทุกชั้นเต็มยกเว้นชั้นล่างสุดซึ่งเติมจากซ้ายไปขวา
@@ -169,15 +174,15 @@ class="math inline">h</span></p></li>
 <li><p><strong>Balanced</strong>: ความสูงเป็น <span
 class="math inline">O\left( \log n \right)</span></p></li>
 </ul>
-<h4 id="เมื่อไรใช้-tree">เมื่อไรใช้ tree<a class="heading-anchor" href="#เมื่อไรใช้-tree" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="เมื่อไรใช้-tree">เมื่อไรใช้ tree<a class="heading-anchor" href="#เมื่อไรใช้-tree" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>ข้อมูลที่มีลำดับชั้น เช่น ระบบไฟล์ ผังองค์กร</p></li>
 <li><p>เมื่อรวมกับการจัดเรียงบางอย่าง เช่น BST หรือ heap จะค้นหา เพิ่ม และลบได้ใน
 <span class="math inline">O\left( \log n \right)</span></p></li>
 <li><p>โจทย์กราฟจำนวนมากเป็น tree (กราฟ connected ที่ไม่มี cycle)</p></li>
 </ul>
-<h4 id="การเก็บ-binary-tree">การเก็บ binary tree<a class="heading-anchor" href="#การเก็บ-binary-tree" aria-hidden="true" tabindex="-1">#</a></h4>
-<h5 id="ด้วย-pointer">ด้วย pointer<a class="heading-anchor" href="#ด้วย-pointer" aria-hidden="true" tabindex="-1">#</a></h5>
+<h2 id="การเก็บ-binary-tree">การเก็บ binary tree<a class="heading-anchor" href="#การเก็บ-binary-tree" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="ด้วย-pointer">ด้วย pointer<a class="heading-anchor" href="#ด้วย-pointer" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> Node <span class="op">{</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> data<span class="op">;</span></span>
@@ -196,19 +201,21 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co">    /</span></span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co">   4</span></span>
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co">*/</span></span></code></pre>
-<h5 id="ด้วย-array-ของลูก-นิยมในการแข่งขัน">ด้วย array ของลูก (นิยมในการแข่งขัน)<a class="heading-anchor" href="#ด้วย-array-ของลูก-นิยมในการแข่งขัน" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="ด้วย-array-ของลูก-นิยมในการแข่งขัน">ด้วย array ของลูก (นิยมในการแข่งขัน)<a class="heading-anchor" href="#ด้วย-array-ของลูก-นิยมในการแข่งขัน" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>โจทย์มักให้ node เป็นหมายเลข <span class="math inline">1..n</span>
 พร้อมลูกซ้ายและขวา เก็บใน array ได้ทันที (0 = ไม่มีลูก)</p>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> L<span class="op">[</span>N<span class="op">],</span> R<span class="op">[</span>N<span class="op">];</span>  <span class="co">// L[u], R[u] = ลูกซ้าย/ขวาของ u</span></span></code></pre>
-<h5 id="ด้วย-index-สำหรับ-complete-tree">ด้วย index (สำหรับ complete tree)<a class="heading-anchor" href="#ด้วย-index-สำหรับ-complete-tree" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="ด้วย-index-สำหรับ-complete-tree">ด้วย index (สำหรับ complete tree)<a class="heading-anchor" href="#ด้วย-index-สำหรับ-complete-tree" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ถ้าเป็น complete tree และเริ่ม index ที่ 1: ลูกของ <span
 class="math inline">i</span> คือ <span class="math inline">2i</span> และ
 <span class="math inline">2i + 1</span> และ parent คือ <span
 class="math inline">\left\lfloor \frac{i}{2} \right\rfloor</span>
 ไม่ต้องเก็บ pointer เลย (ใช้ใน heap และ segment tree)</p>
-<h4 id="traversal">Traversal<a class="heading-anchor" href="#traversal" aria-hidden="true" tabindex="-1">#</a></h4>
-<p>การเยี่ยมทุก node มีสามแบบหลักตามจังหวะที่ประมวลผล node เทียบกับลูก</p>
+<h2 id="traversal">Traversal<a class="heading-anchor" href="#traversal" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>การเยี่ยมทุก node ด้วย recursion มีสามแบบ ต่างกันที่จังหวะประมวลผล node
+เทียบกับลูก (pre = ก่อน, in = ระหว่าง, post = หลัง) ส่วนแบบที่สี่คือ level order
+ไล่ทีละชั้นด้วย queue</p>
 <table>
 <thead>
 <tr>
@@ -250,7 +257,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#c
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">// inorder และ postorder สลับตำแหน่งบรรทัด cout</span></span></code></pre>
 <p>ลองดู traversal ทั้งสี่แบบทีละ node ได้ใน widget ของบท Binary Search
 Tree</p>
-<h4 id="คำนวณค่าด้วย-recursion">คำนวณค่าด้วย recursion<a class="heading-anchor" href="#คำนวณค่าด้วย-recursion" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="คำนวณค่าด้วย-recursion">คำนวณค่าด้วย recursion<a class="heading-anchor" href="#คำนวณค่าด้วย-recursion" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>หลายคำถามเกี่ยวกับ tree ตอบได้จากคำตอบของ subtree ซ้ายและขวา</p>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> size<span class="op">(</span>Node<span class="op">*</span> t<span class="op">)</span> <span class="op">{</span>    <span class="co">// จำนวน node</span></span>
@@ -264,21 +271,24 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#c
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
 <p>ทั้งสองฟังก์ชันเยี่ยมทุก node ครั้งเดียว จึงเป็น <span
 class="math inline">O(n)</span></p>
-<h4 id="tree-ทั่วไป-ลูกกี่ตัวก็ได้">Tree ทั่วไป (ลูกกี่ตัวก็ได้)<a class="heading-anchor" href="#tree-ทั่วไป-ลูกกี่ตัวก็ได้" aria-hidden="true" tabindex="-1">#</a></h4>
-<p>ในโจทย์ส่วนใหญ่ tree ไม่จำกัดจำนวนลูก ให้เก็บแบบ adjacency list เหมือนกราฟ แล้ว
-DFS โดยจำ parent ไว้เพื่อไม่เดินย้อนกลับ</p>
+<h2 id="tree-ทั่วไป-ลูกกี่ตัวก็ได้">Tree ทั่วไป (ลูกกี่ตัวก็ได้)<a class="heading-anchor" href="#tree-ทั่วไป-ลูกกี่ตัวก็ได้" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>ในโจทย์ส่วนใหญ่ tree ไม่จำกัดจำนวนลูก และให้ edge มาโดยไม่บอกว่าใครเป็น parent
+ให้เก็บแบบ adjacency list เหมือนกราฟ แล้ว DFS โดยจำ parent
+ไว้เพื่อไม่เดินย้อนกลับ</p>
 <pre
-class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> children<span class="op">[</span>N<span class="op">];</span></span>
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> adj<span class="op">[</span>N<span class="op">];</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> sub<span class="op">[</span>N<span class="op">];</span>  <span class="co">// sub[u] = จำนวน node ใน subtree ของ u</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> dfs<span class="op">(</span><span class="dt">int</span> u<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> dfs<span class="op">(</span><span class="dt">int</span> u<span class="op">,</span> <span class="dt">int</span> parent<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  sub<span class="op">[</span>u<span class="op">]</span> <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> v <span class="op">:</span> children<span class="op">[</span>u<span class="op">])</span> <span class="op">{</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    dfs<span class="op">(</span>v<span class="op">);</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    sub<span class="op">[</span>u<span class="op">]</span> <span class="op">+=</span> sub<span class="op">[</span>v<span class="op">];</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> v <span class="op">:</span> adj<span class="op">[</span>u<span class="op">])</span> <span class="op">{</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>v <span class="op">==</span> parent<span class="op">)</span> <span class="cf">continue</span><span class="op">;</span>  <span class="co">// ไม่เดินย้อนกลับ</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    dfs<span class="op">(</span>v<span class="op">,</span> u<span class="op">);</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    sub<span class="op">[</span>u<span class="op">]</span> <span class="op">+=</span> sub<span class="op">[</span>v<span class="op">];</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co">// เรียก dfs(root, 0) เมื่อ node เริ่มที่หมายเลข 1</span></span></code></pre>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -293,10 +303,10 @@ I</a></p></li>
 Set</a> และ <a
 href="https://programming.in.th/">programming.in.th</a></p>
 
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="2002_dynamic-array.html" class="prev">Dynamic Array</a>
                 <a href="2008_heap.html" class="next">Heap</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

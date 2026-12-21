@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="c-syntax">C++ Syntax<a class="heading-anchor" href="#c-syntax" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="c-syntax">C++ Syntax<a class="heading-anchor" href="#c-syntax" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#เครื่องมือที่ใช้เขียน">เครื่องมือที่ใช้เขียน</a></li>
                     <li><a href="#โค้ดเริ่มต้น">โค้ดเริ่มต้น</a></li>
@@ -131,7 +136,7 @@
             </nav>
 <p>บทนี้สรุปภาษา C++ เท่าที่ต้องใช้ในการแข่งขัน ถ้าเคยเขียนภาษาอื่นมาก่อน ให้สังเกตจุดที่
 C++ ต่างออกไป เช่น ต้องประกาศชนิดตัวแปรและระวังค่าล้น (overflow)</p>
-<h4 id="เครื่องมือที่ใช้เขียน">เครื่องมือที่ใช้เขียน<a class="heading-anchor" href="#เครื่องมือที่ใช้เขียน" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="เครื่องมือที่ใช้เขียน">เครื่องมือที่ใช้เขียน<a class="heading-anchor" href="#เครื่องมือที่ใช้เขียน" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>เริ่มด้วย VS Code <a href="#fn1" class="footnote-ref" id="fnref1"
 role="doc-noteref"><sup>1</sup></a> กับ extension Competitive Programming
@@ -142,7 +147,7 @@ role="doc-noteref"><sup>2</sup></a> ซึ่งช่วยรันโค้�
 <code>g++ -std=c++17 -O2 -Wall a.cpp -o a</code> (<code>-Wall</code>
 ช่วยเตือนข้อผิดพลาดที่พบบ่อย)</p></li>
 </ul>
-<h4 id="โค้ดเริ่มต้น">โค้ดเริ่มต้น<a class="heading-anchor" href="#โค้ดเริ่มต้น" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โค้ดเริ่มต้น">โค้ดเริ่มต้น<a class="heading-anchor" href="#โค้ดเริ่มต้น" aria-hidden="true" tabindex="-1">#</a></h2>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;bits/stdc++.h&gt;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> <span class="kw">namespace</span> std<span class="op">;</span></span>
@@ -164,7 +169,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 (แต่หลังจากนั้นห้ามใช้ <code>scanf</code>/<code>printf</code> ปนกับ
 <code>cin</code>/<code>cout</code>)</p></li>
 </ul>
-<h4 id="comments">Comments<a class="heading-anchor" href="#comments" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="comments">Comments<a class="heading-anchor" href="#comments" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Comment คือข้อความที่ compiler ไม่สนใจ ใช้อธิบายโค้ดให้คนอ่าน</p>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// line comment: ตั้งแต่ // ถึงท้ายบรรทัด</span></span>
@@ -173,7 +178,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">  block comment</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">  หลายบรรทัด</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">*/</span></span></code></pre>
-<h4 id="ตัวแปรและชนิดข้อมูล">ตัวแปรและชนิดข้อมูล<a class="heading-anchor" href="#ตัวแปรและชนิดข้อมูล" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ตัวแปรและชนิดข้อมูล">ตัวแปรและชนิดข้อมูล<a class="heading-anchor" href="#ตัวแปรและชนิดข้อมูล" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ใน C++ ต้องประกาศ <strong>ชนิด</strong> (type) ของตัวแปรเสมอ
 ซึ่งกำหนดว่าเก็บค่าอะไรได้และใช้หน่วยความจำเท่าไร</p>
 <table>
@@ -219,7 +224,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
 </tr>
 </tbody>
 </table>
-<h5 id="overflow">Overflow<a class="heading-anchor" href="#overflow" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="overflow">Overflow<a class="heading-anchor" href="#overflow" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ถ้าค่าเกินขอบเขตของชนิด ผลลัพธ์จะผิดโดย <strong>ไม่มี error เตือน</strong>
 นี่คือสาเหตุอันดับต้น ๆ ที่ทำให้เสียคะแนน</p>
 <pre
@@ -228,9 +233,9 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#c
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> <span class="dt">long</span> right <span class="op">=</span> <span class="op">(</span><span class="dt">long</span> <span class="dt">long</span><span class="op">)</span>a <span class="op">*</span> b<span class="op">;</span>   <span class="co">// ถูก: 10000000000</span></span></code></pre>
 <p>กฎง่าย ๆ: ถ้าคำตอบหรือค่าระหว่างทางอาจเกิน <span
 class="math inline">10^{9}</span> ให้ใช้ <code>long long</code></p>
-<h4 id="input-output">Input/Output<a class="heading-anchor" href="#input-output" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="input-output">Input/Output<a class="heading-anchor" href="#input-output" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ใช้ <code>cin &gt;&gt;</code> รับค่าและ <code>cout &lt;&lt;</code>
-แสดงผล <code>cin</code> จะข้ามช่องว่างและขึ้นบรรทัดใหม่ให้อัตโนมัติ
+แสดงผล <code>cin</code> จะข้ามช่องว่างและการขึ้นบรรทัดใหม่ใน input ให้อัตโนมัติ
 และแปลงข้อมูลตามชนิดของตัวแปร</p>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> n<span class="op">;</span></span>
@@ -252,7 +257,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#c
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> x <span class="op">=</span> <span class="fl">2.0</span> <span class="op">/</span> <span class="dv">3</span><span class="op">;</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> fixed <span class="op">&lt;&lt;</span> setprecision<span class="op">(</span><span class="dv">3</span><span class="op">)</span> <span class="op">&lt;&lt;</span> x<span class="op">;</span>  <span class="co">// 0.667</span></span></code></pre>
-<h4 id="operators">Operators<a class="heading-anchor" href="#operators" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="operators">Operators<a class="heading-anchor" href="#operators" aria-hidden="true" tabindex="-1">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -301,8 +306,8 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#c
 </table>
 <p>ระวัง: <code>-7 % 3</code> ใน C++ ได้ <code>-1</code> (ไม่ใช่ 2)
 ถ้าต้องการเศษที่ไม่ติดลบให้เขียน <code>((a % m) + m) % m</code></p>
-<h4 id="control-structures">Control structures<a class="heading-anchor" href="#control-structures" aria-hidden="true" tabindex="-1">#</a></h4>
-<h5 id="if-else">if / else<a class="heading-anchor" href="#if-else" aria-hidden="true" tabindex="-1">#</a></h5>
+<h2 id="control-structures">Control structures<a class="heading-anchor" href="#control-structures" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="if-else">if / else<a class="heading-anchor" href="#if-else" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>x <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  cout <span class="op">&lt;&lt;</span> <span class="st">&quot;positive&quot;</span><span class="op">;</span></span>
@@ -314,7 +319,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#c
 <p>ระวังเขียน <code>if (x = 0)</code> (กำหนดค่า) แทน
 <code>if (x == 0)</code> (เปรียบเทียบ) ซึ่ง compile ผ่านแต่ทำงานผิด
 <code>-Wall</code> จะช่วยเตือน</p>
-<h5 id="for-และ-while">for และ while<a class="heading-anchor" href="#for-และ-while" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="for-และ-while">for และ while<a class="heading-anchor" href="#for-และ-while" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">10</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span>  <span class="co">// i = 0, 1, ..., 9</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  cout <span class="op">&lt;&lt;</span> i <span class="op">&lt;&lt;</span> <span class="ch">&#39; &#39;</span><span class="op">;</span></span>
@@ -327,7 +332,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb8-1"><a href="#c
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
 <p>ใช้ <code>break</code> เพื่อออกจาก loop ทันที และ <code>continue</code>
 เพื่อข้ามไปรอบถัดไป</p>
-<h4 id="arrays">Arrays<a class="heading-anchor" href="#arrays" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="arrays">Arrays<a class="heading-anchor" href="#arrays" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Array เก็บข้อมูลชนิดเดียวกันหลายตัวต่อกัน เข้าถึงด้วย index ที่เริ่มจาก
 <strong>0</strong></p>
 <pre
@@ -350,7 +355,7 @@ class="math inline">0</span> ถึง <span class="math inline">n - 1</span>
 เพราะตัวแปรใน function ใช้พื้นที่ stack ซึ่งมีจำกัด และ global array จะมีค่าเริ่มต้นเป็น
 0 ให้อัตโนมัติ</p></li>
 </ul>
-<h5 id="array-หลายมิติ">Array หลายมิติ<a class="heading-anchor" href="#array-หลายมิติ" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="array-หลายมิติ">Array หลายมิติ<a class="heading-anchor" href="#array-หลายมิติ" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> grid<span class="op">[</span><span class="dv">505</span><span class="op">][</span><span class="dv">505</span><span class="op">];</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -359,7 +364,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb10-1"><a href="#
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> r<span class="op">;</span> i<span class="op">++)</span></span>
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> c<span class="op">;</span> j<span class="op">++)</span></span>
 <span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    cin <span class="op">&gt;&gt;</span> grid<span class="op">[</span>i<span class="op">][</span>j<span class="op">];</span></span></code></pre>
-<h4 id="strings">Strings<a class="heading-anchor" href="#strings" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="strings">Strings<a class="heading-anchor" href="#strings" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><code>string</code> เก็บข้อความและใช้งานคล้าย array ของ
 <code>char</code></p>
 <pre
@@ -371,9 +376,11 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb11-1"><a href="#
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>string line<span class="op">;</span></span>
 <span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>getline<span class="op">(</span>cin<span class="op">,</span> line<span class="op">);</span>  <span class="co">// อ่านทั้งบรรทัดรวมช่องว่าง</span></span></code></pre>
-<p>ถ้าใช้ <code>getline</code> หลัง <code>cin &gt;&gt;</code>
-ต้องอ่านทิ้งบรรทัดที่ค้างอยู่ก่อนด้วย <code>cin.ignore()</code></p>
-<h4 id="functions">Functions<a class="heading-anchor" href="#functions" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>ถ้าใช้ <code>getline</code> หลัง <code>cin &gt;&gt;</code> จะได้บรรทัดว่าง
+เพราะ <code>cin &gt;&gt;</code> ทิ้งตัวขึ้นบรรทัดใหม่ค้างไว้ ให้เขียน
+<code>getline(cin &gt;&gt; ws, line)</code> แทน ซึ่ง <code>ws</code>
+จะข้ามช่องว่างและบรรทัดว่างที่ค้างอยู่ก่อน</p>
+<h2 id="functions">Functions<a class="heading-anchor" href="#functions" aria-hidden="true" tabindex="-1">#</a></h2>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> <span class="dt">long</span> square<span class="op">(</span><span class="dt">long</span> <span class="dt">long</span> x<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> x <span class="op">*</span> x<span class="op">;</span></span>
@@ -383,7 +390,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb12-1"><a href="#
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  cout <span class="op">&lt;&lt;</span> square<span class="op">(</span><span class="dv">12</span><span class="op">);</span>  <span class="co">// 144</span></span>
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
 <p>รายละเอียดเรื่อง function, parameter และ scope อยู่ในบท Function</p>
-<h4 id="ข้อผิดพลาดที่พบบ่อย">ข้อผิดพลาดที่พบบ่อย<a class="heading-anchor" href="#ข้อผิดพลาดที่พบบ่อย" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ข้อผิดพลาดที่พบบ่อย">ข้อผิดพลาดที่พบบ่อย<a class="heading-anchor" href="#ข้อผิดพลาดที่พบบ่อย" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>ใช้ <code>int</code> กับค่าที่เกิน <span class="math inline">2.1 \times
 10^{9}</span> (overflow)</p></li>
@@ -392,7 +399,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb12-1"><a href="#
 <li><p>ประกาศ array ใหญ่ไว้ใน <code>main</code> จน stack overflow</p></li>
 <li><p>ใช้ <code>endl</code> พิมพ์หลายแสนบรรทัดจนเกินเวลา</p></li>
 </ul>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -421,10 +428,10 @@ href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="0000_competitive-programming-starter.html" class="prev">โครงสร้างเนื้อหาการสอน</a>
                 <a href="1002_stl.html" class="next">Standard Template Library</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

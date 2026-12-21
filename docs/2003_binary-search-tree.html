@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="binary-search-tree">Binary Search Tree<a class="heading-anchor" href="#binary-search-tree" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="binary-search-tree">Binary Search Tree<a class="heading-anchor" href="#binary-search-tree" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#คำอธิบาย">คำอธิบาย</a></li>
                     <li><a href="#operations">Operations</a></li>
@@ -123,7 +128,7 @@
                     <li><a href="#โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)</a></li>
                 </ul>
             </nav>
-<h4 id="คำอธิบาย">คำอธิบาย<a class="heading-anchor" href="#คำอธิบาย" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="คำอธิบาย">คำอธิบาย<a class="heading-anchor" href="#คำอธิบาย" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Binary search tree (BST) คือ binary tree ที่ทุก node มีคุณสมบัติ</p>
 <ul>
 <li><p>ทุกค่าใน <strong>subtree ซ้าย</strong> น้อยกว่าค่าของ node</p></li>
@@ -132,19 +137,19 @@
 <p>คุณสมบัตินี้ทำให้ค้นหาได้เหมือน binary search: ที่แต่ละ node
 รู้ทันทีว่าค่าที่หาต้องอยู่ฝั่งไหน จึงตัดอีกฝั่งทิ้งได้ทั้งหมด</p>
 <figure>
-<p><img
+<p><img alt="ใน BST ทุกค่าฝั่ง L ต้องน้อยกว่า root และทุกค่าฝั่ง R ต้องมากกว่า root"
 src="assets/diagrams/binary-tree.svg"
 style="width:82.0%" /></p>
-<figcaption><p>Binary tree shape used as a basis for binary search
-trees. Original diagram for this guide.</p></figcaption>
+<figcaption><p>ใน BST ทุกค่าฝั่ง L ต้องน้อยกว่า root และทุกค่าฝั่ง R ต้องมากกว่า
+root</p></figcaption>
 </figure>
-<h4 id="operations">Operations<a class="heading-anchor" href="#operations" aria-hidden="true" tabindex="-1">#</a></h4>
-<h5 id="search">Search<a class="heading-anchor" href="#search" aria-hidden="true" tabindex="-1">#</a></h5>
+<h2 id="operations">Operations<a class="heading-anchor" href="#operations" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="search">Search<a class="heading-anchor" href="#search" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>เริ่มที่ root ถ้าค่าที่หาน้อยกว่าให้ไปทางซ้าย มากกว่าไปทางขวา เท่ากันคือเจอ
 ถ้าเดินถึงช่องว่างแปลว่าไม่มี</p>
-<h5 id="insert">Insert<a class="heading-anchor" href="#insert" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="insert">Insert<a class="heading-anchor" href="#insert" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>เดินแบบเดียวกับ search จนถึงช่องว่าง แล้วใส่ node ใหม่ตรงนั้น</p>
-<h5 id="delete">Delete<a class="heading-anchor" href="#delete" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="delete">Delete<a class="heading-anchor" href="#delete" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>หา node ที่จะลบก่อน แล้วแบ่งเป็นสามกรณี</p>
 <ol>
 <li><p><strong>เป็นใบ (leaf)</strong>: ลบได้เลย</p></li>
@@ -153,14 +158,14 @@ trees. Original diagram for this guide.</p></figcaption>
 คือค่าน้อยสุดใน subtree ขวา (เดินขวาหนึ่งครั้งแล้วซ้ายจนสุด) นำค่านั้นมาแทน แล้วลบ
 successor ตัวเดิม ซึ่งมีลูกไม่เกินหนึ่งตัวจึงเข้ากรณีที่ 1 หรือ 2</p></li>
 </ol>
-<h5 id="traversal">Traversal<a class="heading-anchor" href="#traversal" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="traversal">Traversal<a class="heading-anchor" href="#traversal" aria-hidden="true" tabindex="-1">#</a></h3>
 <p><strong>Inorder traversal</strong> (ซ้าย, node, ขวา) ของ BST ให้ค่าที่
 <strong>เรียงจากน้อยไปมาก</strong> เสมอ</p>
 <p>ลอง insert, search และ delete (ลองลบ 50 ซึ่งมีสองลูก) แล้วกด “ขั้นถัดไป”
 เพื่อดูเส้นทางที่เดิน จากนั้นเลือกตัวอย่าง “ใส่ค่าที่เรียงแล้ว” เพื่อดูว่า tree
 เสียรูปอย่างไร</p>
 <div class="widget" data-widget="bst"><noscript><p>เปิด JavaScript เพื่อใช้งานแบบฝึกโต้ตอบนี้</p></noscript></div>
-<h4 id="ความเร็วขึ้นกับความสูง">ความเร็วขึ้นกับความสูง<a class="heading-anchor" href="#ความเร็วขึ้นกับความสูง" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ความเร็วขึ้นกับความสูง">ความเร็วขึ้นกับความสูง<a class="heading-anchor" href="#ความเร็วขึ้นกับความสูง" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ทุก operation เดินจาก root ลงไปหนึ่งเส้นทาง จึงใช้เวลา <span
 class="math inline">O(h)</span> เมื่อ <span class="math inline">h</span>
 คือความสูงของ tree</p>
@@ -178,7 +183,7 @@ class="math inline">O(n)</span></p></li>
 class="math inline">O\left( \log n \right)</span> เสมอ <code>set</code>
 และ <code>map</code> ใน STL คือ red-black tree ในการแข่งขันจึงแทบไม่ต้องเขียน
 BST เอง แต่ต้องเข้าใจว่าทำไมมันเร็ว</p>
-<h4 id="implementation">Implementation<a class="heading-anchor" href="#implementation" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="implementation">Implementation<a class="heading-anchor" href="#implementation" aria-hidden="true" tabindex="-1">#</a></h2>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> Node <span class="op">{</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> key<span class="op">;</span></span>
@@ -234,19 +239,19 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 <span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>  inorder<span class="op">(</span>root<span class="op">);</span>  <span class="co">// 20 30 40 60 70 80</span></span>
 <span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>  cout <span class="op">&lt;&lt;</span> <span class="ch">&#39;</span><span class="sc">\n</span><span class="ch">&#39;</span> <span class="op">&lt;&lt;</span> contains<span class="op">(</span>root<span class="op">,</span> <span class="dv">40</span><span class="op">)</span> <span class="op">&lt;&lt;</span> contains<span class="op">(</span>root<span class="op">,</span> <span class="dv">50</span><span class="op">);</span>  <span class="co">// 10</span></span>
 <span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h4 id="ลองคิด">ลองคิด<a class="heading-anchor" href="#ลองคิด" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ลองคิด">ลองคิด<a class="heading-anchor" href="#ลองคิด" aria-hidden="true" tabindex="-1">#</a></h2>
 <ol>
 <li><p>ใส่ 8, 3, 10, 1, 6 ลง BST ว่างตามลำดับ preorder traversal
 คืออะไร</p></li>
 <li><p>ลำดับการ insert แบบใดทำให้ BST ที่มี 7 node สูงน้อยที่สุด</p></li>
 </ol>
-<h5 id="เฉลย">เฉลย<a class="heading-anchor" href="#เฉลย" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="เฉลย">เฉลย<a class="heading-anchor" href="#เฉลย" aria-hidden="true" tabindex="-1">#</a></h3>
 <ol>
 <li><p><code>8 3 1 6 10</code></p></li>
 <li><p>ใส่ค่ากลางก่อนแล้วค่อยใส่ค่ากลางของแต่ละครึ่ง เช่น 4, 2, 6, 1, 3, 5, 7
 ได้ความสูง 2 (สามชั้น)</p></li>
 </ol>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้ (ใช้
 <code>set</code>/<code>multiset</code> ซึ่งเป็น balanced BST)</p>
 <ul>
@@ -262,10 +267,10 @@ Set</a> และ <a
 href="https://programming.in.th/">programming.in.th</a></p>
 
 <script defer src="assets/widgets/bst.js"></script>
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="2006_priority-queue.html" class="prev">Priority Queue</a>
                 <a href="2007_set-map.html" class="next">Set and Map</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

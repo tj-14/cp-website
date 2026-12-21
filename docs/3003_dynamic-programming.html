@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="dynamic-programming">Dynamic Programming<a class="heading-anchor" href="#dynamic-programming" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="dynamic-programming">Dynamic Programming<a class="heading-anchor" href="#dynamic-programming" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#หลักการ">หลักการ</a></li>
                     <li><a href="#จาก-recursion-สู่-dp-fibonacci">จาก recursion สู่ DP: Fibonacci</a></li>
@@ -127,7 +132,7 @@
                     <li><a href="#โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)</a></li>
                 </ul>
             </nav>
-<h4 id="หลักการ">หลักการ<a class="heading-anchor" href="#หลักการ" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="หลักการ">หลักการ<a class="heading-anchor" href="#หลักการ" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Dynamic programming (DP) คือการแก้ปัญหาใหญ่จากคำตอบของปัญหาย่อย
 (subproblem) โดย <strong>จำคำตอบของแต่ละปัญหาย่อยไว้</strong>
 เพื่อไม่ต้องคำนวณซ้ำ DP ทำให้ complete search ที่ช้าแบบ exponential กลายเป็น
@@ -144,7 +149,7 @@ polynomial ได้</p>
 <li><p>หาคำตอบที่ดีที่สุด (optimal) เช่น ใช้เหรียญน้อยที่สุด</p></li>
 <li><p>นับจำนวนวิธี (counting) เช่น มีกี่วิธีที่ทอนเงินได้</p></li>
 </ul>
-<h4 id="จาก-recursion-สู่-dp-fibonacci">จาก recursion สู่ DP: Fibonacci<a class="heading-anchor" href="#จาก-recursion-สู่-dp-fibonacci" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="จาก-recursion-สู่-dp-fibonacci">จาก recursion สู่ DP: Fibonacci<a class="heading-anchor" href="#จาก-recursion-สู่-dp-fibonacci" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลำดับ Fibonacci คือ <span
 class="math inline">1,1,2,3,5,8,13,\cdots</span> โดย <span
 class="math inline">f(n) = f(n - 1) + f(n - 2)</span></p>
@@ -157,7 +162,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>n <span class="op">&lt;=</span> <span class="dv">2</span><span class="op">)</span> <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> fib<span class="op">(</span>n <span class="op">-</span> <span class="dv">1</span><span class="op">)</span> <span class="op">+</span> fib<span class="op">(</span>n <span class="op">-</span> <span class="dv">2</span><span class="op">);</span>  <span class="co">// คำนวณ subproblem เดิมซ้ำ</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h5 id="top-down-memoization">Top-down (memoization)<a class="heading-anchor" href="#top-down-memoization" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="top-down-memoization">Top-down (memoization)<a class="heading-anchor" href="#top-down-memoization" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>เก็บคำตอบที่เคยคำนวณไว้ใน array แล้วตอบทันทีเมื่อถูกถามซ้ำ แต่ละ <span
 class="math inline">n</span> คำนวณจริงเพียงครั้งเดียว จึงเหลือ <span
 class="math inline">O(n)</span></p>
@@ -169,7 +174,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>memo<span class="op">[</span>n<span class="op">]</span> <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="cf">return</span> memo<span class="op">[</span>n<span class="op">];</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> memo<span class="op">[</span>n<span class="op">]</span> <span class="op">=</span> fib<span class="op">(</span>n <span class="op">-</span> <span class="dv">1</span><span class="op">)</span> <span class="op">+</span> fib<span class="op">(</span>n <span class="op">-</span> <span class="dv">2</span><span class="op">);</span></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h5 id="bottom-up-tabulation">Bottom-up (tabulation)<a class="heading-anchor" href="#bottom-up-tabulation" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="bottom-up-tabulation">Bottom-up (tabulation)<a class="heading-anchor" href="#bottom-up-tabulation" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>เติมตารางจากปัญหาเล็กไปใหญ่ด้วย loop ไม่ต้องใช้ recursion จึงไม่เสี่ยง stack
 overflow และมักเร็วกว่าเล็กน้อย</p>
 <pre
@@ -180,7 +185,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#c
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
 <p>ในการแข่งขันนิยมเขียนแบบ bottom-up แต่ top-down มักคิดง่ายกว่าเมื่อเพิ่งเริ่มออกแบบ
 state</p>
-<h4 id="สี่ขั้นตอนในการออกแบบ-dp">สี่ขั้นตอนในการออกแบบ DP<a class="heading-anchor" href="#สี่ขั้นตอนในการออกแบบ-dp" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="สี่ขั้นตอนในการออกแบบ-dp">สี่ขั้นตอนในการออกแบบ DP<a class="heading-anchor" href="#สี่ขั้นตอนในการออกแบบ-dp" aria-hidden="true" tabindex="-1">#</a></h2>
 <ol>
 <li><p><strong>State</strong>: <code>dp[i]</code> หมายถึงอะไร
 ต้องเขียนเป็นประโยคให้ชัด</p></li>
@@ -192,11 +197,11 @@ state</p>
 </ol>
 <p>Time complexity โดยประมาณคือ (จำนวน state) <span
 class="math inline">\times</span> (เวลาต่อหนึ่ง transition)</p>
-<h4 id="ปัญหาการทอนเหรียญ-coin-change">ปัญหาการทอนเหรียญ (Coin Change)<a class="heading-anchor" href="#ปัญหาการทอนเหรียญ-coin-change" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ปัญหาการทอนเหรียญ-coin-change">ปัญหาการทอนเหรียญ (Coin Change)<a class="heading-anchor" href="#ปัญหาการทอนเหรียญ-coin-change" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>มีเหรียญมูลค่า <span class="math inline">c_{1},c_{2},\cdots,c_{k}</span>
 แต่ละแบบใช้ได้ไม่จำกัด ต้องการทอนเงิน <span class="math inline">n</span>
 บาทโดยใช้เหรียญ <strong>น้อยที่สุด</strong></p>
-<h5 id="ทำไม-greedy-ไม่พอ">ทำไม greedy ไม่พอ<a class="heading-anchor" href="#ทำไม-greedy-ไม่พอ" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="ทำไม-greedy-ไม่พอ">ทำไม greedy ไม่พอ<a class="heading-anchor" href="#ทำไม-greedy-ไม่พอ" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ในบท Greedy เราหยิบเหรียญมูลค่ามากที่สุดก่อน ซึ่งใช้ได้กับเหรียญไทย แต่ถ้าเหรียญเป็น
 <span class="math inline">\{ 1,3,4\}</span> และ <span
 class="math inline">n = 6</span></p>
@@ -208,7 +213,7 @@ class="math inline">n = 6</span></p>
 </ul>
 <p>การเลือกที่ดูดีที่สุดตอนนี้ (หยิบ 4) ทำให้คำตอบรวมแย่ลง เราจึงต้องลองทุกทางเลือก แล้วใช้
 DP จำผลไว้</p>
-<h5 id="ออกแบบ-dp">ออกแบบ DP<a class="heading-anchor" href="#ออกแบบ-dp" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="ออกแบบ-dp">ออกแบบ DP<a class="heading-anchor" href="#ออกแบบ-dp" aria-hidden="true" tabindex="-1">#</a></h3>
 <ol>
 <li><p><strong>State</strong>: <code>dp[i]</code> =
 จำนวนเหรียญน้อยที่สุดที่ใช้ทอนเงิน <span class="math inline">i</span>
@@ -262,7 +267,7 @@ class="math inline">i = 1</span> ขึ้นไป เพราะ <code>dp[i]<
 <p>ลองเติมตารางเองทีละช่องด้านล่าง เปิด “ให้ฉันทายก่อน” เพื่อทายค่าแต่ละช่องก่อนดูเฉลย
 และลองเปลี่ยนชุดเหรียญเพื่อหาตัวอย่างที่ greedy ผิด</p>
 <div class="widget" data-widget="coin-change"><noscript><p>เปิด JavaScript เพื่อใช้งานแบบฝึกโต้ตอบนี้</p></noscript></div>
-<h5 id="implementation">Implementation<a class="heading-anchor" href="#implementation" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="implementation">Implementation<a class="heading-anchor" href="#implementation" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> INF <span class="op">=</span> <span class="fl">1e9</span><span class="op">;</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> dp<span class="op">(</span>n <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> INF<span class="op">);</span></span>
@@ -278,16 +283,17 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#c
 <p>Time complexity <span class="math inline">O(nk)</span> เพราะมี <span
 class="math inline">n</span> state และแต่ละ state ลอง <span
 class="math inline">k</span> เหรียญ</p>
-<h5 id="ย้อนรอยหาเหรียญที่ใช้-backtracking">ย้อนรอยหาเหรียญที่ใช้ (backtracking)<a class="heading-anchor" href="#ย้อนรอยหาเหรียญที่ใช้-backtracking" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="ย้อนรอยหาเหรียญที่ใช้-backtracking">ย้อนรอยหาเหรียญที่ใช้ (backtracking)<a class="heading-anchor" href="#ย้อนรอยหาเหรียญที่ใช้-backtracking" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ถ้าโจทย์ถามว่าใช้เหรียญอะไรบ้าง ให้เก็บ <code>pick[i]</code> = เหรียญที่ทำให้
-<code>dp[i]</code> ดีที่สุด แล้วเดินย้อนจาก <span
-class="math inline">n</span></p>
+<code>dp[i]</code> ดีที่สุด แล้วเดินย้อนจาก <span class="math inline">n</span>
+(ทำเฉพาะเมื่อ <code>dp[n]</code> ไม่เป็น <code>INF</code> ไม่เช่นนั้น loop
+จะไม่จบ)</p>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// ใน loop: ถ้า dp[i - c] + 1 &lt; dp[i] ให้ตั้ง dp[i] และ pick[i] = c</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> n<span class="op">;</span> i <span class="op">&gt;</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">-=</span> pick<span class="op">[</span>i<span class="op">])</span> <span class="op">{</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  cout <span class="op">&lt;&lt;</span> pick<span class="op">[</span>i<span class="op">]</span> <span class="op">&lt;&lt;</span> <span class="ch">&#39; &#39;</span><span class="op">;</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h5 id="นับจำนวนวิธี">นับจำนวนวิธี<a class="heading-anchor" href="#นับจำนวนวิธี" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="นับจำนวนวิธี">นับจำนวนวิธี<a class="heading-anchor" href="#นับจำนวนวิธี" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ถ้าเปลี่ยนคำถามเป็น “มีกี่ลำดับการหยิบเหรียญที่รวมได้ <span
 class="math inline">n</span>” ให้เปลี่ยน <span
 class="math inline">\min</span> เป็นผลบวก</p>
@@ -296,13 +302,28 @@ dp}\lbrack i\rbrack = \sum_{c \leq i}\text{ dp}\lbrack i -
 c\rbrack</span></p>
 <p>นี่คือโจทย์ CSES Coin Combinations I (อย่าลืม mod <span
 class="math inline">10^{9} + 7</span>)</p>
-<h4 id="longest-increasing-subsequence-lis">Longest Increasing Subsequence (LIS)<a class="heading-anchor" href="#longest-increasing-subsequence-lis" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>แต่ถ้า <strong>ไม่สนลำดับ</strong> คือนับ <span class="math inline">2 +
+3</span> กับ <span class="math inline">3 + 2</span> เป็นวิธีเดียวกัน (Coin
+Combinations II) ให้สลับ loop เอาเหรียญไว้ข้างนอก</p>
+<pre
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">long</span> <span class="dt">long</span><span class="op">&gt;</span> dp<span class="op">(</span>n <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">0</span><span class="op">);</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>dp<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> c <span class="op">:</span> coins<span class="op">)</span> <span class="op">{</span>              <span class="co">// พิจารณาเหรียญทีละชนิด</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> c<span class="op">;</span> i <span class="op">&lt;=</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    dp<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> <span class="op">(</span>dp<span class="op">[</span>i<span class="op">]</span> <span class="op">+</span> dp<span class="op">[</span>i <span class="op">-</span> c<span class="op">])</span> <span class="op">%</span> MOD<span class="op">;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
+<p>เมื่อเหรียญอยู่ loop นอก เหรียญชนิดหลังถูกใส่หลังเหรียญชนิดก่อนเสมอ
+แต่ละชุดเหรียญจึงถูกนับครั้งเดียว เช่น เหรียญ <span class="math inline">\{
+2,3,5\}</span> กับ <span class="math inline">n = 9</span> ได้ 8
+วิธีเมื่อนับลำดับ แต่ได้ 3 วิธีเมื่อไม่สนลำดับ</p>
+<h2 id="longest-increasing-subsequence-lis">Longest Increasing Subsequence (LIS)<a class="heading-anchor" href="#longest-increasing-subsequence-lis" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ให้ array <span class="math inline">a</span> จงหาความยาวของ
 subsequence ที่เพิ่มขึ้นอย่างเดียว (strictly increasing) ที่ยาวที่สุด Subsequence
 คือการเลือกบางตัวโดยคงลำดับเดิม ไม่จำเป็นต้องติดกัน</p>
 <p>ตัวอย่าง <code>1 5 3 2 8 9 3 6</code> มี LIS ยาว 4 เช่น
 <code>1 5 8 9</code> หรือ <code>1 2 3 6</code></p>
-<h5 id="วิธี-o-left-n-2-right">วิธี <span class="math inline">O\left( n^{2} \right)</span><a class="heading-anchor" href="#วิธี-o-left-n-2-right" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="วิธี-o-left-n-2-right">วิธี <span class="math inline">O\left( n^{2} \right)</span><a class="heading-anchor" href="#วิธี-o-left-n-2-right" aria-hidden="true" tabindex="-1">#</a></h3>
 <ol>
 <li><p><strong>State</strong>: <code>dp[i]</code> = ความยาว LIS ที่
 <strong>ลงท้ายด้วย</strong> <code>a[i]</code> พอดี</p></li>
@@ -370,14 +391,14 @@ class="math inline">\max\limits_{i}\text{ dp}\lbrack i\rbrack</span>
 ที่ให้ค่าดีที่สุด ใช้ย้อนรอยหา LIS จริง เช่น จาก <span class="math inline">i =
 7</span>: <code>6 ← 3 ← 2 ← 1</code></p>
 <pre
-class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> dp<span class="op">(</span>n<span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> i<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>a<span class="op">[</span>j<span class="op">]</span> <span class="op">&lt;</span> a<span class="op">[</span>i<span class="op">])</span> dp<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> max<span class="op">(</span>dp<span class="op">[</span>i<span class="op">],</span> dp<span class="op">[</span>j<span class="op">]</span> <span class="op">+</span> <span class="dv">1</span><span class="op">);</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="op">*</span>max_element<span class="op">(</span>dp<span class="op">.</span>begin<span class="op">(),</span> dp<span class="op">.</span>end<span class="op">());</span></span></code></pre>
-<h5 id="วิธี-o-left-n-log-n-right">วิธี <span class="math inline">O\left( n\log n \right)</span><a class="heading-anchor" href="#วิธี-o-left-n-log-n-right" aria-hidden="true" tabindex="-1">#</a></h5>
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> dp<span class="op">(</span>n<span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> i<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>a<span class="op">[</span>j<span class="op">]</span> <span class="op">&lt;</span> a<span class="op">[</span>i<span class="op">])</span> dp<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> max<span class="op">(</span>dp<span class="op">[</span>i<span class="op">],</span> dp<span class="op">[</span>j<span class="op">]</span> <span class="op">+</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="op">*</span>max_element<span class="op">(</span>dp<span class="op">.</span>begin<span class="op">(),</span> dp<span class="op">.</span>end<span class="op">());</span></span></code></pre>
+<h3 id="วิธี-o-left-n-log-n-right">วิธี <span class="math inline">O\left( n\log n \right)</span><a class="heading-anchor" href="#วิธี-o-left-n-log-n-right" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>เปลี่ยน state เป็น <code>tail[k]</code> = ค่าสุดท้ายที่
 <strong>น้อยที่สุด</strong> ของ increasing subsequence ที่ยาว <span
 class="math inline">k + 1</span> ยิ่งค่าสุดท้ายน้อย ยิ่งต่อตัวถัดไปได้ง่าย และ
@@ -435,16 +456,16 @@ class="math inline">k + 1</span> ยิ่งค่าสุดท้ายน�
 <p>คำตอบคือขนาดของ <code>tail</code> = 4 (ระวัง: <code>tail</code>
 ไม่จำเป็นต้องเป็น LIS จริงเสมอไป)</p>
 <pre
-class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> tail<span class="op">;</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> x <span class="op">:</span> a<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">auto</span> it <span class="op">=</span> lower_bound<span class="op">(</span>tail<span class="op">.</span>begin<span class="op">(),</span> tail<span class="op">.</span>end<span class="op">(),</span> x<span class="op">);</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>it <span class="op">==</span> tail<span class="op">.</span>end<span class="op">())</span> tail<span class="op">.</span>push_back<span class="op">(</span>x<span class="op">);</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span> <span class="op">*</span>it <span class="op">=</span> x<span class="op">;</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> tail<span class="op">.</span>size<span class="op">();</span></span></code></pre>
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> tail<span class="op">;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> x <span class="op">:</span> a<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">auto</span> it <span class="op">=</span> lower_bound<span class="op">(</span>tail<span class="op">.</span>begin<span class="op">(),</span> tail<span class="op">.</span>end<span class="op">(),</span> x<span class="op">);</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>it <span class="op">==</span> tail<span class="op">.</span>end<span class="op">())</span> tail<span class="op">.</span>push_back<span class="op">(</span>x<span class="op">);</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span> <span class="op">*</span>it <span class="op">=</span> x<span class="op">;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> tail<span class="op">.</span>size<span class="op">();</span></span></code></pre>
 <p>ถ้าโจทย์ยอมให้เท่ากันได้ (non-decreasing) ให้เปลี่ยน <code>lower_bound</code>
 เป็น <code>upper_bound</code></p>
-<h4 id="dp-ที่พบบ่อย">DP ที่พบบ่อย<a class="heading-anchor" href="#dp-ที่พบบ่อย" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="dp-ที่พบบ่อย">DP ที่พบบ่อย<a class="heading-anchor" href="#dp-ที่พบบ่อย" aria-hidden="true" tabindex="-1">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -525,7 +546,7 @@ class="math inline">v</span></td>
 </tr>
 </tbody>
 </table>
-<h4 id="ข้อผิดพลาดที่พบบ่อย">ข้อผิดพลาดที่พบบ่อย<a class="heading-anchor" href="#ข้อผิดพลาดที่พบบ่อย" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ข้อผิดพลาดที่พบบ่อย">ข้อผิดพลาดที่พบบ่อย<a class="heading-anchor" href="#ข้อผิดพลาดที่พบบ่อย" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p><strong>State ไม่ชัด</strong>: ถ้าอธิบาย <code>dp[i]</code>
 เป็นประโยคไม่ได้ มักจะเขียน transition ผิด</p></li>
@@ -541,7 +562,7 @@ class="math inline">v</span></td>
 <span class="math inline">n + 1</span></p></li>
 <li><p><strong>ลืม mod</strong> ในโจทย์นับจำนวนวิธี ทำให้ overflow</p></li>
 </ul>
-<h4 id="ลองคิด">ลองคิด<a class="heading-anchor" href="#ลองคิด" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ลองคิด">ลองคิด<a class="heading-anchor" href="#ลองคิด" aria-hidden="true" tabindex="-1">#</a></h2>
 <ol>
 <li><p>ถ้าเหรียญเป็น <span class="math inline">\{ 1,5,6,9\}</span> greedy
 ให้คำตอบผิดเมื่อทอน <span class="math inline">n = 11</span> หรือไม่</p></li>
@@ -551,7 +572,7 @@ class="math inline">\infty</span></p></li>
 \right)</span> ต้องเป็น <span class="math inline">\max\limits_{i}\text{
 dp}\lbrack i\rbrack</span> แทนที่จะเป็น <code>dp[n-1]</code></p></li>
 </ol>
-<h5 id="เฉลย">เฉลย<a class="heading-anchor" href="#เฉลย" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="เฉลย">เฉลย<a class="heading-anchor" href="#เฉลย" aria-hidden="true" tabindex="-1">#</a></h3>
 <ol>
 <li><p>ผิด greedy ได้ <span class="math inline">9 + 1 + 1</span> (3 เหรียญ)
 แต่ <span class="math inline">5 + 6</span> ใช้แค่ 2 เหรียญ (ลองกับ widget
@@ -562,7 +583,7 @@ class="math inline">1,2,4,7</span> ไม่ได้</p></li>
 <li><p>เพราะ <code>dp[i]</code> บังคับให้ LIS จบที่ <code>a[i]</code>
 ถ้าตัวสุดท้ายของ array มีค่าน้อย <code>dp[n-1]</code> จะสั้นกว่าคำตอบจริง</p></li>
 </ol>
-<h4 id="เพิ่มเติม">เพิ่มเติม<a class="heading-anchor" href="#เพิ่มเติม" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="เพิ่มเติม">เพิ่มเติม<a class="heading-anchor" href="#เพิ่มเติม" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>An Introduction to Dynamic Programming (aquablitz11) <a
 href="#fn1" class="footnote-ref" id="fnref1"
@@ -575,7 +596,7 @@ class="footnote-ref" id="fnref3"
 role="doc-noteref"><sup>3</sup></a></p></li>
 <li><p>เทคนิค DP ขั้นสูงอยู่ในบท Dynamic Programming Advanced</p></li>
 </ul>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -585,6 +606,8 @@ Combinations</a></p></li>
 Coins</a></p></li>
 <li><p><a href="https://cses.fi/problemset/task/1635">Coin Combinations
 I</a></p></li>
+<li><p><a href="https://cses.fi/problemset/task/1636">Coin Combinations
+II</a> (ไม่สนลำดับ)</p></li>
 <li><p><a href="https://cses.fi/problemset/task/1637">Removing
 Digits</a></p></li>
 <li><p><a href="https://cses.fi/problemset/task/1145">Increasing
@@ -610,10 +633,10 @@ href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </section>
 
 <script defer src="assets/widgets/coin-change.js"></script>
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="3002_search.html" class="prev">Search</a>
                 <a href="4000_dp.html" class="next">Dynamic Programming Advanced</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

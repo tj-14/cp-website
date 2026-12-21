@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="max-flow-matching-และ-fpt">Max Flow, Matching และ FPT<a class="heading-anchor" href="#max-flow-matching-และ-fpt" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="max-flow-matching-และ-fpt">Max Flow, Matching และ FPT<a class="heading-anchor" href="#max-flow-matching-และ-fpt" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#max-flow">Max Flow</a></li>
                     <li><a href="#bipartite-matching">Bipartite Matching</a></li>
@@ -140,7 +145,7 @@ vs Dinic Visualizer</a>: ใส่กราฟเองแล้วเดิน�
 href="https://tossatree.com/assets/writing/ioi/gemini-code-vertex-cover.html">Vertex
 Cover Solver</a>: ดู kernelization และการแตก branch ของ FPT</p></li>
 </ul>
-<h4 id="max-flow">Max Flow<a class="heading-anchor" href="#max-flow" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="max-flow">Max Flow<a class="heading-anchor" href="#max-flow" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>มี directed graph ที่แต่ละ edge มี <strong>capacity</strong> <span
 class="math inline">c(u,v)</span> ต้องการส่ง <strong>flow</strong> จาก
 source <span class="math inline">s</span> ไป sink <span
@@ -150,7 +155,7 @@ class="math inline">t</span> ให้มากที่สุด โดย</p>
 <li><p>ทุก vertex ยกเว้น <span class="math inline">s</span> และ <span
 class="math inline">t</span> มี flow เข้าเท่ากับ flow ออก</p></li>
 </ul>
-<h5 id="residual-graph-และ-augmenting-path">Residual graph และ augmenting path<a class="heading-anchor" href="#residual-graph-และ-augmenting-path" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="residual-graph-และ-augmenting-path">Residual graph และ augmenting path<a class="heading-anchor" href="#residual-graph-และ-augmenting-path" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ถ้าส่ง flow <span class="math inline">f</span> บน edge <span
 class="math inline">u \rightarrow v</span> ไปแล้ว เหลือส่งเพิ่มได้ <span
 class="math inline">c(u,v) - f</span> และ <strong>ถอนคืน</strong> ได้
@@ -168,8 +173,10 @@ residual graph (augmenting path) ให้ส่ง flow เพิ่มตา�
 <li><p><strong>Dinic</strong>: BFS แบ่ง vertex เป็นชั้นตามระยะจาก <span
 class="math inline">s</span> แล้ว DFS ส่ง flow เฉพาะ edge ที่ไปชั้นถัดไปจนตัน
 (blocking flow) ได้ <span class="math inline">O\left( V^{2}E
-\right)</span> และเร็วกว่านั้นมากในทางปฏิบัติ บนกราฟที่ capacity เป็น 1 ทั้งหมดได้
-<span class="math inline">O\left( E\sqrt{V} \right)</span></p></li>
+\right)</span> และเร็วกว่านั้นมากในทางปฏิบัติ ถ้า capacity เป็น 1 ทั้งหมดได้ <span
+class="math inline">O\left( E\sqrt{E} \right)</span> และบนกราฟของ
+bipartite matching ได้ <span class="math inline">O\left( E\sqrt{V}
+\right)</span></p></li>
 </ul>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> Edge <span class="op">{</span> <span class="dt">int</span> to<span class="op">;</span> <span class="dt">long</span> <span class="dt">long</span> cap<span class="op">;</span> <span class="op">};</span></span>
@@ -226,7 +233,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 <span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
 <span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> flow<span class="op">;</span></span>
 <span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h5 id="max-flow-min-cut-theorem">Max-flow min-cut theorem<a class="heading-anchor" href="#max-flow-min-cut-theorem" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="max-flow-min-cut-theorem">Max-flow min-cut theorem<a class="heading-anchor" href="#max-flow-min-cut-theorem" aria-hidden="true" tabindex="-1">#</a></h3>
 <p><strong>Cut</strong> คือการแบ่ง vertex เป็นฝั่ง <span
 class="math inline">S</span> (มี <span class="math inline">s</span>) และ
 <span class="math inline">T</span> (มี <span
@@ -238,7 +245,7 @@ vertex ที่ไปถึงได้จาก <span class="math inline">s</s
 <p>โจทย์ที่ถาม “ตัด edge น้อยสุดให้ <span class="math inline">s</span> ไปไม่ถึง
 <span class="math inline">t</span>” จึงเป็น max flow โดยตรง เช่น <a
 href="https://cses.fi/problemset/task/1695">Police Chase</a></p>
-<h4 id="bipartite-matching">Bipartite Matching<a class="heading-anchor" href="#bipartite-matching" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="bipartite-matching">Bipartite Matching<a class="heading-anchor" href="#bipartite-matching" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><strong>Matching</strong> คือเซตของ edge ที่ไม่มี vertex ร่วมกัน ใน
 bipartite graph (ฝั่งซ้าย <span class="math inline">L</span> ฝั่งขวา <span
 class="math inline">R</span>) ต้องการ matching ใหญ่ที่สุด เช่น
@@ -285,7 +292,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
 <p><strong>König’s theorem</strong>: ใน bipartite graph ขนาด
 <strong>minimum vertex cover</strong> (เซต vertex น้อยสุดที่แตะทุก edge)
 เท่ากับขนาด maximum matching จึงหาได้ด้วย flow ใน polynomial time</p>
-<h4 id="fixed-parameter-algorithms-fpt">Fixed Parameter Algorithms (FPT)<a class="heading-anchor" href="#fixed-parameter-algorithms-fpt" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="fixed-parameter-algorithms-fpt">Fixed Parameter Algorithms (FPT)<a class="heading-anchor" href="#fixed-parameter-algorithms-fpt" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>บนกราฟทั่วไป minimum vertex cover เป็น NP-hard จึงไม่น่าจะมีอัลกอริทึม
 polynomial แต่ถ้าโจทย์บอกว่าคำตอบ <span class="math inline">k</span> เล็ก
 (เช่น <span class="math inline">k \leq 20</span>) ขณะที่ <span
@@ -297,7 +304,7 @@ class="math inline">k</span> ได้</p>
 \right)</span> ซึ่งเร็วกว่า <span class="math inline">O\left( n^{k}
 \right)</span> จากการลองทุกเซตขนาด <span class="math inline">k</span>
 มาก</p>
-<h5 id="bounded-search-tree">Bounded search tree<a class="heading-anchor" href="#bounded-search-tree" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="bounded-search-tree">Bounded search tree<a class="heading-anchor" href="#bounded-search-tree" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>สำหรับ edge <span class="math inline">(u,v)</span> ใด ๆ ที่ยังไม่ถูกครอบ
 cover <strong>ต้อง</strong> มี <span class="math inline">u</span> หรือ
 <span class="math inline">v</span> อย่างน้อยหนึ่งตัว จึงแตกเป็นสองกรณี
@@ -319,7 +326,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#c
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span></span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
 <p>Time <span class="math inline">O\left( 2^{k}m \right)</span></p>
-<h5 id="kernelization">Kernelization<a class="heading-anchor" href="#kernelization" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="kernelization">Kernelization<a class="heading-anchor" href="#kernelization" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ก่อนแตก branch ให้ลดขนาดกราฟด้วยกฎที่ปลอดภัยเสมอ (data reduction)</p>
 <ul>
 <li><p>vertex ที่ degree เป็น 0 ไม่ต้องเลือก ตัดทิ้งได้เลย</p></li>
@@ -341,7 +348,7 @@ class="math inline">k</span> ดังนั้น <span class="math inline">k</
 <p>แนวคิด FPT ยังใช้กับปัญหาอื่น เช่น หา path ยาว <span
 class="math inline">k</span> ด้วย color coding หรือ DP บน tree
 decomposition ที่ treewidth เล็ก</p>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Max flow และ bipartite matching</p>
 <ul>
 <li><p><a href="https://cses.fi/problemset/task/1694">Download Speed</a>
@@ -369,7 +376,7 @@ Zoo</a></p></li>
 href="https://theory.cpe.ku.ac.th/wiki/index.php/Apr23_steiner">Apr23
 Steiner</a></p></li>
 </ul>
-<h4 id="อ่านเพิ่ม">อ่านเพิ่ม<a class="heading-anchor" href="#อ่านเพิ่ม" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="อ่านเพิ่ม">อ่านเพิ่ม<a class="heading-anchor" href="#อ่านเพิ่ม" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p><a
 href="https://cp-algorithms.com/graph/edmonds_karp.html">Edmonds-Karp
@@ -403,10 +410,10 @@ href="https://en.wikipedia.org/wiki/Parameterized_complexity">Parameterized
 complexity (Wikipedia)</a></p></li>
 </ul>
 
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="5001_dp-optimization.html" class="prev">DP Optimization</a>
                 
-            </div>
+            </nav>
             </article>
         </main>
     </div>

@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="recursion">Recursion<a class="heading-anchor" href="#recursion" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="recursion">Recursion<a class="heading-anchor" href="#recursion" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#แนวคิด">แนวคิด</a></li>
                     <li><a href="#call-stack">Call stack</a></li>
@@ -127,7 +132,7 @@
                     <li><a href="#โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)</a></li>
                 </ul>
             </nav>
-<h4 id="แนวคิด">แนวคิด<a class="heading-anchor" href="#แนวคิด" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="แนวคิด">แนวคิด<a class="heading-anchor" href="#แนวคิด" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Recursion คือการแก้ปัญหาโดยให้ฟังก์ชัน <strong>เรียกตัวเอง</strong>
 กับปัญหาที่เล็กลง ทุก recursive function ต้องมีสองส่วน</p>
 <ul>
@@ -147,11 +152,11 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 faith): ให้สมมติว่า <code>solve(n - 1)</code> ตอบถูกแล้ว แล้วถามตัวเองแค่ว่า
 “ถ้ารู้คำตอบของปัญหาที่เล็กกว่า จะได้คำตอบของ <span class="math inline">n</span>
 อย่างไร” ไม่ต้องไล่ทุกชั้นในหัว</p>
-<h4 id="call-stack">Call stack<a class="heading-anchor" href="#call-stack" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="call-stack">Call stack<a class="heading-anchor" href="#call-stack" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ทุกครั้งที่เรียกฟังก์ชัน โปรแกรมจะจองพื้นที่ใน <strong>call stack</strong>
 สำหรับตัวแปรและตำแหน่งที่ต้องกลับไป เมื่อฟังก์ชันคืนค่า (return) พื้นที่นั้นจะถูกคืน
 และโปรแกรมกลับไปทำงานต่อที่ผู้เรียก</p>
-<h4 id="ตัวอย่าง-factorial">ตัวอย่าง: Factorial<a class="heading-anchor" href="#ตัวอย่าง-factorial" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ตัวอย่าง-factorial">ตัวอย่าง: Factorial<a class="heading-anchor" href="#ตัวอย่าง-factorial" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><span class="math display">n! = \begin{cases}
 1 &amp; \text{ if }n \leq 1 \\
 n \times (n - 1)! &amp; \text{ otherwise}
@@ -177,7 +182,11 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
              = 24</code></pre>
 <p>ระหว่างนั้น call stack ลึกสุด 4 ชั้น:
 <code>factorial(4) → factorial(3) → factorial(2) → factorial(1)</code></p>
-<h4 id="ตัวอย่าง-fibonacci">ตัวอย่าง: Fibonacci<a class="heading-anchor" href="#ตัวอย่าง-fibonacci" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>ระวัง: factorial โตเร็วมาก <code>int</code> เก็บได้ถึงแค่ <span
+class="math inline">12!</span> และ <code>long long</code> เก็บได้ถึง <span
+class="math inline">20!</span> โจทย์จึงมักให้ตอบเป็นเศษจากการหารด้วย <span
+class="math inline">10^{9} + 7</span></p>
+<h2 id="ตัวอย่าง-fibonacci">ตัวอย่าง: Fibonacci<a class="heading-anchor" href="#ตัวอย่าง-fibonacci" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><span class="math display">f(n) = \begin{cases}
 n &amp; \text{ if }n \leq 1 \\
 f(n - 1) + f(n - 2) &amp; \text{ otherwise}
@@ -198,7 +207,7 @@ tree) และมีการคำนวณ <code>fib</code> ของค่�
 memoization” แล้วสังเกตว่าต้นไม้เล็กลงแค่ไหน และลองเปลี่ยนเป็น
 <code>factorial</code> เพื่อเทียบกับฟังก์ชันที่เรียกตัวเองครั้งเดียว</p>
 <div class="widget" data-widget="recursion-tree"><noscript><p>เปิด JavaScript เพื่อใช้งานแบบฝึกโต้ตอบนี้</p></noscript></div>
-<h4 id="วิเคราะห์ประสิทธิภาพ">วิเคราะห์ประสิทธิภาพ<a class="heading-anchor" href="#วิเคราะห์ประสิทธิภาพ" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="วิเคราะห์ประสิทธิภาพ">วิเคราะห์ประสิทธิภาพ<a class="heading-anchor" href="#วิเคราะห์ประสิทธิภาพ" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>เวลาที่ใช้ <span class="math inline">\approx</span> (จำนวนครั้งที่เรียกฟังก์ชัน)
 <span class="math inline">\times</span>
 (งานที่ทำในแต่ละครั้งไม่นับการเรียกย่อย)</p>
@@ -241,7 +250,7 @@ memoization” แล้วสังเกตว่าต้นไม้เล�
 </table>
 <p><code>fib(40)</code> แบบไม่จำคำตอบเรียกฟังก์ชันกว่า 300 ล้านครั้ง
 การจำคำตอบที่เคยคำนวณ (memoization) คือจุดเริ่มต้นของ Dynamic Programming</p>
-<h4 id="complete-search-ด้วย-recursion">Complete search ด้วย recursion<a class="heading-anchor" href="#complete-search-ด้วย-recursion" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="complete-search-ด้วย-recursion">Complete search ด้วย recursion<a class="heading-anchor" href="#complete-search-ด้วย-recursion" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Recursion เหมาะกับการลองทุกความเป็นไปได้ (complete search)
 โดยตัดสินใจทีละตำแหน่ง</p>
 <p><strong>โจทย์</strong>: พิมพ์ลำดับยาว <span class="math inline">n</span>
@@ -280,7 +289,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#c
 0 0 1
 ...
 2 2 2</code></pre>
-<h5 id="backtracking-เลือก-แล้วยกเลิก">Backtracking: เลือก แล้วยกเลิก<a class="heading-anchor" href="#backtracking-เลือก-แล้วยกเลิก" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="backtracking-เลือก-แล้วยกเลิก">Backtracking: เลือก แล้วยกเลิก<a class="heading-anchor" href="#backtracking-เลือก-แล้วยกเลิก" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ถ้ามีเงื่อนไข เช่น ห้ามใช้ค่าซ้ำ ให้เก็บสถานะว่าใช้อะไรไปแล้ว และ
 <strong>คืนสถานะ</strong> หลังเรียกเสร็จ เพื่อให้ทางเลือกถัดไปเริ่มจากสถานะเดิม</p>
 <pre
@@ -298,21 +307,21 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#c
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
 <p>จำนวน permutation คือ <span class="math inline">n!</span> จึงใช้ได้กับ
 <span class="math inline">n</span> ไม่เกินประมาณ 10 (ดูเพิ่มในบท Search)</p>
-<h4 id="ข้อผิดพลาดที่พบบ่อย">ข้อผิดพลาดที่พบบ่อย<a class="heading-anchor" href="#ข้อผิดพลาดที่พบบ่อย" aria-hidden="true" tabindex="-1">#</a></h4>
-<h5 id="ไม่มี-base-case-หรือปัญหาไม่เล็กลง">ไม่มี base case หรือปัญหาไม่เล็กลง<a class="heading-anchor" href="#ไม่มี-base-case-หรือปัญหาไม่เล็กลง" aria-hidden="true" tabindex="-1">#</a></h5>
+<h2 id="ข้อผิดพลาดที่พบบ่อย">ข้อผิดพลาดที่พบบ่อย<a class="heading-anchor" href="#ข้อผิดพลาดที่พบบ่อย" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="ไม่มี-base-case-หรือปัญหาไม่เล็กลง">ไม่มี base case หรือปัญหาไม่เล็กลง<a class="heading-anchor" href="#ไม่มี-base-case-หรือปัญหาไม่เล็กลง" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ฟังก์ชันจะเรียกตัวเองไม่รู้จบจน call stack เต็ม (stack overflow)</p>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> factorial<span class="op">(</span><span class="dt">int</span> n<span class="op">)</span> <span class="op">{</span> <span class="cf">return</span> n <span class="op">*</span> factorial<span class="op">(</span>n <span class="op">-</span> <span class="dv">1</span><span class="op">);</span> <span class="op">}</span>  <span class="co">// ไม่มี base case</span></span></code></pre>
 <p>จะเกิด error เช่น</p>
 <pre><code>&quot;./a.out&quot; terminated by signal SIGSEGV (Address boundary error)</code></pre>
-<h5 id="ลืมคืนสถานะใน-backtracking">ลืมคืนสถานะใน backtracking<a class="heading-anchor" href="#ลืมคืนสถานะใน-backtracking" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="ลืมคืนสถานะใน-backtracking">ลืมคืนสถานะใน backtracking<a class="heading-anchor" href="#ลืมคืนสถานะใน-backtracking" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ถ้าลืม <code>used[v] = false</code> ทางเลือกถัดไปจะเห็นสถานะผิด
 และคำตอบหายไปบางส่วน</p>
-<h5 id="recursion-ลึกเกินไป">Recursion ลึกเกินไป<a class="heading-anchor" href="#recursion-ลึกเกินไป" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="recursion-ลึกเกินไป">Recursion ลึกเกินไป<a class="heading-anchor" href="#recursion-ลึกเกินไป" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>แม้จะถูกต้อง แต่ถ้าความลึกถึงหลักแสนหรือล้านชั้น (เช่น DFS บน path ยาว) อาจ stack
 overflow ได้ ขึ้นกับขนาด stack ของ grader ถ้าเสี่ยงให้เปลี่ยนเป็น loop หรือใช้ stack
 เอง</p>
-<h4 id="ลองคิด">ลองคิด<a class="heading-anchor" href="#ลองคิด" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ลองคิด">ลองคิด<a class="heading-anchor" href="#ลองคิด" aria-hidden="true" tabindex="-1">#</a></h2>
 <ol>
 <li><p><code>fib(5)</code> แบบไม่ใช้ memoization เรียกฟังก์ชันทั้งหมดกี่ครั้ง
 (ตรวจคำตอบกับ widget ด้านบนได้)</p></li>
@@ -322,7 +331,7 @@ overflow ได้ ขึ้นกับขนาด stack ของ grader ถ�
 <li><p>เขียน recursive function กลับข้อความ (reverse string) โดยไม่ใช้
 loop</p></li>
 </ol>
-<h5 id="เฉลย">เฉลย<a class="heading-anchor" href="#เฉลย" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="เฉลย">เฉลย<a class="heading-anchor" href="#เฉลย" aria-hidden="true" tabindex="-1">#</a></h3>
 <ol>
 <li><p>15 ครั้ง และเป็นการคำนวณซ้ำ 9 ครั้ง</p></li>
 <li><p>ไม่มีวันถึง base case เพราะ <span class="math inline">n</span> ลดเป็น
@@ -331,7 +340,7 @@ overflow</p></li>
 <li><p>ตัวอย่าง: ถ้า <code>s</code> ว่าง คืน <code>""</code> ไม่เช่นนั้นคืน
 <code>rev(s.substr(1)) + s[0]</code></p></li>
 </ol>
-<h4 id="โจทย์แนะนำ">โจทย์แนะนำ<a class="heading-anchor" href="#โจทย์แนะนำ" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์แนะนำ">โจทย์แนะนำ<a class="heading-anchor" href="#โจทย์แนะนำ" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>ลำดับยาว 5 ที่แต่ละหลักมีค่าไม่เกิน 6 โดยเพิ่มเงื่อนไขทีละข้อ</p>
 <ul>
@@ -347,7 +356,7 @@ overflow</p></li>
 </ul></li>
 <li><p>programming.in.th: 0019 Perket, 0039 Food</p></li>
 </ul>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -365,10 +374,10 @@ Set</a> และ <a
 href="https://programming.in.th/">programming.in.th</a></p>
 
 <script defer src="assets/widgets/recursion-tree.js"></script>
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="1005_function.html" class="prev">Function</a>
                 <a href="1001_basic.html" class="next">การเขียนโปรแกรมเชิงแข่งขัน</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

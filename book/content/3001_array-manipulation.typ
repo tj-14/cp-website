@@ -30,7 +30,7 @@ for (int i = l; i <= r; i++) {
 
 === Prefix sum
 
-ถ้า array ไม่มีการแก้ไขค่า เราสามารถ preprocess ด้วย prefix sum ได้
+ถ้า array ไม่มีการแก้ไขค่า ให้คำนวณผลรวมสะสมเก็บไว้ก่อน: `pref[i]` = ผลรวมของ `a[1]` ถึง `a[i]` (บทนี้ใช้ index เริ่มที่ 1 เพื่อให้ `pref[0] = 0` ใช้ได้โดยไม่ต้องเช็คกรณีพิเศษ)
 
 ```cpp
 pref[0] = 0;
@@ -39,9 +39,7 @@ for (int i = 1; i <= n; i++) {
 }
 ```
 
-ผลรวมช่วง $[l,r]$ คือ
-
-`pref[r] - pref[l-1]`
+ผลรวมช่วง $[l,r]$ คือ `pref[r] - pref[l-1]` เพราะเอาผลรวมถึง $r$ มาตัดส่วนที่อยู่ก่อน $l$ ออก (ให้ `pref` เป็น `long long` เพราะผลรวมมักเกิน `int`)
 
 เวลา preprocess คือ $O(n)$ และตอบแต่ละ query ได้ใน $O(1)$
 
@@ -51,8 +49,10 @@ for (int i = 1; i <= n; i++) {
 
 ```cpp
 diff[l] += x;
-diff[r + 1] -= x;
+diff[r + 1] -= x;  // diff ต้องมีขนาดอย่างน้อย n + 2
 ```
+
+บรรทัดแรกแปลว่า "ตั้งแต่ $l$ เป็นต้นไปบวก $x$" และบรรทัดที่สองแปลว่า "หยุดบวกหลังจาก $r$"
 
 หลังจากทำทุก update แล้ว คำนวณค่าจริงด้วย prefix sum ของ `diff`
 
@@ -69,6 +69,54 @@ for (int i = 1; i <= n; i++) {
 ลองคลิกสองช่องเพื่อดูว่าผลรวมช่วงมาจาก prefix sum สองค่าอย่างไร แล้วเปลี่ยนเป็นโหมด difference array เพื่อเพิ่มค่าทั้งช่วงหลายครั้ง
 
 #widget("prefix-sum")
+
+=== Maximum subarray
+
+*โจทย์*: หาช่วงที่ติดกัน (ไม่ว่าง) ที่ผลรวมมากที่สุด
+
+ให้ `cur` = ผลรวมมากสุดของช่วงที่ *จบที่ตำแหน่ง $i$* พอดี มีสองทางเลือก: ต่อจากช่วงที่จบที่ $i - 1$ หรือเริ่มช่วงใหม่ที่ $i$ วิธีนี้เรียกว่า *Kadane's algorithm* ใช้เวลา $O(n)$
+
+```cpp
+long long cur = a[1], best = a[1];
+for (int i = 2; i <= n; i++) {
+  cur = max((long long)a[i], cur + a[i]);  // เริ่มใหม่ หรือต่อจากเดิม
+  best = max(best, cur);
+}
+```
+
+เริ่มที่ `a[1]` ไม่ใช่ 0 เพราะถ้าทุกค่าติดลบ คำตอบคือค่าที่ติดลบน้อยที่สุด
+
+=== Two pointers บนช่วง
+
+*โจทย์*: array มีแต่ *จำนวนบวก* มีกี่ช่วงที่ผลรวมเท่ากับ $x$ (เมื่อ $x >= 1$)
+
+เมื่อเลื่อนขอบขวา `r` ผลรวมเพิ่มขึ้น และเมื่อเลื่อนขอบซ้าย `l` ผลรวมลดลง จึงไม่ต้องย้อน `l` กลับเลย
+
+```cpp
+int l = 1;
+long long sum = 0, ways = 0;
+for (int r = 1; r <= n; r++) {
+  sum += a[r];
+  while (sum > x) sum -= a[l++];  // เกินแล้ว ตัดทางซ้ายออก
+  if (sum == x) ways++;
+}
+```
+
+แม้มี `while` ซ้อนอยู่ แต่ `l` เลื่อนได้ไม่เกิน $n$ ครั้งตลอดทั้งโปรแกรม เวลารวมจึงเป็น $O(n)$
+
+ถ้ามี *ค่าติดลบ* วิธีนี้ใช้ไม่ได้ เพราะตัดทางซ้ายแล้วผลรวมอาจเพิ่มขึ้น ให้ใช้ prefix sum คู่กับ `map` แทน: ช่วง $[l, r]$ มีผลรวม $x$ เมื่อ `pref[l-1] = pref[r] - x` จึงนับว่าเคยเจอค่านั้นกี่ครั้ง ใช้เวลา $O(n log n)$
+
+```cpp
+map<long long, int> seen;
+seen[0] = 1;  // pref[0]
+long long pref = 0, ways = 0;
+for (int r = 1; r <= n; r++) {
+  pref += a[r];
+  auto it = seen.find(pref - x);
+  if (it != seen.end()) ways += it->second;
+  seen[pref]++;
+}
+```
 
 === Prefix sum สองมิติ
 
@@ -92,8 +140,11 @@ Fenwick Tree หรือ Binary Indexed Tree ใช้ตอบ range sum แ�
 - query prefix sum: $O(log n)$
 - ใช้หน่วยความจำ $O(n)$
 
+ช่อง `bit[i]` เก็บผลรวมของช่วงยาว `i & -i` (บิต 1 ที่ต่ำสุดของ $i$) ที่จบที่ $i$ เช่น `bit[6]` เก็บ `a[5] + a[6]` และ `bit[8]` เก็บ `a[1]` ถึง `a[8]`
+การหาผลรวม 1 ถึง 7 จึงใช้แค่สามช่อง: `bit[7] + bit[6] + bit[4]`
+
 ```cpp
-vector<long long> bit(n + 1);
+vector<long long> bit(n + 1);  // index เริ่มที่ 1 เสมอ (ถ้า idx = 0 add จะวนไม่จบ)
 
 void add(int idx, long long val) {
   for (; idx <= n; idx += idx & -idx) {
@@ -118,12 +169,14 @@ long long range_sum(int l, int r) {
 
 === Segment Tree
 
-Segment Tree เหมาะเมื่อ operation ซับซ้อนกว่า sum เช่น min, max, gcd หรือมี range update
+Segment Tree เหมาะเมื่อ operation ซับซ้อนกว่า sum เช่น min, max, gcd หรือมี range update (ต้องเพิ่ม lazy propagation ดูบท Advanced Data Structures)
+
+แต่ละ node เก็บคำตอบของช่วงหนึ่ง root เก็บทั้ง array และลูกสองตัวเก็บครึ่งซ้ายกับครึ่งขวา ช่วงใด ๆ จึงประกอบจาก node ไม่เกิน $O(log n)$ ตัว
 
 - build: $O(n)$
 - query ช่วง: $O(log n)$
 - update หนึ่งตำแหน่ง: $O(log n)$
-- ใช้หน่วยความจำประมาณ $O(4n)$
+- ใช้หน่วยความจำ $O(n)$ โดยจอง $4n$ ช่องก็พอเสมอ
 
 ```cpp
 vector<long long> seg(4 * n);
@@ -167,7 +220,7 @@ long long query(int node, int l, int r, int ql, int qr) {  // ผลรวม a[
 #table(
   columns: 4,
   header([เทคนิค], [update], [query], [เหมาะกับ]),
-  [Prefix sum], [$O(1)$ หลัง preprocess], [$O(1)$], [ไม่มีการแก้ค่า],
+  [Prefix sum], [$O(n)$ ต้องคำนวณใหม่], [$O(1)$], [ไม่มีการแก้ค่า],
   [Difference array], [$O(1)$ ต่อช่วง], [$O(n)$ เพื่อสรุปผล], [update หลายช่วงแบบ offline],
   [Fenwick Tree], [$O(log n)$], [$O(log n)$], [sum และ frequency],
   [Segment Tree], [$O(log n)$], [$O(log n)$], [operation หลากหลาย],
@@ -186,8 +239,9 @@ long long query(int node, int l, int r, int ql, int qr) {  // ผลรวม a[
 
 - #link("https://cses.fi/problemset/task/1646")[Static Range Sum Queries] (prefix sum)
 - #link("https://cses.fi/problemset/task/1652")[Forest Queries] (prefix sum 2 มิติ)
-- #link("https://cses.fi/problemset/task/1660")[Subarray Sums I]
-- #link("https://cses.fi/problemset/task/1643")[Maximum Subarray Sum]
+- #link("https://cses.fi/problemset/task/1660")[Subarray Sums I] (two pointers)
+- #link("https://cses.fi/problemset/task/1661")[Subarray Sums II] (prefix sum + map)
+- #link("https://cses.fi/problemset/task/1643")[Maximum Subarray Sum] (Kadane)
 - #link("https://cses.fi/problemset/task/1648")[Dynamic Range Sum Queries] (Fenwick / segment tree)
 - #link("https://cses.fi/problemset/task/1649")[Dynamic Range Minimum Queries] (segment tree)
 

@@ -27,7 +27,7 @@
 reverse edge สำคัญมาก เพราะทำให้แก้การตัดสินใจที่ผิดก่อนหน้าได้
 
 - *Edmonds-Karp*: เลือก augmenting path ที่สั้นที่สุดด้วย BFS ได้ $O(V E^2)$
-- *Dinic*: BFS แบ่ง vertex เป็นชั้นตามระยะจาก $s$ แล้ว DFS ส่ง flow เฉพาะ edge ที่ไปชั้นถัดไปจนตัน (blocking flow) ได้ $O(V^2 E)$ และเร็วกว่านั้นมากในทางปฏิบัติ บนกราฟที่ capacity เป็น 1 ทั้งหมดได้ $O(E sqrt(V))$
+- *Dinic*: BFS แบ่ง vertex เป็นชั้นตามระยะจาก $s$ แล้ว DFS ส่ง flow เฉพาะ edge ที่ไปชั้นถัดไปจนตัน (blocking flow) ได้ $O(V^2 E)$ และเร็วกว่านั้นมากในทางปฏิบัติ ถ้า capacity เป็น 1 ทั้งหมดได้ $O(E sqrt(E))$ และบนกราฟของ bipartite matching ได้ $O(E sqrt(V))$
 
 ```cpp
 struct Edge { int to; long long cap; };

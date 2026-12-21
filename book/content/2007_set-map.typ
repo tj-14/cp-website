@@ -88,7 +88,7 @@ cnt.erase("apple");
   [ค่าแรกที่ $>= x$], [$O(log n)$], [$O(n)$],
 )
 
-ถ้าไม่ต้องการลำดับ `unordered_set` และ `unordered_map` ใช้ hash table (ดูบท Hash Table) เร็วกว่าเฉลี่ย $O(1)$ แต่ไม่มี `lower_bound` และอาจช้าลงมากถ้าถูกออกแบบ input มาให้ชนกัน
+ถ้าไม่ต้องการลำดับ `unordered_set` และ `unordered_map` ใช้ hash table (ดูบท Hash Table) ซึ่งเร็วกว่า คือเฉลี่ย $O(1)$ ต่อครั้ง แต่ไม่มี `lower_bound` และอาจช้าลงมากถ้าถูกออกแบบ input มาให้ชนกัน
 
 === ตัวอย่าง: นับความถี่และหาค่าที่พบบ่อยที่สุด
 

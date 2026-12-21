@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="function">Function<a class="heading-anchor" href="#function" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="function">Function<a class="heading-anchor" href="#function" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#ฟังก์ชันสำเร็จรูป">ฟังก์ชันสำเร็จรูป</a></li>
                     <li><a href="#เขียนฟังก์ชันเอง">เขียนฟังก์ชันเอง</a></li>
@@ -127,7 +132,7 @@
             </nav>
 <p>Function คือการรวมกลุ่มคำสั่งที่ทำงานหนึ่งอย่างไว้ภายใต้ชื่อเดียว แล้วเรียกใช้ซ้ำได้
 ช่วยให้โค้ดสั้นลง อ่านง่าย และแก้ bug ที่เดียวได้ผลทุกที่ที่เรียกใช้</p>
-<h4 id="ฟังก์ชันสำเร็จรูป">ฟังก์ชันสำเร็จรูป<a class="heading-anchor" href="#ฟังก์ชันสำเร็จรูป" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ฟังก์ชันสำเร็จรูป">ฟังก์ชันสำเร็จรูป<a class="heading-anchor" href="#ฟังก์ชันสำเร็จรูป" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>หลัง <code>#include &lt;bits/stdc++.h&gt;</code> จะมีฟังก์ชันให้ใช้มากมาย
 ที่ใช้บ่อยคือ</p>
 <pre
@@ -142,7 +147,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 <code>(int)pow(10, 2)</code> อาจได้ 99 บางเครื่อง
 ถ้าต้องการยกกำลังจำนวนเต็มให้เขียน loop คูณเอง หรือใช้ fast exponentiation ในบท
 Divide and Conquer</p>
-<h4 id="เขียนฟังก์ชันเอง">เขียนฟังก์ชันเอง<a class="heading-anchor" href="#เขียนฟังก์ชันเอง" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="เขียนฟังก์ชันเอง">เขียนฟังก์ชันเอง<a class="heading-anchor" href="#เขียนฟังก์ชันเอง" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ฟังก์ชันหนึ่งประกอบด้วย</p>
 <ul>
 <li><p>ชนิดของค่าที่คืน (return type) ถ้าไม่คืนค่าใช้ <code>void</code></p></li>
@@ -169,7 +174,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
 <p>ฟังก์ชันต้องถูกประกาศ <strong>ก่อน</strong> จุดที่เรียกใช้ จึงมักเขียนไว้เหนือ
 <code>main</code></p>
-<h4 id="เทียบกับฟังก์ชันทางคณิตศาสตร์">เทียบกับฟังก์ชันทางคณิตศาสตร์<a class="heading-anchor" href="#เทียบกับฟังก์ชันทางคณิตศาสตร์" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="เทียบกับฟังก์ชันทางคณิตศาสตร์">เทียบกับฟังก์ชันทางคณิตศาสตร์<a class="heading-anchor" href="#เทียบกับฟังก์ชันทางคณิตศาสตร์" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ฟังก์ชัน <span class="math inline">f(x) = x^{2} + 1</span>
 ในคณิตศาสตร์เขียนเป็น C++ ได้ตรง ๆ โดยต้องระบุชนิดของ <span
 class="math inline">x</span> และผลลัพธ์เพิ่ม</p>
@@ -179,7 +184,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#c
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
 <p>ต่างจากคณิตศาสตร์ตรงที่ฟังก์ชันใน C++ อาจทำงานอื่นด้วย เช่น พิมพ์ผลหรือแก้ไขตัวแปร
 global (เรียกว่า side effect)</p>
-<h4 id="pass-by-value-และ-pass-by-reference">Pass by value และ pass by reference<a class="heading-anchor" href="#pass-by-value-และ-pass-by-reference" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="pass-by-value-และ-pass-by-reference">Pass by value และ pass by reference<a class="heading-anchor" href="#pass-by-value-และ-pass-by-reference" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ปกติ parameter จะ <strong>คัดลอกค่า</strong> เข้ามา (pass by value)
 การแก้ไขในฟังก์ชันจึงไม่กระทบตัวแปรต้นฉบับ ถ้าต้องการแก้ตัวแปรต้นฉบับ ให้ใส่
 <code>&amp;</code> หน้าชื่อ parameter (pass by reference)</p>
@@ -199,7 +204,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#c
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  swapByRef<span class="op">(</span>x<span class="op">,</span> y<span class="op">);</span></span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  cout <span class="op">&lt;&lt;</span> x <span class="op">&lt;&lt;</span> <span class="ch">&#39; &#39;</span> <span class="op">&lt;&lt;</span> y <span class="op">&lt;&lt;</span> <span class="ch">&#39;</span><span class="sc">\n</span><span class="ch">&#39;</span><span class="op">;</span>  <span class="co">// 1 0</span></span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h5 id="ส่ง-vector-และ-string-ด้วย-reference">ส่ง vector และ string ด้วย reference<a class="heading-anchor" href="#ส่ง-vector-และ-string-ด้วย-reference" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="ส่ง-vector-และ-string-ด้วย-reference">ส่ง vector และ string ด้วย reference<a class="heading-anchor" href="#ส่ง-vector-และ-string-ด้วย-reference" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>การส่ง <code>vector</code> แบบ by value จะคัดลอกทั้งก้อนทุกครั้งที่เรียก
 ซึ่งใช้เวลา <span class="math inline">O(n)</span> ถ้าเรียกบ่อย (เช่น ใน
 recursion) จะ TLE ได้ ให้ส่งด้วย <code>const &amp;</code>
@@ -210,7 +215,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#c
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> x <span class="op">:</span> v<span class="op">)</span> s <span class="op">+=</span> x<span class="op">;</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> s<span class="op">;</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h4 id="scope-ของตัวแปร">Scope ของตัวแปร<a class="heading-anchor" href="#scope-ของตัวแปร" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="scope-ของตัวแปร">Scope ของตัวแปร<a class="heading-anchor" href="#scope-ของตัวแปร" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p><strong>Local variable</strong> ประกาศใน function หรือใน
 <code>{ }</code> ใช้ได้เฉพาะในบล็อกนั้น</p></li>
@@ -234,8 +239,8 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#c
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
 <p>ในการแข่งขันนิยมใช้ global สำหรับ array ขนาดใหญ่และข้อมูลที่หลายฟังก์ชันใช้ร่วมกัน
 เช่น กราฟ</p>
-<h4 id="ตัวอย่าง">ตัวอย่าง<a class="heading-anchor" href="#ตัวอย่าง" aria-hidden="true" tabindex="-1">#</a></h4>
-<h5 id="ระยะทางระหว่างสองจุด">ระยะทางระหว่างสองจุด<a class="heading-anchor" href="#ระยะทางระหว่างสองจุด" aria-hidden="true" tabindex="-1">#</a></h5>
+<h2 id="ตัวอย่าง">ตัวอย่าง<a class="heading-anchor" href="#ตัวอย่าง" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="ระยะทางระหว่างสองจุด">ระยะทางระหว่างสองจุด<a class="heading-anchor" href="#ระยะทางระหว่างสองจุด" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ระยะทางแบบยุคลิด (Euclidean) ระหว่าง <span class="math inline">A\left(
 x_{1},y_{1} \right)</span> และ <span class="math inline">B\left(
 x_{2},y_{2} \right)</span> คือ <span class="math inline">\sqrt{\left(
@@ -244,14 +249,14 @@ x_{1} - x_{2} \right)^{2} + \left( y_{1} - y_{2} \right)^{2}}</span></p>
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> dist<span class="op">(</span><span class="dt">double</span> x1<span class="op">,</span> <span class="dt">double</span> y1<span class="op">,</span> <span class="dt">double</span> x2<span class="op">,</span> <span class="dt">double</span> y2<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> sqrt<span class="op">((</span>x1 <span class="op">-</span> x2<span class="op">)</span> <span class="op">*</span> <span class="op">(</span>x1 <span class="op">-</span> x2<span class="op">)</span> <span class="op">+</span> <span class="op">(</span>y1 <span class="op">-</span> y2<span class="op">)</span> <span class="op">*</span> <span class="op">(</span>y1 <span class="op">-</span> y2<span class="op">));</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h5 id="ระยะทางแบบ-manhattan">ระยะทางแบบ Manhattan<a class="heading-anchor" href="#ระยะทางแบบ-manhattan" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="ระยะทางแบบ-manhattan">ระยะทางแบบ Manhattan<a class="heading-anchor" href="#ระยะทางแบบ-manhattan" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ระยะเมื่อเดินได้แค่แนวตั้งและแนวนอน เช่น เดินตามถนนที่ตัดเป็นตาราง: <span
 class="math inline">|x_{1} - x_{2}| + |y_{1} - y_{2}|</span></p>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> <span class="dt">long</span> manhattan<span class="op">(</span><span class="dt">long</span> <span class="dt">long</span> x1<span class="op">,</span> <span class="dt">long</span> <span class="dt">long</span> y1<span class="op">,</span> <span class="dt">long</span> <span class="dt">long</span> x2<span class="op">,</span> <span class="dt">long</span> <span class="dt">long</span> y2<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> abs<span class="op">(</span>x1 <span class="op">-</span> x2<span class="op">)</span> <span class="op">+</span> abs<span class="op">(</span>y1 <span class="op">-</span> y2<span class="op">);</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h5 id="ลำดับที่นิยามจากพจน์ก่อนหน้า">ลำดับที่นิยามจากพจน์ก่อนหน้า<a class="heading-anchor" href="#ลำดับที่นิยามจากพจน์ก่อนหน้า" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="ลำดับที่นิยามจากพจน์ก่อนหน้า">ลำดับที่นิยามจากพจน์ก่อนหน้า<a class="heading-anchor" href="#ลำดับที่นิยามจากพจน์ก่อนหน้า" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ถ้า <span class="math inline">a_{1} = 2</span> และ <span
 class="math inline">a_{n} = a_{n - 1} + 2n</span>
 จะเขียนฟังก์ชันหาพจน์ถัดไปจากพจน์ก่อนหน้าได้</p>
@@ -267,7 +272,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb9-1"><a href="#c
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> a <span class="op">&lt;&lt;</span> <span class="ch">&#39; &#39;</span><span class="op">;</span>  <span class="co">// 6 12 20 30</span></span>
 <span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
 <span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h4 id="ข้อผิดพลาดที่พบบ่อย">ข้อผิดพลาดที่พบบ่อย<a class="heading-anchor" href="#ข้อผิดพลาดที่พบบ่อย" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ข้อผิดพลาดที่พบบ่อย">ข้อผิดพลาดที่พบบ่อย<a class="heading-anchor" href="#ข้อผิดพลาดที่พบบ่อย" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p><strong>ลืม <code>return</code></strong> ในฟังก์ชันที่ไม่ใช่
 <code>void</code>: compile ผ่านแค่ warning แต่ค่าที่ได้เป็นขยะ (undefined
@@ -279,7 +284,7 @@ behavior) ให้ compile ด้วย <code>-Wall</code> เสมอ</p></li
 <li><p><strong>ใช้ <code>pow</code> กับจำนวนเต็ม</strong>
 แล้วได้ค่าคลาดเคลื่อน</p></li>
 </ul>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -296,10 +301,10 @@ Strings</a></p></li>
 Set</a> และ <a
 href="https://programming.in.th/">programming.in.th</a></p>
 
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="1002_stl.html" class="prev">Standard Template Library</a>
                 <a href="1004_recursion.html" class="next">Recursion</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

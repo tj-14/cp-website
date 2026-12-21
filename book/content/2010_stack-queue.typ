@@ -8,7 +8,7 @@ Stack และ queue เป็นโครงสร้างข้อมูล�
 
 #figure(
   image("../assets/diagrams/stack-queue.svg", width: 88%),
-  caption: [Stack and queue behavior. Original diagram for this guide.],
+  caption: [Stack นำออกทางเดียวกับที่ใส่ ส่วน queue เข้าทางท้ายและออกทางหน้า],
 )
 
 === Stack

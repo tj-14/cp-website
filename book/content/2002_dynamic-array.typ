@@ -20,7 +20,7 @@ Array ธรรมดาต้องกำหนดขนาดตอนปร�
 
 #figure(
   image("../assets/diagrams/dynamic-array.svg", width: 88%),
-  caption: [Dynamic array resize. Original diagram for this guide.],
+  caption: [เมื่อเต็ม จะจองพื้นที่ใหม่ที่ใหญ่เป็นสองเท่าแล้วคัดลอกข้อมูลเดิมไป],
 )
 
 ==== ทำไมต้องขยายเป็นสองเท่า
@@ -42,7 +42,7 @@ Array ธรรมดาต้องกำหนดขนาดตอนปร�
 
 #figure(
   image("../assets/diagrams/array-delete.svg", width: 88%),
-  caption: [Deleting an array element by shifting later elements left. Original diagram for this guide.],
+  caption: [ลบตัวที่ index 2 โดยเลื่อนตัวที่อยู่หลังมาทางซ้าย],
 )
 
 === เขียน dynamic array เอง

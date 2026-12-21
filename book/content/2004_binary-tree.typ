@@ -10,7 +10,7 @@
 
 #figure(
   image("../assets/diagrams/binary-tree.svg", width: 82%),
-  caption: [Binary tree. Original diagram for this guide.],
+  caption: [Binary tree: L และ R เป็นลูกซ้ายและลูกขวาของ root],
 )
 
 === คำศัพท์
@@ -81,7 +81,7 @@ int L[N], R[N];  // L[u], R[u] = ลูกซ้าย/ขวาของ u
 
 === Traversal
 
-การเยี่ยมทุก node มีสามแบบหลักตามจังหวะที่ประมวลผล node เทียบกับลูก
+การเยี่ยมทุก node ด้วย recursion มีสามแบบ ต่างกันที่จังหวะประมวลผล node เทียบกับลูก (pre = ก่อน, in = ระหว่าง, post = หลัง) ส่วนแบบที่สี่คือ level order ไล่ทีละชั้นด้วย queue
 
 #table(
   columns: 3,
@@ -124,19 +124,21 @@ int height(Node* t) {  // ความสูง (tree ว่าง = -1, node �
 
 === Tree ทั่วไป (ลูกกี่ตัวก็ได้)
 
-ในโจทย์ส่วนใหญ่ tree ไม่จำกัดจำนวนลูก ให้เก็บแบบ adjacency list เหมือนกราฟ แล้ว DFS โดยจำ parent ไว้เพื่อไม่เดินย้อนกลับ
+ในโจทย์ส่วนใหญ่ tree ไม่จำกัดจำนวนลูก และให้ edge มาโดยไม่บอกว่าใครเป็น parent ให้เก็บแบบ adjacency list เหมือนกราฟ แล้ว DFS โดยจำ parent ไว้เพื่อไม่เดินย้อนกลับ
 
 ```cpp
-vector<int> children[N];
+vector<int> adj[N];
 int sub[N];  // sub[u] = จำนวน node ใน subtree ของ u
 
-void dfs(int u) {
+void dfs(int u, int parent) {
   sub[u] = 1;
-  for (int v : children[u]) {
-    dfs(v);
+  for (int v : adj[u]) {
+    if (v == parent) continue;  // ไม่เดินย้อนกลับ
+    dfs(v, u);
     sub[u] += sub[v];
   }
 }
+// เรียก dfs(root, 0) เมื่อ node เริ่มที่หมายเลข 1
 ```
 
 === โจทย์ฝึกฝน (Practice Problems)

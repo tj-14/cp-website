@@ -19,12 +19,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -89,18 +89,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="โครงสร้างเนื้อหาการสอน">โครงสร้างเนื้อหาการสอน<a class="heading-anchor" href="#โครงสร้างเนื้อหาการสอน" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="โครงสร้างเนื้อหาการสอน">โครงสร้างเนื้อหาการสอน<a class="heading-anchor" href="#โครงสร้างเนื้อหาการสอน" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#ค่าย-1-พื้นฐานการเขียนโปรแกรม">ค่าย 1: พื้นฐานการเขียนโปรแกรม</a></li>
                     <li><a href="#ค่าย-2-โครงสร้างข้อมูลและการวิเคราะห์">ค่าย 2: โครงสร้างข้อมูลและการวิเคราะห์</a></li>
@@ -111,7 +116,7 @@
             </nav>
 <p>เนื้อหาไล่ระดับตามที่ใช้สอนในค่าย สอวน. ค่าย 1, ค่าย 2, ผู้แทนศูนย์ และ สสวท.
 โดยแต่ละช่วงมีเป้าหมายดังนี้</p>
-<h4 id="ค่าย-1-พื้นฐานการเขียนโปรแกรม">ค่าย 1: พื้นฐานการเขียนโปรแกรม<a class="heading-anchor" href="#ค่าย-1-พื้นฐานการเขียนโปรแกรม" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ค่าย-1-พื้นฐานการเขียนโปรแกรม">ค่าย 1: พื้นฐานการเขียนโปรแกรม<a class="heading-anchor" href="#ค่าย-1-พื้นฐานการเขียนโปรแกรม" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ปูพื้นฐานภาษา C++ ให้ compile
 ได้และถ่ายทอดความคิดออกมาเป็นโปรแกรมที่ทำงานได้จริง</p>
 <ul>
@@ -121,7 +126,7 @@
 <li><p>function และการส่งค่า</p></li>
 <li><p>recursion และ complete search</p></li>
 </ul>
-<h4 id="ค่าย-2-โครงสร้างข้อมูลและการวิเคราะห์">ค่าย 2: โครงสร้างข้อมูลและการวิเคราะห์<a class="heading-anchor" href="#ค่าย-2-โครงสร้างข้อมูลและการวิเคราะห์" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ค่าย-2-โครงสร้างข้อมูลและการวิเคราะห์">ค่าย 2: โครงสร้างข้อมูลและการวิเคราะห์<a class="heading-anchor" href="#ค่าย-2-โครงสร้างข้อมูลและการวิเคราะห์" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ก้าวสู่การเขียนโปรแกรมเชิงแข่งขัน
 เน้นการวิเคราะห์ความเร็วของอัลกอริทึมและเลือกโครงสร้างข้อมูลให้เหมาะกับโจทย์</p>
 <ul>
@@ -131,7 +136,7 @@
 table</p></li>
 <li><p>การแทนกราฟ</p></li>
 </ul>
-<h4 id="ระดับสูงขึ้น-อัลกอริทึม">ระดับสูงขึ้น: อัลกอริทึม<a class="heading-anchor" href="#ระดับสูงขึ้น-อัลกอริทึม" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ระดับสูงขึ้น-อัลกอริทึม">ระดับสูงขึ้น: อัลกอริทึม<a class="heading-anchor" href="#ระดับสูงขึ้น-อัลกอริทึม" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>เทคนิคที่ใช้ในการแข่งขันระดับผู้แทนศูนย์และ TOI</p>
 <ul>
 <li><p>greedy, prefix sum และ data structure สำหรับช่วงข้อมูล</p></li>
@@ -140,7 +145,7 @@ table</p></li>
 <li><p>graph algorithms: BFS/DFS, shortest path, MST, topological sort
 และอื่น ๆ</p></li>
 </ul>
-<h4 id="ค่าย-สสวท-ioi-training-camp">ค่าย สสวท.: IOI Training Camp<a class="heading-anchor" href="#ค่าย-สสวท-ioi-training-camp" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ค่าย-สสวท-ioi-training-camp">ค่าย สสวท.: IOI Training Camp<a class="heading-anchor" href="#ค่าย-สสวท-ioi-training-camp" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>สำหรับผู้ที่ผ่าน สอวน. และ TOI แล้ว เนื้อหาเป็นหัวข้อขั้นสูงที่สอนในค่ายคัดผู้แทนประเทศไทย
 ปีละไม่กี่ครั้ง</p>
 <ul>
@@ -151,7 +156,7 @@ conquer, WQS binary search</p></li>
 <li><p>max flow, bipartite matching และ fixed parameter
 algorithms</p></li>
 </ul>
-<h4 id="วิธีใช้คู่มือนี้">วิธีใช้คู่มือนี้<a class="heading-anchor" href="#วิธีใช้คู่มือนี้" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="วิธีใช้คู่มือนี้">วิธีใช้คู่มือนี้<a class="heading-anchor" href="#วิธีใช้คู่มือนี้" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>อ่านตามลำดับบท เพราะบทหลังใช้ความรู้จากบทก่อนหน้า</p></li>
 <li><p>หลายบทมี <strong>แบบฝึกโต้ตอบ</strong> (interactive) บนเว็บไซต์
@@ -160,10 +165,10 @@ algorithms</p></li>
 ความเข้าใจจริงมาจากการลงมือทำโจทย์</p></li>
 </ul>
 
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 
                 <a href="1003_syntax.html" class="next">C++ Syntax</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

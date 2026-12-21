@@ -123,7 +123,7 @@ Time complexity $O(n k)$ เพราะมี $n$ state และแต่ล�
 
 ==== ย้อนรอยหาเหรียญที่ใช้ (backtracking)
 
-ถ้าโจทย์ถามว่าใช้เหรียญอะไรบ้าง ให้เก็บ `pick[i]` = เหรียญที่ทำให้ `dp[i]` ดีที่สุด แล้วเดินย้อนจาก $n$
+ถ้าโจทย์ถามว่าใช้เหรียญอะไรบ้าง ให้เก็บ `pick[i]` = เหรียญที่ทำให้ `dp[i]` ดีที่สุด แล้วเดินย้อนจาก $n$ (ทำเฉพาะเมื่อ `dp[n]` ไม่เป็น `INF` ไม่เช่นนั้น loop จะไม่จบ)
 
 ```cpp
 // ใน loop: ถ้า dp[i - c] + 1 < dp[i] ให้ตั้ง dp[i] และ pick[i] = c
@@ -139,6 +139,21 @@ for (int i = n; i > 0; i -= pick[i]) {
 $ "dp"[0] = 1, quad "dp"[i] = sum_(c <= i) "dp"[i - c] $
 
 นี่คือโจทย์ CSES Coin Combinations I (อย่าลืม mod $10^9 + 7$)
+
+แต่ถ้า *ไม่สนลำดับ* คือนับ $2 + 3$ กับ $3 + 2$ เป็นวิธีเดียวกัน (Coin Combinations II) ให้สลับ loop เอาเหรียญไว้ข้างนอก
+
+```cpp
+vector<long long> dp(n + 1, 0);
+dp[0] = 1;
+for (int c : coins) {              // พิจารณาเหรียญทีละชนิด
+  for (int i = c; i <= n; i++) {
+    dp[i] = (dp[i] + dp[i - c]) % MOD;
+  }
+}
+```
+
+เมื่อเหรียญอยู่ loop นอก เหรียญชนิดหลังถูกใส่หลังเหรียญชนิดก่อนเสมอ แต่ละชุดเหรียญจึงถูกนับครั้งเดียว
+เช่น เหรียญ $\{2, 3, 5\}$ กับ $n = 9$ ได้ 8 วิธีเมื่อนับลำดับ แต่ได้ 3 วิธีเมื่อไม่สนลำดับ
 
 === Longest Increasing Subsequence (LIS)
 
@@ -264,6 +279,7 @@ cout << tail.size();
 - #link("https://cses.fi/problemset/task/1633")[Dice Combinations]
 - #link("https://cses.fi/problemset/task/1634")[Minimizing Coins]
 - #link("https://cses.fi/problemset/task/1635")[Coin Combinations I]
+- #link("https://cses.fi/problemset/task/1636")[Coin Combinations II] (ไม่สนลำดับ)
 - #link("https://cses.fi/problemset/task/1637")[Removing Digits]
 - #link("https://cses.fi/problemset/task/1145")[Increasing Subsequence]
 

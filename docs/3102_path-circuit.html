@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="paths-and-circuits">Paths and circuits<a class="heading-anchor" href="#paths-and-circuits" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="paths-and-circuits">Paths and circuits<a class="heading-anchor" href="#paths-and-circuits" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#eulerian">Eulerian</a></li>
                     <li><a href="#hamiltonian">Hamiltonian</a></li>
@@ -122,18 +127,21 @@
                     <li><a href="#โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)</a></li>
                 </ul>
             </nav>
-<h4 id="eulerian">Eulerian<a class="heading-anchor" href="#eulerian" aria-hidden="true" tabindex="-1">#</a></h4>
 <p>Eulerian path และ Hamiltonian path เป็นโจทย์ที่ดูคล้ายกันมาก
 แต่เงื่อนไขต่างกันและความยากต่างกันมาก</p>
 <ul>
 <li><p>Eulerian สนใจการเดินผ่านทุก edge</p></li>
 <li><p>Hamiltonian สนใจการเดินผ่านทุก vertex</p></li>
 </ul>
-<h5 id="path">Path<a class="heading-anchor" href="#path" aria-hidden="true" tabindex="-1">#</a></h5>
-<p>เป็น path ที่ท่องไปในเส้นเชื่อมทุกเส้นเพียงหนึ่งครั้งเท่านั้น</p>
-<h5 id="circuit">Circuit<a class="heading-anchor" href="#circuit" aria-hidden="true" tabindex="-1">#</a></h5>
-<p>เป็น Eulerian path ที่เริ่มและจบที่โหนดเดียวกัน</p>
-<h5 id="existence">Existence<a class="heading-anchor" href="#existence" aria-hidden="true" tabindex="-1">#</a></h5>
+<h2 id="eulerian">Eulerian<a class="heading-anchor" href="#eulerian" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><p><strong>Eulerian path</strong>: เส้นทางที่ใช้ edge
+<strong>ทุกเส้น</strong> เส้นละหนึ่งครั้งพอดี (ผ่านโหนดเดิมซ้ำได้)
+เหมือนเกมวาดรูปโดยไม่ยกดินสอ</p></li>
+<li><p><strong>Eulerian circuit</strong>: Eulerian path
+ที่เริ่มและจบที่โหนดเดียวกัน</p></li>
+</ul>
+<h3 id="เงื่อนไขที่มีคำตอบ">เงื่อนไขที่มีคำตอบ<a class="heading-anchor" href="#เงื่อนไขที่มีคำตอบ" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>เงื่อนไขแรกเสมอ: ทุก edge ต้องอยู่ใน <strong>component เดียวกัน</strong>
 (โหนดที่ไม่มี edge เลยไม่นับ) จากนั้น</p>
 <ul>
@@ -146,16 +154,16 @@
 <li><p>กราฟมีทิศทาง</p>
 <ul>
 <li><p>Eulerian circuit: ทุกโหนดมีดีกรีเข้าเท่ากับดีกรีออก</p></li>
-<li><p>Eulerian path: มีโหนดเริ่มที่ดีกรีออกมากกว่าดีกรีเข้า 1
+<li><p>Eulerian path: เป็น circuit หรือมีโหนดเริ่มที่ดีกรีออกมากกว่าดีกรีเข้า 1
 โหนดจบที่ดีกรีเข้ามากกว่าดีกรีออก 1 และโหนดที่เหลือดีกรีเข้าเท่ากับดีกรีออก</p></li>
 </ul></li>
 </ul>
 <p><strong>ทำไมต้องเป็นดีกรีคู่</strong>: ทุกครั้งที่ path ผ่านโหนดกลางทาง จะใช้ edge
 สองเส้น (เข้าหนึ่ง ออกหนึ่ง) โหนดกลางทางจึงใช้ edge เป็นจำนวนคู่เสมอ
 มีแค่โหนดเริ่มและโหนดจบเท่านั้นที่ใช้ edge เป็นจำนวนคี่ได้</p>
-<h5 id="hierholzer-s-algorithm">Hierholzer’s algorithm<a class="heading-anchor" href="#hierholzer-s-algorithm" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="hierholzer-s-algorithm">Hierholzer’s algorithm<a class="heading-anchor" href="#hierholzer-s-algorithm" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Hierholzer’s algorithm ใช้หา Eulerian circuit/path
-เมื่อรู้แล้วว่าเงื่อนไขมีคำตอบ</p>
+เมื่อตรวจแล้วว่ากราฟผ่านเงื่อนไขข้างต้น</p>
 <p>แนวคิดคือเดินตาม edge ที่ยังไม่ใช้ไปเรื่อย ๆ ถ้าติดทางตันให้ย้อนกลับและใส่ vertex
 ลงคำตอบตอนย้อนกลับ</p>
 <p>สำหรับกราฟไม่มีทิศทาง edge หนึ่งเส้นอยู่ใน adjacency list ของปลายทั้งสอง จึงเก็บ
@@ -178,12 +186,15 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co">// เรียก dfs(start) โดย start เป็นโหนดดีกรีคี่ (ถ้ามี) แล้ว path.size() ต้องเท่ากับ m + 1</span></span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">// ถ้าน้อยกว่าแปลว่าบาง edge อยู่คนละ component จึงไม่มีคำตอบ</span></span></code></pre>
 <p>ใช้ <code>ptr[u]</code> เพื่อไม่ต้องไล่ edge ที่ใช้แล้วซ้ำ เวลาทำงานจึงเป็น <span
-class="math inline">O(V + E)</span></p>
-<h4 id="hamiltonian">Hamiltonian<a class="heading-anchor" href="#hamiltonian" aria-hidden="true" tabindex="-1">#</a></h4>
-<p>เป็น path ที่ท่องไปในทุกโหนดเพียงหนึ่งครั้งเท่านั้น</p>
-<h5 id="existence-2">Existence<a class="heading-anchor" href="#existence-2" aria-hidden="true" tabindex="-1">#</a></h5>
-<p>ยังไม่มีใครรู้วิธีที่เร็ว (เป็นปัญหา NP-complete) แต่ถ้า <span
-class="math inline">n \leq 20</span> ใช้ bitmask DP ได้:
+class="math inline">O(V + E)</span> แต่ recursion อาจลึกถึง <span
+class="math inline">E</span> ชั้น ถ้า <span class="math inline">E</span>
+เป็นหลักแสนให้เปลี่ยนไปใช้ stack เอง</p>
+<h2 id="hamiltonian">Hamiltonian<a class="heading-anchor" href="#hamiltonian" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Hamiltonian path</strong> คือเส้นทางที่ผ่าน
+<strong>ทุกโหนด</strong> โหนดละหนึ่งครั้งพอดี (ไม่จำเป็นต้องใช้ edge ครบ)</p>
+<h3 id="หาคำตอบด้วย-bitmask-dp">หาคำตอบด้วย bitmask DP<a class="heading-anchor" href="#หาคำตอบด้วย-bitmask-dp" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>ไม่มีเงื่อนไขง่าย ๆ แบบ Eulerian และยังไม่มีใครรู้วิธีที่เร็ว (เป็นปัญหา NP-complete)
+แต่ถ้า <span class="math inline">n \leq 20</span> ใช้ bitmask DP ได้:
 <code>dp[mask][v]</code> = จำนวนวิธีเดินผ่านโหนดในเซต <code>mask</code>
 ครบพอดีและจบที่ <code>v</code></p>
 <pre
@@ -201,7 +212,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
 <p>เวลา <span class="math inline">O\left( 2^{n}n^{2} \right)</span> (หรือ
 <span class="math inline">O\left( 2^{n}(n + m) \right)</span> เมื่อใช้
 adjacency list)</p>
-<h4 id="เปรียบเทียบ">เปรียบเทียบ<a class="heading-anchor" href="#เปรียบเทียบ" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="เปรียบเทียบ">เปรียบเทียบ<a class="heading-anchor" href="#เปรียบเทียบ" aria-hidden="true" tabindex="-1">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -232,14 +243,14 @@ adjacency list)</p>
 </tr>
 </tbody>
 </table>
-<h4 id="ตัวอย่างโจทย์">ตัวอย่างโจทย์<a class="heading-anchor" href="#ตัวอย่างโจทย์" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ตัวอย่างโจทย์">ตัวอย่างโจทย์<a class="heading-anchor" href="#ตัวอย่างโจทย์" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>ถ้าโจทย์พูดถึงการใช้ถนนทุกเส้นหนึ่งครั้ง ให้นึกถึง Eulerian</p></li>
 <li><p>ถ้าโจทย์พูดถึงการเยี่ยมเมืองทุกเมืองหนึ่งครั้ง ให้นึกถึง Hamiltonian</p></li>
 <li><p>ถ้ากราฟมีขนาดเล็กมาก เช่น <span class="math inline">n \leq 20</span>
 Hamiltonian อาจใช้ DP bitmask ได้</p></li>
 </ul>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -256,10 +267,10 @@ Flights</a> (bitmask DP)</p></li>
 Set</a> และ <a
 href="https://programming.in.th/">programming.in.th</a></p>
 
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="3101_topo-sort.html" class="prev">Topological Sort</a>
                 <a href="9000_resources.html" class="next">Resources</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

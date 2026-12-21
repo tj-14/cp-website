@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="priority-queue">Priority Queue<a class="heading-anchor" href="#priority-queue" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="priority-queue">Priority Queue<a class="heading-anchor" href="#priority-queue" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#คำอธิบาย">คำอธิบาย</a></li>
                     <li><a href="#operations">Operations</a></li>
@@ -125,23 +130,24 @@
                     <li><a href="#โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)</a></li>
                 </ul>
             </nav>
-<h4 id="คำอธิบาย">คำอธิบาย<a class="heading-anchor" href="#คำอธิบาย" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="คำอธิบาย">คำอธิบาย<a class="heading-anchor" href="#คำอธิบาย" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>Priority queue คล้าย queue แต่สมาชิกแต่ละตัวมี
 <strong>priority</strong> และตัวที่ priority สูงสุดจะถูกนำออกก่อนเสมอ
 ไม่ว่าจะเข้ามาเมื่อไร</p></li>
 <li><p>ถ้า priority เท่ากัน <code>priority_queue</code> ของ STL
 <strong>ไม่รับประกัน</strong> ว่าตัวไหนออกก่อน ถ้าลำดับสำคัญให้ใส่ค่าที่ใช้ตัดสินเพิ่ม เช่น
-เก็บ pair ของ (priority, ลำดับที่เข้า)</p></li>
+เก็บ pair ของ (priority, ลำดับที่เข้า) โดยใน max-heap ให้เก็บลำดับเป็นค่าติดลบ
+เพื่อให้ตัวที่เข้าก่อนออกก่อน</p></li>
 </ul>
 <figure>
-<p><img
+<p><img alt="B ถูกนำออกก่อน เพราะมี priority สูงสุด (p=8) แม้ไม่ได้เข้ามาก่อน"
 src="assets/diagrams/priority-queue.svg"
 style="width:86.0%" /></p>
-<figcaption><p>Priority queue removes the highest-priority item first.
-Original diagram for this guide.</p></figcaption>
+<figcaption><p>B ถูกนำออกก่อน เพราะมี priority สูงสุด (p=8)
+แม้ไม่ได้เข้ามาก่อน</p></figcaption>
 </figure>
-<h4 id="operations">Operations<a class="heading-anchor" href="#operations" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="operations">Operations<a class="heading-anchor" href="#operations" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p><code>insert(item, priority)</code>: เพิ่มสมาชิกพร้อมระบุ
 priority</p></li>
@@ -150,7 +156,7 @@ priority</p></li>
 <li><p><code>deleteHighestPriority()</code>: นำออกสมาชิกที่มี priority
 สูงสุด</p></li>
 </ul>
-<h4 id="implementation">Implementation<a class="heading-anchor" href="#implementation" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="implementation">Implementation<a class="heading-anchor" href="#implementation" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>ภายในคือ <strong>heap</strong> (ดูวิธีทำงานทีละขั้นได้ใน widget ของบท
 Heap) ทุก operation จึงเป็น <span class="math inline">O\left( \log n
@@ -191,7 +197,7 @@ Heap) ทุก operation จึงเป็น <span class="math inline">O\left
 </tr>
 </tbody>
 </table>
-<h4 id="ตัวอย่าง-stl">ตัวอย่าง (STL)<a class="heading-anchor" href="#ตัวอย่าง-stl" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ตัวอย่าง-stl">ตัวอย่าง (STL)<a class="heading-anchor" href="#ตัวอย่าง-stl" aria-hidden="true" tabindex="-1">#</a></h2>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;bits/stdc++.h&gt;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -217,7 +223,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 <pre><code>top 2
 top 3
 top 4</code></pre>
-<h4 id="เรียงตามเงื่อนไขเอง">เรียงตามเงื่อนไขเอง<a class="heading-anchor" href="#เรียงตามเงื่อนไขเอง" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="เรียงตามเงื่อนไขเอง">เรียงตามเงื่อนไขเอง<a class="heading-anchor" href="#เรียงตามเงื่อนไขเอง" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ถ้าต้องการให้ priority มาจากหลายค่า ให้เก็บเป็น pair หรือ tuple
 ที่เรียงตามที่ต้องการ หรือเขียนตัวเปรียบเทียบเอง ระวังว่าตัวเปรียบเทียบของ
 <code>priority_queue</code> <strong>กลับด้าน</strong> จาก
@@ -235,7 +241,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#c
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>priority_queue<span class="op">&lt;</span>Task<span class="op">,</span> vector<span class="op">&lt;</span>Task<span class="op">&gt;,</span> ByDeadline<span class="op">&gt;</span> pq<span class="op">;</span>  <span class="co">// ดึงงานที่ deadline ใกล้สุดก่อน</span></span></code></pre>
-<h4 id="ใช้กับ-pair">ใช้กับ pair<a class="heading-anchor" href="#ใช้กับ-pair" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ใช้กับ-pair">ใช้กับ pair<a class="heading-anchor" href="#ใช้กับ-pair" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ในการเขียน Dijkstra มักเก็บ pair เป็น <code>(distance, vertex)</code>
 และใช้ min-heap</p>
 <pre
@@ -247,7 +253,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#c
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>pq<span class="op">.</span>push<span class="op">({</span><span class="dv">0</span><span class="op">,</span> start<span class="op">});</span></span></code></pre>
 <p>เมื่อใช้ pair การเปรียบเทียบจะดูสมาชิกตัวแรกก่อน ถ้าเท่ากันจึงดูสมาชิกตัวที่สอง</p>
-<h4 id="ข้อควรระวัง">ข้อควรระวัง<a class="heading-anchor" href="#ข้อควรระวัง" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ข้อควรระวัง">ข้อควรระวัง<a class="heading-anchor" href="#ข้อควรระวัง" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p><code>priority_queue</code> ไม่มี operation ลบค่าที่อยู่กลาง
 heap</p></li>
@@ -257,7 +263,7 @@ heap</p></li>
 <li><p>ถ้าต้องการดึงค่าน้อยสุดและลบค่าใดก็ได้ อาจใช้ <code>set</code> หรือ
 <code>multiset</code> แทน</p></li>
 </ul>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -272,10 +278,10 @@ Median</a> (ท้าทาย)</p></li>
 Set</a> และ <a
 href="https://programming.in.th/">programming.in.th</a></p>
 
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="2008_heap.html" class="prev">Heap</a>
                 <a href="2003_binary-search-tree.html" class="next">Binary Search Tree</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

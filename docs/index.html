@@ -19,65 +19,312 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <main id="main-content" class="container home" tabindex="-1">
         <section class="home-intro">
-            <h2>เส้นทางเรียน Competitive Programming สำหรับนักเรียนไทย</h2>
-            <p>อ่านตามลำดับค่าย สอวน. หรือค้นหาหัวข้อที่ต้องใช้ทบทวนได้ทันที บทที่มีป้าย <span class="badge">โต้ตอบได้</span> มีแบบฝึกให้ลองเดินอัลกอริทึมทีละขั้นและทายคำตอบ</p>
+            <h1>เส้นทางเรียน Competitive Programming สำหรับนักเรียนไทย</h1>
+            <p>อ่านตามลำดับค่าย สอวน. หรือค้นหาหัวข้อที่ต้องใช้ทบทวนได้ทันที บทที่มีป้าย <span class="badge">โต้ตอบได้</span> มีแบบฝึกให้ลองเดินอัลกอริทึมทีละขั้นและทายคำตอบ หรือ<a href="https://tossatree.com/assets/pdf/comp_book.pdf">อ่านทั้งเล่มเป็น PDF</a></p>
             <label class="search-box">
                 <span>ค้นหาหัวข้อ</span>
                 <input id="topic-search" type="search" placeholder="เช่น DP, graph, recursion, queue (กด / เพื่อค้นหา)" autocomplete="off">
             </label>
             <ul id="search-results" class="search-results" hidden>
-                    <li data-title="โครงสร้างเนื้อหาการสอน เริ่มต้น ค่าย 1: พื้นฐานการเขียนโปรแกรม ค่าย 2: โครงสร้างข้อมูลและการวิเคราะห์ ระดับสูงขึ้น: อัลกอริทึม ค่าย สสวท.: ioi training camp วิธีใช้คู่มือนี้"><a href="0000_competitive-programming-starter.html"><strong>โครงสร้างเนื้อหาการสอน</strong><span>เริ่มต้น</span></a></li>
-                    <li data-title="c++ syntax ค่าย 1: programming basics เครื่องมือที่ใช้เขียน โค้ดเริ่มต้น comments ตัวแปรและชนิดข้อมูล input/output operators control structures arrays strings functions ข้อผิดพลาดที่พบบ่อย โจทย์ฝึกฝน (practice problems)"><a href="1003_syntax.html"><strong>C++ Syntax</strong><span>ค่าย 1: Programming Basics</span></a></li>
-                    <li data-title="standard template library ค่าย 1: programming basics min, max, swap vector pair sort ค้นหาใน vector ที่เรียงแล้ว อัลกอริทึมอื่นที่ใช้บ่อย string container อื่น ๆ โจทย์ฝึกฝน (practice problems)"><a href="1002_stl.html"><strong>Standard Template Library</strong><span>ค่าย 1: Programming Basics</span></a></li>
-                    <li data-title="function ค่าย 1: programming basics ฟังก์ชันสำเร็จรูป เขียนฟังก์ชันเอง เทียบกับฟังก์ชันทางคณิตศาสตร์ pass by value และ pass by reference scope ของตัวแปร ตัวอย่าง ข้อผิดพลาดที่พบบ่อย โจทย์ฝึกฝน (practice problems)"><a href="1005_function.html"><strong>Function</strong><span>ค่าย 1: Programming Basics</span></a></li>
-                    <li data-title="recursion ค่าย 1: programming basics แนวคิด call stack ตัวอย่าง: factorial ตัวอย่าง: fibonacci วิเคราะห์ประสิทธิภาพ complete search ด้วย recursion ข้อผิดพลาดที่พบบ่อย ลองคิด โจทย์แนะนำ โจทย์ฝึกฝน (practice problems)"><a href="1004_recursion.html"><strong>Recursion</strong><span>ค่าย 1: Programming Basics</span></a></li>
-                    <li data-title="การเขียนโปรแกรมเชิงแข่งขัน ค่าย 2: data structures หลักการ ขั้นตอนการทำโจทย์หนึ่งข้อ การประเมินเวลา ผลตรวจจาก grader การบริหารเวลา เมื่อหา bug ไม่เจอ โจทย์ฝึกฝน (practice problems)"><a href="1001_basic.html"><strong>การเขียนโปรแกรมเชิงแข่งขัน</strong><span>ค่าย 2: Data Structures</span></a></li>
-                    <li data-title="big o notation ค่าย 2: data structures ทำไมต้องวิเคราะห์ความเร็ว motivation problem กฎการคำนวณ complexity classes ที่พบบ่อย ประเมินว่าผ่านเวลาหรือไม่ ต้นทุนที่ซ่อนอยู่ space complexity ลองคิด โจทย์ฝึกฝน (practice problems)"><a href="2005_big-o-notation.html"><strong>Big O Notation</strong><span>ค่าย 2: Data Structures</span></a></li>
-                    <li data-title="stack and queue ค่าย 2: data structures stack queue deque การประยุกต์ใช้ ลองคิด โจทย์ฝึกฝน (practice problems)"><a href="2010_stack-queue.html"><strong>Stack and Queue</strong><span>ค่าย 2: Data Structures</span></a></li>
-                    <li data-title="linked list ค่าย 2: data structures คำอธิบาย array กับ linked list singly linked list ด้วย pointer doubly linked list linked list ด้วย array (นิยมในการแข่งขัน) ลองคิด โจทย์ฝึกฝน (practice problems)"><a href="2001_linked-list.html"><strong>Linked List</strong><span>ค่าย 2: Data Structures</span></a></li>
-                    <li data-title="dynamic array ค่าย 2: data structures คำอธิบาย การเพิ่มข้อมูล (push_back) การลบข้อมูล เขียน dynamic array เอง vector ใน stl โจทย์ฝึกฝน (practice problems)"><a href="2002_dynamic-array.html"><strong>Dynamic Array</strong><span>ค่าย 2: Data Structures</span></a></li>
-                    <li data-title="binary tree ค่าย 2: data structures คำอธิบาย คำศัพท์ ชนิดของ binary tree เมื่อไรใช้ tree การเก็บ binary tree traversal คำนวณค่าด้วย recursion tree ทั่วไป (ลูกกี่ตัวก็ได้) โจทย์ฝึกฝน (practice problems)"><a href="2004_binary-tree.html"><strong>Binary Tree</strong><span>ค่าย 2: Data Structures</span></a></li>
-                    <li data-title="heap ค่าย 2: data structures คำอธิบาย เก็บใน array operations (min-heap) implementation heap sort ใช้ใน stl ลองคิด โจทย์ฝึกฝน (practice problems)"><a href="2008_heap.html"><strong>Heap</strong><span>ค่าย 2: Data Structures</span></a></li>
-                    <li data-title="priority queue ค่าย 2: data structures คำอธิบาย operations implementation ตัวอย่าง (stl) เรียงตามเงื่อนไขเอง ใช้กับ pair ข้อควรระวัง โจทย์ฝึกฝน (practice problems)"><a href="2006_priority-queue.html"><strong>Priority Queue</strong><span>ค่าย 2: Data Structures</span></a></li>
-                    <li data-title="binary search tree ค่าย 2: data structures คำอธิบาย operations ความเร็วขึ้นกับความสูง implementation ลองคิด โจทย์ฝึกฝน (practice problems)"><a href="2003_binary-search-tree.html"><strong>Binary Search Tree</strong><span>ค่าย 2: Data Structures</span></a></li>
-                    <li data-title="set and map ค่าย 2: data structures คำอธิบาย set multiset map ความเร็ว ตัวอย่าง: นับความถี่และหาค่าที่พบบ่อยที่สุด โจทย์ฝึกฝน (practice problems)"><a href="2007_set-map.html"><strong>Set and Map</strong><span>ค่าย 2: Data Structures</span></a></li>
-                    <li data-title="graph structure ค่าย 2: data structures คำอธิบาย example type terminology representation อ่านกราฟจาก input traversal โจทย์ฝึกฝน (practice problems)"><a href="2000_graph-structure.html"><strong>Graph Structure</strong><span>ค่าย 2: Data Structures</span></a></li>
-                    <li data-title="hash table ค่าย 2: data structures idea polynomial hashing ตัวอย่างโปรแกรม collision เปรียบเทียบ hash table ใน stl string hashing โจทย์ฝึกฝน (practice problems)"><a href="2011_hash-table.html"><strong>Hash Table</strong><span>ค่าย 2: Data Structures</span></a></li>
-                    <li data-title="review ค่าย 2: data structures สรุปความเร็ว เลือกใช้อะไรดี แบบทดสอบ โจทย์ฝึกฝน (practice problems)"><a href="2009_review.html"><strong>Review</strong><span>ค่าย 2: Data Structures</span></a></li>
-                    <li data-title="greedy algorithm ต่อยอด: algorithms หลักการ ปัญหาการทอนเหรียญ ปัญหาการจัดตารางเวลา (interval scheduling) พิสูจน์ว่า greedy ถูก greedy ที่พบบ่อยอีกสองแบบ โจทย์ที่มักใช้ greedy checklist โจทย์ฝึกฝน (practice problems)"><a href="3000_greedy-algorithm.html"><strong>Greedy Algorithm</strong><span>ต่อยอด: Algorithms</span></a></li>
-                    <li data-title="array manipulation ต่อยอด: algorithms คำอธิบาย motivation problem prefix sum difference array prefix sum สองมิติ fenwick tree segment tree เลือกใช้อะไรดี แหล่งฝึก โจทย์ฝึกฝน (practice problems)"><a href="3001_array-manipulation.html"><strong>Array Manipulation</strong><span>ต่อยอด: Algorithms</span></a></li>
-                    <li data-title="search ต่อยอด: algorithms หลักการ motivation problem generating permutations backtracking และการตัดกิ่ง (pruning) search บน state ด้วย bfs meet in the middle การเลือกเทคนิค ข้อควรระวัง โจทย์ฝึกฝน (practice problems)"><a href="3002_search.html"><strong>Search</strong><span>ต่อยอด: Algorithms</span></a></li>
-                    <li data-title="dynamic programming ต่อยอด: algorithms หลักการ จาก recursion สู่ dp: fibonacci สี่ขั้นตอนในการออกแบบ dp ปัญหาการทอนเหรียญ (coin change) longest increasing subsequence (lis) dp ที่พบบ่อย ข้อผิดพลาดที่พบบ่อย ลองคิด เพิ่มเติม โจทย์ฝึกฝน (practice problems)"><a href="3003_dynamic-programming.html"><strong>Dynamic Programming</strong><span>ต่อยอด: Algorithms</span></a></li>
-                    <li data-title="dynamic programming advanced ต่อยอด: algorithms กรอบความคิด srtbot grid paths 0/1 knapsack edit distance interval dp bitmask dp เคล็ดลับ โจทย์ฝึกฝน (practice problems)"><a href="4000_dp.html"><strong>Dynamic Programming Advanced</strong><span>ต่อยอด: Algorithms</span></a></li>
-                    <li data-title="ad-hoc problems ต่อยอด: algorithms หลักการ วิธีคิด simulation counting and frequency string checklist ก่อนส่ง โจทย์ฝึกฝน (practice problems)"><a href="3004_adhoc.html"><strong>Ad-hoc Problems</strong><span>ต่อยอด: Algorithms</span></a></li>
-                    <li data-title="divide and conquer ต่อยอด: algorithms หลักการ binary search binary search คำตอบ fast exponentiation merge sort หัวข้อเพิ่มเติม โจทย์ฝึกฝน (practice problems)"><a href="3005_divide-conquer.html"><strong>Divide and Conquer</strong><span>ต่อยอด: Algorithms</span></a></li>
-                    <li data-title="graph algorithm ต่อยอด: algorithms graph traversal graph applications weighted shortest path minimum spanning tree (mst) tree algorithms strongly connected components (scc) ลองคิด เพิ่มเติม โจทย์ฝึกฝน (practice problems)"><a href="3100_graph-algorithm.html"><strong>Graph Algorithm</strong><span>ต่อยอด: Algorithms</span></a></li>
-                    <li data-title="topological sort ต่อยอด: algorithms motivation problem kahn’s algorithm implementation ของ kahn’s algorithm dfs approach dp บน dag ข้อควรระวัง แบบฝึกหัด โจทย์ฝึกฝน (practice problems)"><a href="3101_topo-sort.html"><strong>Topological Sort</strong><span>ต่อยอด: Algorithms</span></a></li>
-                    <li data-title="path and circuit ต่อยอด: algorithms eulerian hamiltonian เปรียบเทียบ ตัวอย่างโจทย์ โจทย์ฝึกฝน (practice problems)"><a href="3102_path-circuit.html"><strong>Path and Circuit</strong><span>ต่อยอด: Algorithms</span></a></li>
-                    <li data-title="resources ต่อยอด: algorithms สำหรับก่อน สอวน. ค่าย 1 สำหรับ สอวน. ค่าย 1 สำหรับ สอวน. ค่าย 2 สำหรับขั้นต่อไป สำหรับค่าย สสวท. วิธีใช้เวลาอ่านเฉลย checklist การฝึก"><a href="9000_resources.html"><strong>Resources</strong><span>ต่อยอด: Algorithms</span></a></li>
-                    <li data-title="advanced data structures ค่าย สสวท.: ioi training camp lowest common ancestor (lca) fenwick tree (binary indexed tree) lazy: เลื่อนงานไปทำทีหลัง persistent segment tree heavy-light decomposition (hld) treap (ไม่ออกสอบ) โจทย์ฝึกฝน (practice problems) อ่านเพิ่ม"><a href="5000_advanced-data-structures.html"><strong>Advanced Data Structures</strong><span>ค่าย สสวท.: IOI Training Camp</span></a></li>
-                    <li data-title="dp optimization ค่าย สสวท.: ioi training camp convex hull trick และ li chao tree slope trick broken profile dp (plug dp) divide and conquer optimization wqs binary search (aliens trick) โจทย์ฝึกฝน (practice problems) อ่านเพิ่ม"><a href="5001_dp-optimization.html"><strong>DP Optimization</strong><span>ค่าย สสวท.: IOI Training Camp</span></a></li>
-                    <li data-title="max flow, matching, and fpt ค่าย สสวท.: ioi training camp max flow bipartite matching fixed parameter algorithms (fpt) โจทย์ฝึกฝน (practice problems) อ่านเพิ่ม"><a href="5002_flow-matching-fpt.html"><strong>Max Flow, Matching, and FPT</strong><span>ค่าย สสวท.: IOI Training Camp</span></a></li>
+                    <li data-title="โครงสร้างเนื้อหาการสอน เริ่มต้น"><a href="0000_competitive-programming-starter.html"><strong>โครงสร้างเนื้อหาการสอน</strong><span>เริ่มต้น</span></a></li>
+                    <li data-title="c++ syntax ค่าย 1: programming basics"><a href="1003_syntax.html"><strong>C++ Syntax</strong><span>ค่าย 1: Programming Basics</span></a></li>
+                    <li data-title="standard template library ค่าย 1: programming basics stl"><a href="1002_stl.html"><strong>Standard Template Library</strong><span>ค่าย 1: Programming Basics</span></a></li>
+                    <li data-title="function ค่าย 1: programming basics"><a href="1005_function.html"><strong>Function</strong><span>ค่าย 1: Programming Basics</span></a></li>
+                    <li data-title="recursion ค่าย 1: programming basics"><a href="1004_recursion.html"><strong>Recursion</strong><span>ค่าย 1: Programming Basics</span></a></li>
+                    <li data-title="การเขียนโปรแกรมเชิงแข่งขัน ค่าย 2: data structures"><a href="1001_basic.html"><strong>การเขียนโปรแกรมเชิงแข่งขัน</strong><span>ค่าย 2: Data Structures</span></a></li>
+                    <li data-title="big o notation ค่าย 2: data structures time complexity"><a href="2005_big-o-notation.html"><strong>Big O Notation</strong><span>ค่าย 2: Data Structures</span></a></li>
+                    <li data-title="stack and queue ค่าย 2: data structures"><a href="2010_stack-queue.html"><strong>Stack and Queue</strong><span>ค่าย 2: Data Structures</span></a></li>
+                    <li data-title="linked list ค่าย 2: data structures"><a href="2001_linked-list.html"><strong>Linked List</strong><span>ค่าย 2: Data Structures</span></a></li>
+                    <li data-title="dynamic array ค่าย 2: data structures"><a href="2002_dynamic-array.html"><strong>Dynamic Array</strong><span>ค่าย 2: Data Structures</span></a></li>
+                    <li data-title="binary tree ค่าย 2: data structures"><a href="2004_binary-tree.html"><strong>Binary Tree</strong><span>ค่าย 2: Data Structures</span></a></li>
+                    <li data-title="heap ค่าย 2: data structures"><a href="2008_heap.html"><strong>Heap</strong><span>ค่าย 2: Data Structures</span></a></li>
+                    <li data-title="priority queue ค่าย 2: data structures pq"><a href="2006_priority-queue.html"><strong>Priority Queue</strong><span>ค่าย 2: Data Structures</span></a></li>
+                    <li data-title="binary search tree ค่าย 2: data structures bst"><a href="2003_binary-search-tree.html"><strong>Binary Search Tree</strong><span>ค่าย 2: Data Structures</span></a></li>
+                    <li data-title="set and map ค่าย 2: data structures"><a href="2007_set-map.html"><strong>Set and Map</strong><span>ค่าย 2: Data Structures</span></a></li>
+                    <li data-title="graph structure ค่าย 2: data structures"><a href="2000_graph-structure.html"><strong>Graph Structure</strong><span>ค่าย 2: Data Structures</span></a></li>
+                    <li data-title="hash table ค่าย 2: data structures"><a href="2011_hash-table.html"><strong>Hash Table</strong><span>ค่าย 2: Data Structures</span></a></li>
+                    <li data-title="review ค่าย 2: data structures"><a href="2009_review.html"><strong>Review</strong><span>ค่าย 2: Data Structures</span></a></li>
+                    <li data-title="greedy algorithm ต่อยอด: algorithms"><a href="3000_greedy-algorithm.html"><strong>Greedy Algorithm</strong><span>ต่อยอด: Algorithms</span></a></li>
+                    <li data-title="array manipulation ต่อยอด: algorithms"><a href="3001_array-manipulation.html"><strong>Array Manipulation</strong><span>ต่อยอด: Algorithms</span></a></li>
+                    <li data-title="search ต่อยอด: algorithms"><a href="3002_search.html"><strong>Search</strong><span>ต่อยอด: Algorithms</span></a></li>
+                    <li data-title="dynamic programming ต่อยอด: algorithms dp"><a href="3003_dynamic-programming.html"><strong>Dynamic Programming</strong><span>ต่อยอด: Algorithms</span></a></li>
+                    <li data-title="dynamic programming advanced ต่อยอด: algorithms dp"><a href="4000_dp.html"><strong>Dynamic Programming Advanced</strong><span>ต่อยอด: Algorithms</span></a></li>
+                    <li data-title="ad-hoc problems ต่อยอด: algorithms"><a href="3004_adhoc.html"><strong>Ad-hoc Problems</strong><span>ต่อยอด: Algorithms</span></a></li>
+                    <li data-title="divide and conquer ต่อยอด: algorithms"><a href="3005_divide-conquer.html"><strong>Divide and Conquer</strong><span>ต่อยอด: Algorithms</span></a></li>
+                    <li data-title="graph algorithm ต่อยอด: algorithms"><a href="3100_graph-algorithm.html"><strong>Graph Algorithm</strong><span>ต่อยอด: Algorithms</span></a></li>
+                    <li data-title="topological sort ต่อยอด: algorithms"><a href="3101_topo-sort.html"><strong>Topological Sort</strong><span>ต่อยอด: Algorithms</span></a></li>
+                    <li data-title="path and circuit ต่อยอด: algorithms"><a href="3102_path-circuit.html"><strong>Path and Circuit</strong><span>ต่อยอด: Algorithms</span></a></li>
+                    <li data-title="resources ต่อยอด: algorithms"><a href="9000_resources.html"><strong>Resources</strong><span>ต่อยอด: Algorithms</span></a></li>
+                    <li data-title="advanced data structures ค่าย สสวท.: ioi training camp"><a href="5000_advanced-data-structures.html"><strong>Advanced Data Structures</strong><span>ค่าย สสวท.: IOI Training Camp</span></a></li>
+                    <li data-title="dp optimization ค่าย สสวท.: ioi training camp"><a href="5001_dp-optimization.html"><strong>DP Optimization</strong><span>ค่าย สสวท.: IOI Training Camp</span></a></li>
+                    <li data-title="max flow, matching, and fpt ค่าย สสวท.: ioi training camp"><a href="5002_flow-matching-fpt.html"><strong>Max Flow, Matching, and FPT</strong><span>ค่าย สสวท.: IOI Training Camp</span></a></li>
+                    <li data-title="ค่าย 1: พื้นฐานการเขียนโปรแกรม โครงสร้างเนื้อหาการสอน"><a href="0000_competitive-programming-starter.html#ค่าย-1-พื้นฐานการเขียนโปรแกรม"><strong>ค่าย 1: พื้นฐานการเขียนโปรแกรม</strong><span>โครงสร้างเนื้อหาการสอน</span></a></li>
+                    <li data-title="ค่าย 2: โครงสร้างข้อมูลและการวิเคราะห์ โครงสร้างเนื้อหาการสอน"><a href="0000_competitive-programming-starter.html#ค่าย-2-โครงสร้างข้อมูลและการวิเคราะห์"><strong>ค่าย 2: โครงสร้างข้อมูลและการวิเคราะห์</strong><span>โครงสร้างเนื้อหาการสอน</span></a></li>
+                    <li data-title="ระดับสูงขึ้น: อัลกอริทึม โครงสร้างเนื้อหาการสอน"><a href="0000_competitive-programming-starter.html#ระดับสูงขึ้น-อัลกอริทึม"><strong>ระดับสูงขึ้น: อัลกอริทึม</strong><span>โครงสร้างเนื้อหาการสอน</span></a></li>
+                    <li data-title="ค่าย สสวท.: ioi training camp โครงสร้างเนื้อหาการสอน"><a href="0000_competitive-programming-starter.html#ค่าย-สสวท-ioi-training-camp"><strong>ค่าย สสวท.: IOI Training Camp</strong><span>โครงสร้างเนื้อหาการสอน</span></a></li>
+                    <li data-title="วิธีใช้คู่มือนี้ โครงสร้างเนื้อหาการสอน"><a href="0000_competitive-programming-starter.html#วิธีใช้คู่มือนี้"><strong>วิธีใช้คู่มือนี้</strong><span>โครงสร้างเนื้อหาการสอน</span></a></li>
+                    <li data-title="เครื่องมือที่ใช้เขียน c++ syntax"><a href="1003_syntax.html#เครื่องมือที่ใช้เขียน"><strong>เครื่องมือที่ใช้เขียน</strong><span>C++ Syntax</span></a></li>
+                    <li data-title="โค้ดเริ่มต้น c++ syntax"><a href="1003_syntax.html#โค้ดเริ่มต้น"><strong>โค้ดเริ่มต้น</strong><span>C++ Syntax</span></a></li>
+                    <li data-title="comments c++ syntax"><a href="1003_syntax.html#comments"><strong>Comments</strong><span>C++ Syntax</span></a></li>
+                    <li data-title="ตัวแปรและชนิดข้อมูล c++ syntax"><a href="1003_syntax.html#ตัวแปรและชนิดข้อมูล"><strong>ตัวแปรและชนิดข้อมูล</strong><span>C++ Syntax</span></a></li>
+                    <li data-title="overflow c++ syntax"><a href="1003_syntax.html#overflow"><strong>Overflow</strong><span>C++ Syntax</span></a></li>
+                    <li data-title="input/output c++ syntax"><a href="1003_syntax.html#input-output"><strong>Input/Output</strong><span>C++ Syntax</span></a></li>
+                    <li data-title="operators c++ syntax"><a href="1003_syntax.html#operators"><strong>Operators</strong><span>C++ Syntax</span></a></li>
+                    <li data-title="control structures c++ syntax"><a href="1003_syntax.html#control-structures"><strong>Control structures</strong><span>C++ Syntax</span></a></li>
+                    <li data-title="if / else c++ syntax"><a href="1003_syntax.html#if-else"><strong>if / else</strong><span>C++ Syntax</span></a></li>
+                    <li data-title="for และ while c++ syntax"><a href="1003_syntax.html#for-และ-while"><strong>for และ while</strong><span>C++ Syntax</span></a></li>
+                    <li data-title="arrays c++ syntax"><a href="1003_syntax.html#arrays"><strong>Arrays</strong><span>C++ Syntax</span></a></li>
+                    <li data-title="array หลายมิติ c++ syntax"><a href="1003_syntax.html#array-หลายมิติ"><strong>Array หลายมิติ</strong><span>C++ Syntax</span></a></li>
+                    <li data-title="strings c++ syntax"><a href="1003_syntax.html#strings"><strong>Strings</strong><span>C++ Syntax</span></a></li>
+                    <li data-title="functions c++ syntax"><a href="1003_syntax.html#functions"><strong>Functions</strong><span>C++ Syntax</span></a></li>
+                    <li data-title="min, max, swap standard template library"><a href="1002_stl.html#min-max-swap"><strong>min, max, swap</strong><span>Standard Template Library</span></a></li>
+                    <li data-title="vector standard template library"><a href="1002_stl.html#vector"><strong>vector</strong><span>Standard Template Library</span></a></li>
+                    <li data-title="pair standard template library"><a href="1002_stl.html#pair"><strong>pair</strong><span>Standard Template Library</span></a></li>
+                    <li data-title="sort standard template library"><a href="1002_stl.html#sort"><strong>sort</strong><span>Standard Template Library</span></a></li>
+                    <li data-title="ค้นหาใน vector ที่เรียงแล้ว standard template library"><a href="1002_stl.html#ค้นหาใน-vector-ที่เรียงแล้ว"><strong>ค้นหาใน vector ที่เรียงแล้ว</strong><span>Standard Template Library</span></a></li>
+                    <li data-title="อัลกอริทึมอื่นที่ใช้บ่อย standard template library"><a href="1002_stl.html#อัลกอริทึมอื่นที่ใช้บ่อย"><strong>อัลกอริทึมอื่นที่ใช้บ่อย</strong><span>Standard Template Library</span></a></li>
+                    <li data-title="string standard template library"><a href="1002_stl.html#string"><strong>string</strong><span>Standard Template Library</span></a></li>
+                    <li data-title="container อื่น ๆ standard template library"><a href="1002_stl.html#container-อื่น-ๆ"><strong>Container อื่น ๆ</strong><span>Standard Template Library</span></a></li>
+                    <li data-title="ฟังก์ชันสำเร็จรูป function"><a href="1005_function.html#ฟังก์ชันสำเร็จรูป"><strong>ฟังก์ชันสำเร็จรูป</strong><span>Function</span></a></li>
+                    <li data-title="เขียนฟังก์ชันเอง function"><a href="1005_function.html#เขียนฟังก์ชันเอง"><strong>เขียนฟังก์ชันเอง</strong><span>Function</span></a></li>
+                    <li data-title="เทียบกับฟังก์ชันทางคณิตศาสตร์ function"><a href="1005_function.html#เทียบกับฟังก์ชันทางคณิตศาสตร์"><strong>เทียบกับฟังก์ชันทางคณิตศาสตร์</strong><span>Function</span></a></li>
+                    <li data-title="pass by value และ pass by reference function"><a href="1005_function.html#pass-by-value-และ-pass-by-reference"><strong>Pass by value และ pass by reference</strong><span>Function</span></a></li>
+                    <li data-title="ส่ง vector และ string ด้วย reference function"><a href="1005_function.html#ส่ง-vector-และ-string-ด้วย-reference"><strong>ส่ง vector และ string ด้วย reference</strong><span>Function</span></a></li>
+                    <li data-title="scope ของตัวแปร function"><a href="1005_function.html#scope-ของตัวแปร"><strong>Scope ของตัวแปร</strong><span>Function</span></a></li>
+                    <li data-title="ระยะทางระหว่างสองจุด function"><a href="1005_function.html#ระยะทางระหว่างสองจุด"><strong>ระยะทางระหว่างสองจุด</strong><span>Function</span></a></li>
+                    <li data-title="ระยะทางแบบ manhattan function"><a href="1005_function.html#ระยะทางแบบ-manhattan"><strong>ระยะทางแบบ Manhattan</strong><span>Function</span></a></li>
+                    <li data-title="ลำดับที่นิยามจากพจน์ก่อนหน้า function"><a href="1005_function.html#ลำดับที่นิยามจากพจน์ก่อนหน้า"><strong>ลำดับที่นิยามจากพจน์ก่อนหน้า</strong><span>Function</span></a></li>
+                    <li data-title="call stack recursion"><a href="1004_recursion.html#call-stack"><strong>Call stack</strong><span>Recursion</span></a></li>
+                    <li data-title="ตัวอย่าง: factorial recursion"><a href="1004_recursion.html#ตัวอย่าง-factorial"><strong>ตัวอย่าง: Factorial</strong><span>Recursion</span></a></li>
+                    <li data-title="ตัวอย่าง: fibonacci recursion"><a href="1004_recursion.html#ตัวอย่าง-fibonacci"><strong>ตัวอย่าง: Fibonacci</strong><span>Recursion</span></a></li>
+                    <li data-title="วิเคราะห์ประสิทธิภาพ recursion"><a href="1004_recursion.html#วิเคราะห์ประสิทธิภาพ"><strong>วิเคราะห์ประสิทธิภาพ</strong><span>Recursion</span></a></li>
+                    <li data-title="complete search ด้วย recursion recursion"><a href="1004_recursion.html#complete-search-ด้วย-recursion"><strong>Complete search ด้วย recursion</strong><span>Recursion</span></a></li>
+                    <li data-title="backtracking: เลือก แล้วยกเลิก recursion"><a href="1004_recursion.html#backtracking-เลือก-แล้วยกเลิก"><strong>Backtracking: เลือก แล้วยกเลิก</strong><span>Recursion</span></a></li>
+                    <li data-title="ไม่มี base case หรือปัญหาไม่เล็กลง recursion"><a href="1004_recursion.html#ไม่มี-base-case-หรือปัญหาไม่เล็กลง"><strong>ไม่มี base case หรือปัญหาไม่เล็กลง</strong><span>Recursion</span></a></li>
+                    <li data-title="ลืมคืนสถานะใน backtracking recursion"><a href="1004_recursion.html#ลืมคืนสถานะใน-backtracking"><strong>ลืมคืนสถานะใน backtracking</strong><span>Recursion</span></a></li>
+                    <li data-title="recursion ลึกเกินไป recursion"><a href="1004_recursion.html#recursion-ลึกเกินไป"><strong>Recursion ลึกเกินไป</strong><span>Recursion</span></a></li>
+                    <li data-title="โจทย์แนะนำ recursion"><a href="1004_recursion.html#โจทย์แนะนำ"><strong>โจทย์แนะนำ</strong><span>Recursion</span></a></li>
+                    <li data-title="ออกแบบวิธีคิด (algorithm design) การเขียนโปรแกรมเชิงแข่งขัน"><a href="1001_basic.html#ออกแบบวิธีคิด-algorithm-design"><strong>ออกแบบวิธีคิด (algorithm design)</strong><span>การเขียนโปรแกรมเชิงแข่งขัน</span></a></li>
+                    <li data-title="เขียนโปรแกรมตามวิธีคิด (implementation) การเขียนโปรแกรมเชิงแข่งขัน"><a href="1001_basic.html#เขียนโปรแกรมตามวิธีคิด-implementation"><strong>เขียนโปรแกรมตามวิธีคิด (implementation)</strong><span>การเขียนโปรแกรมเชิงแข่งขัน</span></a></li>
+                    <li data-title="ขั้นตอนการทำโจทย์หนึ่งข้อ การเขียนโปรแกรมเชิงแข่งขัน"><a href="1001_basic.html#ขั้นตอนการทำโจทย์หนึ่งข้อ"><strong>ขั้นตอนการทำโจทย์หนึ่งข้อ</strong><span>การเขียนโปรแกรมเชิงแข่งขัน</span></a></li>
+                    <li data-title="การประเมินเวลา การเขียนโปรแกรมเชิงแข่งขัน"><a href="1001_basic.html#การประเมินเวลา"><strong>การประเมินเวลา</strong><span>การเขียนโปรแกรมเชิงแข่งขัน</span></a></li>
+                    <li data-title="ผลตรวจจาก grader การเขียนโปรแกรมเชิงแข่งขัน"><a href="1001_basic.html#ผลตรวจจาก-grader"><strong>ผลตรวจจาก grader</strong><span>การเขียนโปรแกรมเชิงแข่งขัน</span></a></li>
+                    <li data-title="การบริหารเวลา การเขียนโปรแกรมเชิงแข่งขัน"><a href="1001_basic.html#การบริหารเวลา"><strong>การบริหารเวลา</strong><span>การเขียนโปรแกรมเชิงแข่งขัน</span></a></li>
+                    <li data-title="เมื่อหา bug ไม่เจอ การเขียนโปรแกรมเชิงแข่งขัน"><a href="1001_basic.html#เมื่อหา-bug-ไม่เจอ"><strong>เมื่อหา bug ไม่เจอ</strong><span>การเขียนโปรแกรมเชิงแข่งขัน</span></a></li>
+                    <li data-title="ทำไมต้องวิเคราะห์ความเร็ว big o notation"><a href="2005_big-o-notation.html#ทำไมต้องวิเคราะห์ความเร็ว"><strong>ทำไมต้องวิเคราะห์ความเร็ว</strong><span>Big O Notation</span></a></li>
+                    <li data-title="กฎการคำนวณ big o notation"><a href="2005_big-o-notation.html#กฎการคำนวณ"><strong>กฎการคำนวณ</strong><span>Big O Notation</span></a></li>
+                    <li data-title="loop big o notation"><a href="2005_big-o-notation.html#loop"><strong>Loop</strong><span>Big O Notation</span></a></li>
+                    <li data-title="ไม่สนค่าคงที่และพจน์ที่เล็กกว่า big o notation"><a href="2005_big-o-notation.html#ไม่สนค่าคงที่และพจน์ที่เล็กกว่า"><strong>ไม่สนค่าคงที่และพจน์ที่เล็กกว่า</strong><span>Big O Notation</span></a></li>
+                    <li data-title="หลาย phase ต่อกัน big o notation"><a href="2005_big-o-notation.html#หลาย-phase-ต่อกัน"><strong>หลาย phase ต่อกัน</strong><span>Big O Notation</span></a></li>
+                    <li data-title="หลายตัวแปร big o notation"><a href="2005_big-o-notation.html#หลายตัวแปร"><strong>หลายตัวแปร</strong><span>Big O Notation</span></a></li>
+                    <li data-title="loop ที่หารครึ่ง big o notation"><a href="2005_big-o-notation.html#loop-ที่หารครึ่ง"><strong>Loop ที่หารครึ่ง</strong><span>Big O Notation</span></a></li>
+                    <li data-title="recursion big o notation"><a href="2005_big-o-notation.html#recursion"><strong>Recursion</strong><span>Big O Notation</span></a></li>
+                    <li data-title="complexity classes ที่พบบ่อย big o notation"><a href="2005_big-o-notation.html#complexity-classes-ที่พบบ่อย"><strong>Complexity classes ที่พบบ่อย</strong><span>Big O Notation</span></a></li>
+                    <li data-title="ประเมินว่าผ่านเวลาหรือไม่ big o notation"><a href="2005_big-o-notation.html#ประเมินว่าผ่านเวลาหรือไม่"><strong>ประเมินว่าผ่านเวลาหรือไม่</strong><span>Big O Notation</span></a></li>
+                    <li data-title="ค่าคงที่ก็มีผล big o notation"><a href="2005_big-o-notation.html#ค่าคงที่ก็มีผล"><strong>ค่าคงที่ก็มีผล</strong><span>Big O Notation</span></a></li>
+                    <li data-title="ต้นทุนที่ซ่อนอยู่ big o notation"><a href="2005_big-o-notation.html#ต้นทุนที่ซ่อนอยู่"><strong>ต้นทุนที่ซ่อนอยู่</strong><span>Big O Notation</span></a></li>
+                    <li data-title="space complexity big o notation"><a href="2005_big-o-notation.html#space-complexity"><strong>Space complexity</strong><span>Big O Notation</span></a></li>
+                    <li data-title="stack stack and queue"><a href="2010_stack-queue.html#stack"><strong>Stack</strong><span>Stack and Queue</span></a></li>
+                    <li data-title="queue stack and queue"><a href="2010_stack-queue.html#queue"><strong>Queue</strong><span>Stack and Queue</span></a></li>
+                    <li data-title="deque stack and queue"><a href="2010_stack-queue.html#deque"><strong>Deque</strong><span>Stack and Queue</span></a></li>
+                    <li data-title="การประยุกต์ใช้ stack and queue"><a href="2010_stack-queue.html#การประยุกต์ใช้"><strong>การประยุกต์ใช้</strong><span>Stack and Queue</span></a></li>
+                    <li data-title="ตรวจวงเล็บ stack and queue"><a href="2010_stack-queue.html#ตรวจวงเล็บ"><strong>ตรวจวงเล็บ</strong><span>Stack and Queue</span></a></li>
+                    <li data-title="monotonic stack: ค่าที่น้อยกว่าตัวแรกทางซ้าย stack and queue"><a href="2010_stack-queue.html#monotonic-stack-ค่าที่น้อยกว่าตัวแรกทางซ้าย"><strong>Monotonic stack: ค่าที่น้อยกว่าตัวแรกทางซ้าย</strong><span>Stack and Queue</span></a></li>
+                    <li data-title="sliding window minimum ด้วย deque stack and queue"><a href="2010_stack-queue.html#sliding-window-minimum-ด้วย-deque"><strong>Sliding window minimum ด้วย deque</strong><span>Stack and Queue</span></a></li>
+                    <li data-title="queue ในการจำลองและ bfs stack and queue"><a href="2010_stack-queue.html#queue-ในการจำลองและ-bfs"><strong>Queue ในการจำลองและ BFS</strong><span>Stack and Queue</span></a></li>
+                    <li data-title="array กับ linked list linked list"><a href="2001_linked-list.html#array-กับ-linked-list"><strong>Array กับ Linked list</strong><span>Linked List</span></a></li>
+                    <li data-title="singly linked list ด้วย pointer linked list"><a href="2001_linked-list.html#singly-linked-list-ด้วย-pointer"><strong>Singly linked list ด้วย pointer</strong><span>Linked List</span></a></li>
+                    <li data-title="แทรก (insert) linked list"><a href="2001_linked-list.html#แทรก-insert"><strong>แทรก (insert)</strong><span>Linked List</span></a></li>
+                    <li data-title="ลบ (delete) linked list"><a href="2001_linked-list.html#ลบ-delete"><strong>ลบ (delete)</strong><span>Linked List</span></a></li>
+                    <li data-title="doubly linked list linked list"><a href="2001_linked-list.html#doubly-linked-list"><strong>Doubly linked list</strong><span>Linked List</span></a></li>
+                    <li data-title="linked list ด้วย array (นิยมในการแข่งขัน) linked list"><a href="2001_linked-list.html#linked-list-ด้วย-array-นิยมในการแข่งขัน"><strong>Linked list ด้วย array (นิยมในการแข่งขัน)</strong><span>Linked List</span></a></li>
+                    <li data-title="การเพิ่มข้อมูล (push_back) dynamic array"><a href="2002_dynamic-array.html#การเพิ่มข้อมูล-push_back"><strong>การเพิ่มข้อมูล (push_back)</strong><span>Dynamic Array</span></a></li>
+                    <li data-title="ทำไมต้องขยายเป็นสองเท่า dynamic array"><a href="2002_dynamic-array.html#ทำไมต้องขยายเป็นสองเท่า"><strong>ทำไมต้องขยายเป็นสองเท่า</strong><span>Dynamic Array</span></a></li>
+                    <li data-title="การลบข้อมูล dynamic array"><a href="2002_dynamic-array.html#การลบข้อมูล"><strong>การลบข้อมูล</strong><span>Dynamic Array</span></a></li>
+                    <li data-title="เขียน dynamic array เอง dynamic array"><a href="2002_dynamic-array.html#เขียน-dynamic-array-เอง"><strong>เขียน dynamic array เอง</strong><span>Dynamic Array</span></a></li>
+                    <li data-title="vector ใน stl dynamic array"><a href="2002_dynamic-array.html#vector-ใน-stl"><strong>vector ใน STL</strong><span>Dynamic Array</span></a></li>
+                    <li data-title="คำศัพท์ binary tree"><a href="2004_binary-tree.html#คำศัพท์"><strong>คำศัพท์</strong><span>Binary Tree</span></a></li>
+                    <li data-title="ชนิดของ binary tree binary tree"><a href="2004_binary-tree.html#ชนิดของ-binary-tree"><strong>ชนิดของ binary tree</strong><span>Binary Tree</span></a></li>
+                    <li data-title="เมื่อไรใช้ tree binary tree"><a href="2004_binary-tree.html#เมื่อไรใช้-tree"><strong>เมื่อไรใช้ tree</strong><span>Binary Tree</span></a></li>
+                    <li data-title="การเก็บ binary tree binary tree"><a href="2004_binary-tree.html#การเก็บ-binary-tree"><strong>การเก็บ binary tree</strong><span>Binary Tree</span></a></li>
+                    <li data-title="ด้วย pointer binary tree"><a href="2004_binary-tree.html#ด้วย-pointer"><strong>ด้วย pointer</strong><span>Binary Tree</span></a></li>
+                    <li data-title="ด้วย array ของลูก (นิยมในการแข่งขัน) binary tree"><a href="2004_binary-tree.html#ด้วย-array-ของลูก-นิยมในการแข่งขัน"><strong>ด้วย array ของลูก (นิยมในการแข่งขัน)</strong><span>Binary Tree</span></a></li>
+                    <li data-title="ด้วย index (สำหรับ complete tree) binary tree"><a href="2004_binary-tree.html#ด้วย-index-สำหรับ-complete-tree"><strong>ด้วย index (สำหรับ complete tree)</strong><span>Binary Tree</span></a></li>
+                    <li data-title="traversal binary tree"><a href="2004_binary-tree.html#traversal"><strong>Traversal</strong><span>Binary Tree</span></a></li>
+                    <li data-title="คำนวณค่าด้วย recursion binary tree"><a href="2004_binary-tree.html#คำนวณค่าด้วย-recursion"><strong>คำนวณค่าด้วย recursion</strong><span>Binary Tree</span></a></li>
+                    <li data-title="tree ทั่วไป (ลูกกี่ตัวก็ได้) binary tree"><a href="2004_binary-tree.html#tree-ทั่วไป-ลูกกี่ตัวก็ได้"><strong>Tree ทั่วไป (ลูกกี่ตัวก็ได้)</strong><span>Binary Tree</span></a></li>
+                    <li data-title="เก็บใน array heap"><a href="2008_heap.html#เก็บใน-array"><strong>เก็บใน array</strong><span>Heap</span></a></li>
+                    <li data-title="operations (min-heap) heap"><a href="2008_heap.html#operations-min-heap"><strong>Operations (min-heap)</strong><span>Heap</span></a></li>
+                    <li data-title="insert: sift up heap"><a href="2008_heap.html#insert-sift-up"><strong>Insert: sift up</strong><span>Heap</span></a></li>
+                    <li data-title="extract min: sift down heap"><a href="2008_heap.html#extract-min-sift-down"><strong>Extract min: sift down</strong><span>Heap</span></a></li>
+                    <li data-title="heap sort heap"><a href="2008_heap.html#heap-sort"><strong>Heap sort</strong><span>Heap</span></a></li>
+                    <li data-title="ใช้ใน stl heap"><a href="2008_heap.html#ใช้ใน-stl"><strong>ใช้ใน STL</strong><span>Heap</span></a></li>
+                    <li data-title="ตัวอย่าง (stl) priority queue"><a href="2006_priority-queue.html#ตัวอย่าง-stl"><strong>ตัวอย่าง (STL)</strong><span>Priority Queue</span></a></li>
+                    <li data-title="เรียงตามเงื่อนไขเอง priority queue"><a href="2006_priority-queue.html#เรียงตามเงื่อนไขเอง"><strong>เรียงตามเงื่อนไขเอง</strong><span>Priority Queue</span></a></li>
+                    <li data-title="ใช้กับ pair priority queue"><a href="2006_priority-queue.html#ใช้กับ-pair"><strong>ใช้กับ pair</strong><span>Priority Queue</span></a></li>
+                    <li data-title="search binary search tree"><a href="2003_binary-search-tree.html#search"><strong>Search</strong><span>Binary Search Tree</span></a></li>
+                    <li data-title="insert binary search tree"><a href="2003_binary-search-tree.html#insert"><strong>Insert</strong><span>Binary Search Tree</span></a></li>
+                    <li data-title="delete binary search tree"><a href="2003_binary-search-tree.html#delete"><strong>Delete</strong><span>Binary Search Tree</span></a></li>
+                    <li data-title="traversal binary search tree"><a href="2003_binary-search-tree.html#traversal"><strong>Traversal</strong><span>Binary Search Tree</span></a></li>
+                    <li data-title="ความเร็วขึ้นกับความสูง binary search tree"><a href="2003_binary-search-tree.html#ความเร็วขึ้นกับความสูง"><strong>ความเร็วขึ้นกับความสูง</strong><span>Binary Search Tree</span></a></li>
+                    <li data-title="set set and map"><a href="2007_set-map.html#set"><strong>set</strong><span>Set and Map</span></a></li>
+                    <li data-title="ค้นหาค่าที่ใกล้ที่สุด set and map"><a href="2007_set-map.html#ค้นหาค่าที่ใกล้ที่สุด"><strong>ค้นหาค่าที่ใกล้ที่สุด</strong><span>Set and Map</span></a></li>
+                    <li data-title="multiset set and map"><a href="2007_set-map.html#multiset"><strong>multiset</strong><span>Set and Map</span></a></li>
+                    <li data-title="map set and map"><a href="2007_set-map.html#map"><strong>map</strong><span>Set and Map</span></a></li>
+                    <li data-title="ความเร็ว set and map"><a href="2007_set-map.html#ความเร็ว"><strong>ความเร็ว</strong><span>Set and Map</span></a></li>
+                    <li data-title="ตัวอย่าง: นับความถี่และหาค่าที่พบบ่อยที่สุด set and map"><a href="2007_set-map.html#ตัวอย่าง-นับความถี่และหาค่าที่พบบ่อยที่สุด"><strong>ตัวอย่าง: นับความถี่และหาค่าที่พบบ่อยที่สุด</strong><span>Set and Map</span></a></li>
+                    <li data-title="ตัวอย่างกราฟ graph structure"><a href="2000_graph-structure.html#ตัวอย่างกราฟ"><strong>ตัวอย่างกราฟ</strong><span>Graph Structure</span></a></li>
+                    <li data-title="ชนิดของกราฟ graph structure"><a href="2000_graph-structure.html#ชนิดของกราฟ"><strong>ชนิดของกราฟ</strong><span>Graph Structure</span></a></li>
+                    <li data-title="คำศัพท์ graph structure"><a href="2000_graph-structure.html#คำศัพท์"><strong>คำศัพท์</strong><span>Graph Structure</span></a></li>
+                    <li data-title="การเก็บกราฟ (representation) graph structure"><a href="2000_graph-structure.html#การเก็บกราฟ-representation"><strong>การเก็บกราฟ (representation)</strong><span>Graph Structure</span></a></li>
+                    <li data-title="adjacency matrix graph structure"><a href="2000_graph-structure.html#adjacency-matrix"><strong>Adjacency matrix</strong><span>Graph Structure</span></a></li>
+                    <li data-title="adjacency list graph structure"><a href="2000_graph-structure.html#adjacency-list"><strong>Adjacency list</strong><span>Graph Structure</span></a></li>
+                    <li data-title="edge list graph structure"><a href="2000_graph-structure.html#edge-list"><strong>Edge list</strong><span>Graph Structure</span></a></li>
+                    <li data-title="อ่านกราฟจาก input graph structure"><a href="2000_graph-structure.html#อ่านกราฟจาก-input"><strong>อ่านกราฟจาก input</strong><span>Graph Structure</span></a></li>
+                    <li data-title="traversal graph structure"><a href="2000_graph-structure.html#traversal"><strong>Traversal</strong><span>Graph Structure</span></a></li>
+                    <li data-title="polynomial hashing hash table"><a href="2011_hash-table.html#polynomial-hashing"><strong>Polynomial hashing</strong><span>Hash Table</span></a></li>
+                    <li data-title="ตัวอย่างโปรแกรม hash table"><a href="2011_hash-table.html#ตัวอย่างโปรแกรม"><strong>ตัวอย่างโปรแกรม</strong><span>Hash Table</span></a></li>
+                    <li data-title="collision hash table"><a href="2011_hash-table.html#collision"><strong>Collision</strong><span>Hash Table</span></a></li>
+                    <li data-title="separate chaining hash table"><a href="2011_hash-table.html#separate-chaining"><strong>Separate chaining</strong><span>Hash Table</span></a></li>
+                    <li data-title="open addressing (linear probing) hash table"><a href="2011_hash-table.html#open-addressing-linear-probing"><strong>Open addressing (linear probing)</strong><span>Hash Table</span></a></li>
+                    <li data-title="hash table ใน stl hash table"><a href="2011_hash-table.html#hash-table-ใน-stl"><strong>Hash table ใน STL</strong><span>Hash Table</span></a></li>
+                    <li data-title="ระวัง anti-hash test hash table"><a href="2011_hash-table.html#ระวัง-anti-hash-test"><strong>ระวัง anti-hash test</strong><span>Hash Table</span></a></li>
+                    <li data-title="string hashing hash table"><a href="2011_hash-table.html#string-hashing"><strong>String hashing</strong><span>Hash Table</span></a></li>
+                    <li data-title="สรุปความเร็ว review"><a href="2009_review.html#สรุปความเร็ว"><strong>สรุปความเร็ว</strong><span>Review</span></a></li>
+                    <li data-title="แบบทดสอบ review"><a href="2009_review.html#แบบทดสอบ"><strong>แบบทดสอบ</strong><span>Review</span></a></li>
+                    <li data-title="ปัญหาการทอนเหรียญ greedy algorithm"><a href="3000_greedy-algorithm.html#ปัญหาการทอนเหรียญ"><strong>ปัญหาการทอนเหรียญ</strong><span>Greedy Algorithm</span></a></li>
+                    <li data-title="ปัญหาการจัดตารางเวลา (interval scheduling) greedy algorithm"><a href="3000_greedy-algorithm.html#ปัญหาการจัดตารางเวลา-interval-scheduling"><strong>ปัญหาการจัดตารางเวลา (interval scheduling)</strong><span>Greedy Algorithm</span></a></li>
+                    <li data-title="พิสูจน์ว่า greedy ถูก greedy algorithm"><a href="3000_greedy-algorithm.html#พิสูจน์ว่า-greedy-ถูก"><strong>พิสูจน์ว่า greedy ถูก</strong><span>Greedy Algorithm</span></a></li>
+                    <li data-title="exchange argument greedy algorithm"><a href="3000_greedy-algorithm.html#exchange-argument"><strong>Exchange argument</strong><span>Greedy Algorithm</span></a></li>
+                    <li data-title="stay-ahead argument greedy algorithm"><a href="3000_greedy-algorithm.html#stay-ahead-argument"><strong>Stay-ahead argument</strong><span>Greedy Algorithm</span></a></li>
+                    <li data-title="หา counterexample ก่อนเสมอ greedy algorithm"><a href="3000_greedy-algorithm.html#หา-counterexample-ก่อนเสมอ"><strong>หา counterexample ก่อนเสมอ</strong><span>Greedy Algorithm</span></a></li>
+                    <li data-title="greedy ที่พบบ่อยอีกสองแบบ greedy algorithm"><a href="3000_greedy-algorithm.html#greedy-ที่พบบ่อยอีกสองแบบ"><strong>Greedy ที่พบบ่อยอีกสองแบบ</strong><span>Greedy Algorithm</span></a></li>
+                    <li data-title="จับคู่ด้วยสองตัวชี้ (two pointers) greedy algorithm"><a href="3000_greedy-algorithm.html#จับคู่ด้วยสองตัวชี้-two-pointers"><strong>จับคู่ด้วยสองตัวชี้ (two pointers)</strong><span>Greedy Algorithm</span></a></li>
+                    <li data-title="เรียงตามเวลาที่ใช้ greedy algorithm"><a href="3000_greedy-algorithm.html#เรียงตามเวลาที่ใช้"><strong>เรียงตามเวลาที่ใช้</strong><span>Greedy Algorithm</span></a></li>
+                    <li data-title="โจทย์ที่มักใช้ greedy greedy algorithm"><a href="3000_greedy-algorithm.html#โจทย์ที่มักใช้-greedy"><strong>โจทย์ที่มักใช้ greedy</strong><span>Greedy Algorithm</span></a></li>
+                    <li data-title="checklist greedy algorithm"><a href="3000_greedy-algorithm.html#checklist"><strong>Checklist</strong><span>Greedy Algorithm</span></a></li>
+                    <li data-title="prefix sum array manipulation"><a href="3001_array-manipulation.html#prefix-sum"><strong>Prefix sum</strong><span>Array Manipulation</span></a></li>
+                    <li data-title="difference array array manipulation"><a href="3001_array-manipulation.html#difference-array"><strong>Difference array</strong><span>Array Manipulation</span></a></li>
+                    <li data-title="maximum subarray array manipulation"><a href="3001_array-manipulation.html#maximum-subarray"><strong>Maximum subarray</strong><span>Array Manipulation</span></a></li>
+                    <li data-title="two pointers บนช่วง array manipulation"><a href="3001_array-manipulation.html#two-pointers-บนช่วง"><strong>Two pointers บนช่วง</strong><span>Array Manipulation</span></a></li>
+                    <li data-title="prefix sum สองมิติ array manipulation"><a href="3001_array-manipulation.html#prefix-sum-สองมิติ"><strong>Prefix sum สองมิติ</strong><span>Array Manipulation</span></a></li>
+                    <li data-title="fenwick tree array manipulation"><a href="3001_array-manipulation.html#fenwick-tree"><strong>Fenwick Tree</strong><span>Array Manipulation</span></a></li>
+                    <li data-title="segment tree array manipulation"><a href="3001_array-manipulation.html#segment-tree"><strong>Segment Tree</strong><span>Array Manipulation</span></a></li>
+                    <li data-title="แหล่งฝึก array manipulation"><a href="3001_array-manipulation.html#แหล่งฝึก"><strong>แหล่งฝึก</strong><span>Array Manipulation</span></a></li>
+                    <li data-title="generating permutations search"><a href="3002_search.html#generating-permutations"><strong>Generating Permutations</strong><span>Search</span></a></li>
+                    <li data-title="backtracking และการตัดกิ่ง (pruning) search"><a href="3002_search.html#backtracking-และการตัดกิ่ง-pruning"><strong>Backtracking และการตัดกิ่ง (pruning)</strong><span>Search</span></a></li>
+                    <li data-title="search บน state ด้วย bfs search"><a href="3002_search.html#search-บน-state-ด้วย-bfs"><strong>Search บน state ด้วย BFS</strong><span>Search</span></a></li>
+                    <li data-title="meet in the middle search"><a href="3002_search.html#meet-in-the-middle"><strong>Meet in the middle</strong><span>Search</span></a></li>
+                    <li data-title="การเลือกเทคนิค search"><a href="3002_search.html#การเลือกเทคนิค"><strong>การเลือกเทคนิค</strong><span>Search</span></a></li>
+                    <li data-title="จาก recursion สู่ dp: fibonacci dynamic programming"><a href="3003_dynamic-programming.html#จาก-recursion-สู่-dp-fibonacci"><strong>จาก recursion สู่ DP: Fibonacci</strong><span>Dynamic Programming</span></a></li>
+                    <li data-title="top-down (memoization) dynamic programming"><a href="3003_dynamic-programming.html#top-down-memoization"><strong>Top-down (memoization)</strong><span>Dynamic Programming</span></a></li>
+                    <li data-title="bottom-up (tabulation) dynamic programming"><a href="3003_dynamic-programming.html#bottom-up-tabulation"><strong>Bottom-up (tabulation)</strong><span>Dynamic Programming</span></a></li>
+                    <li data-title="สี่ขั้นตอนในการออกแบบ dp dynamic programming"><a href="3003_dynamic-programming.html#สี่ขั้นตอนในการออกแบบ-dp"><strong>สี่ขั้นตอนในการออกแบบ DP</strong><span>Dynamic Programming</span></a></li>
+                    <li data-title="ปัญหาการทอนเหรียญ (coin change) dynamic programming"><a href="3003_dynamic-programming.html#ปัญหาการทอนเหรียญ-coin-change"><strong>ปัญหาการทอนเหรียญ (Coin Change)</strong><span>Dynamic Programming</span></a></li>
+                    <li data-title="ทำไม greedy ไม่พอ dynamic programming"><a href="3003_dynamic-programming.html#ทำไม-greedy-ไม่พอ"><strong>ทำไม greedy ไม่พอ</strong><span>Dynamic Programming</span></a></li>
+                    <li data-title="ออกแบบ dp dynamic programming"><a href="3003_dynamic-programming.html#ออกแบบ-dp"><strong>ออกแบบ DP</strong><span>Dynamic Programming</span></a></li>
+                    <li data-title="ย้อนรอยหาเหรียญที่ใช้ (backtracking) dynamic programming"><a href="3003_dynamic-programming.html#ย้อนรอยหาเหรียญที่ใช้-backtracking"><strong>ย้อนรอยหาเหรียญที่ใช้ (backtracking)</strong><span>Dynamic Programming</span></a></li>
+                    <li data-title="นับจำนวนวิธี dynamic programming"><a href="3003_dynamic-programming.html#นับจำนวนวิธี"><strong>นับจำนวนวิธี</strong><span>Dynamic Programming</span></a></li>
+                    <li data-title="longest increasing subsequence (lis) dynamic programming"><a href="3003_dynamic-programming.html#longest-increasing-subsequence-lis"><strong>Longest Increasing Subsequence (LIS)</strong><span>Dynamic Programming</span></a></li>
+                    <li data-title="dp ที่พบบ่อย dynamic programming"><a href="3003_dynamic-programming.html#dp-ที่พบบ่อย"><strong>DP ที่พบบ่อย</strong><span>Dynamic Programming</span></a></li>
+                    <li data-title="กรอบความคิด srtbot dynamic programming advanced"><a href="4000_dp.html#กรอบความคิด-srtbot"><strong>กรอบความคิด SRTBOT</strong><span>Dynamic Programming Advanced</span></a></li>
+                    <li data-title="grid paths dynamic programming advanced"><a href="4000_dp.html#grid-paths"><strong>Grid paths</strong><span>Dynamic Programming Advanced</span></a></li>
+                    <li data-title="0/1 knapsack dynamic programming advanced"><a href="4000_dp.html#0-1-knapsack"><strong>0/1 Knapsack</strong><span>Dynamic Programming Advanced</span></a></li>
+                    <li data-title="edit distance dynamic programming advanced"><a href="4000_dp.html#edit-distance"><strong>Edit distance</strong><span>Dynamic Programming Advanced</span></a></li>
+                    <li data-title="interval dp dynamic programming advanced"><a href="4000_dp.html#interval-dp"><strong>Interval DP</strong><span>Dynamic Programming Advanced</span></a></li>
+                    <li data-title="bitmask dp dynamic programming advanced"><a href="4000_dp.html#bitmask-dp"><strong>Bitmask DP</strong><span>Dynamic Programming Advanced</span></a></li>
+                    <li data-title="เคล็ดลับ dynamic programming advanced"><a href="4000_dp.html#เคล็ดลับ"><strong>เคล็ดลับ</strong><span>Dynamic Programming Advanced</span></a></li>
+                    <li data-title="วิธีคิด ad-hoc problems"><a href="3004_adhoc.html#วิธีคิด"><strong>วิธีคิด</strong><span>Ad-hoc Problems</span></a></li>
+                    <li data-title="simulation ad-hoc problems"><a href="3004_adhoc.html#simulation"><strong>Simulation</strong><span>Ad-hoc Problems</span></a></li>
+                    <li data-title="counting and frequency ad-hoc problems"><a href="3004_adhoc.html#counting-and-frequency"><strong>Counting and frequency</strong><span>Ad-hoc Problems</span></a></li>
+                    <li data-title="string ad-hoc problems"><a href="3004_adhoc.html#string"><strong>String</strong><span>Ad-hoc Problems</span></a></li>
+                    <li data-title="checklist ก่อนส่ง ad-hoc problems"><a href="3004_adhoc.html#checklist-ก่อนส่ง"><strong>Checklist ก่อนส่ง</strong><span>Ad-hoc Problems</span></a></li>
+                    <li data-title="binary search divide and conquer"><a href="3005_divide-conquer.html#binary-search"><strong>Binary search</strong><span>Divide and Conquer</span></a></li>
+                    <li data-title="binary search คำตอบ divide and conquer"><a href="3005_divide-conquer.html#binary-search-คำตอบ"><strong>Binary search คำตอบ</strong><span>Divide and Conquer</span></a></li>
+                    <li data-title="fast exponentiation divide and conquer"><a href="3005_divide-conquer.html#fast-exponentiation"><strong>Fast exponentiation</strong><span>Divide and Conquer</span></a></li>
+                    <li data-title="merge sort divide and conquer"><a href="3005_divide-conquer.html#merge-sort"><strong>Merge sort</strong><span>Divide and Conquer</span></a></li>
+                    <li data-title="หัวข้อเพิ่มเติม divide and conquer"><a href="3005_divide-conquer.html#หัวข้อเพิ่มเติม"><strong>หัวข้อเพิ่มเติม</strong><span>Divide and Conquer</span></a></li>
+                    <li data-title="graph traversal graph algorithm"><a href="3100_graph-algorithm.html#graph-traversal"><strong>Graph traversal</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="breadth-first search (bfs) graph algorithm"><a href="3100_graph-algorithm.html#breadth-first-search-bfs"><strong>Breadth-First Search (BFS)</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="depth-first search (dfs) graph algorithm"><a href="3100_graph-algorithm.html#depth-first-search-dfs"><strong>Depth-First Search (DFS)</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="graph applications graph algorithm"><a href="3100_graph-algorithm.html#graph-applications"><strong>Graph applications</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="connected components graph algorithm"><a href="3100_graph-algorithm.html#connected-components"><strong>Connected components</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="grid เป็นกราฟ graph algorithm"><a href="3100_graph-algorithm.html#grid-เป็นกราฟ"><strong>Grid เป็นกราฟ</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="cycle detection (undirected) graph algorithm"><a href="3100_graph-algorithm.html#cycle-detection-undirected"><strong>Cycle detection (undirected)</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="bipartite check graph algorithm"><a href="3100_graph-algorithm.html#bipartite-check"><strong>Bipartite check</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="weighted shortest path graph algorithm"><a href="3100_graph-algorithm.html#weighted-shortest-path"><strong>Weighted shortest path</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="dijkstra’s algorithm graph algorithm"><a href="3100_graph-algorithm.html#dijkstra-s-algorithm"><strong>Dijkstra’s Algorithm</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="bellman-ford graph algorithm"><a href="3100_graph-algorithm.html#bellman-ford"><strong>Bellman-Ford</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="floyd-warshall graph algorithm"><a href="3100_graph-algorithm.html#floyd-warshall"><strong>Floyd-Warshall</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="minimum spanning tree (mst) graph algorithm"><a href="3100_graph-algorithm.html#minimum-spanning-tree-mst"><strong>Minimum Spanning Tree (MST)</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="union-find (disjoint set union) graph algorithm dsu"><a href="3100_graph-algorithm.html#union-find-disjoint-set-union"><strong>Union-Find (Disjoint Set Union)</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="kruskal’s algorithm graph algorithm"><a href="3100_graph-algorithm.html#kruskal-s-algorithm"><strong>Kruskal’s Algorithm</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="prim’s algorithm graph algorithm"><a href="3100_graph-algorithm.html#prim-s-algorithm"><strong>Prim’s Algorithm</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="tree algorithms graph algorithm"><a href="3100_graph-algorithm.html#tree-algorithms"><strong>Tree algorithms</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="diameter graph algorithm"><a href="3100_graph-algorithm.html#diameter"><strong>Diameter</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="lowest common ancestor (lca) graph algorithm"><a href="3100_graph-algorithm.html#lowest-common-ancestor-lca"><strong>Lowest Common Ancestor (LCA)</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="euler tour technique graph algorithm"><a href="3100_graph-algorithm.html#euler-tour-technique"><strong>Euler Tour Technique</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="strongly connected components (scc) graph algorithm"><a href="3100_graph-algorithm.html#strongly-connected-components-scc"><strong>Strongly Connected Components (SCC)</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="kosaraju’s algorithm graph algorithm"><a href="3100_graph-algorithm.html#kosaraju-s-algorithm"><strong>Kosaraju’s Algorithm</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="โจทย์จาก mwit grader graph algorithm"><a href="3100_graph-algorithm.html#โจทย์จาก-mwit-grader"><strong>โจทย์จาก MWIT Grader</strong><span>Graph Algorithm</span></a></li>
+                    <li data-title="kahn’s algorithm topological sort"><a href="3101_topo-sort.html#kahn-s-algorithm"><strong>Kahn’s algorithm</strong><span>Topological Sort</span></a></li>
+                    <li data-title="implementation ของ kahn’s algorithm topological sort"><a href="3101_topo-sort.html#implementation-ของ-kahn-s-algorithm"><strong>Implementation ของ Kahn’s algorithm</strong><span>Topological Sort</span></a></li>
+                    <li data-title="dfs approach topological sort"><a href="3101_topo-sort.html#dfs-approach"><strong>DFS approach</strong><span>Topological Sort</span></a></li>
+                    <li data-title="dp บน dag topological sort"><a href="3101_topo-sort.html#dp-บน-dag"><strong>DP บน DAG</strong><span>Topological Sort</span></a></li>
+                    <li data-title="eulerian path and circuit"><a href="3102_path-circuit.html#eulerian"><strong>Eulerian</strong><span>Path and Circuit</span></a></li>
+                    <li data-title="เงื่อนไขที่มีคำตอบ path and circuit"><a href="3102_path-circuit.html#เงื่อนไขที่มีคำตอบ"><strong>เงื่อนไขที่มีคำตอบ</strong><span>Path and Circuit</span></a></li>
+                    <li data-title="hierholzer’s algorithm path and circuit"><a href="3102_path-circuit.html#hierholzer-s-algorithm"><strong>Hierholzer’s algorithm</strong><span>Path and Circuit</span></a></li>
+                    <li data-title="hamiltonian path and circuit"><a href="3102_path-circuit.html#hamiltonian"><strong>Hamiltonian</strong><span>Path and Circuit</span></a></li>
+                    <li data-title="หาคำตอบด้วย bitmask dp path and circuit"><a href="3102_path-circuit.html#หาคำตอบด้วย-bitmask-dp"><strong>หาคำตอบด้วย bitmask DP</strong><span>Path and Circuit</span></a></li>
+                    <li data-title="ตัวอย่างโจทย์ path and circuit"><a href="3102_path-circuit.html#ตัวอย่างโจทย์"><strong>ตัวอย่างโจทย์</strong><span>Path and Circuit</span></a></li>
+                    <li data-title="สำหรับก่อน สอวน. ค่าย 1 resources"><a href="9000_resources.html#สำหรับก่อน-สอวน-ค่าย-1"><strong>สำหรับก่อน สอวน. ค่าย 1</strong><span>Resources</span></a></li>
+                    <li data-title="สำหรับ สอวน. ค่าย 1 resources"><a href="9000_resources.html#สำหรับ-สอวน-ค่าย-1"><strong>สำหรับ สอวน. ค่าย 1</strong><span>Resources</span></a></li>
+                    <li data-title="สำหรับ สอวน. ค่าย 2 resources"><a href="9000_resources.html#สำหรับ-สอวน-ค่าย-2"><strong>สำหรับ สอวน. ค่าย 2</strong><span>Resources</span></a></li>
+                    <li data-title="สำหรับขั้นต่อไป resources"><a href="9000_resources.html#สำหรับขั้นต่อไป"><strong>สำหรับขั้นต่อไป</strong><span>Resources</span></a></li>
+                    <li data-title="เว็บไซต์ทำโจทย์ (graders) resources"><a href="9000_resources.html#เว็บไซต์ทำโจทย์-graders"><strong>เว็บไซต์ทำโจทย์ (graders)</strong><span>Resources</span></a></li>
+                    <li data-title="สำหรับค่าย สสวท. resources"><a href="9000_resources.html#สำหรับค่าย-สสวท"><strong>สำหรับค่าย สสวท.</strong><span>Resources</span></a></li>
+                    <li data-title="วิธีใช้เวลาอ่านเฉลย resources"><a href="9000_resources.html#วิธีใช้เวลาอ่านเฉลย"><strong>วิธีใช้เวลาอ่านเฉลย</strong><span>Resources</span></a></li>
+                    <li data-title="checklist การฝึก resources"><a href="9000_resources.html#checklist-การฝึก"><strong>Checklist การฝึก</strong><span>Resources</span></a></li>
+                    <li data-title="lowest common ancestor (lca) advanced data structures"><a href="5000_advanced-data-structures.html#lowest-common-ancestor-lca"><strong>Lowest Common Ancestor (LCA)</strong><span>Advanced Data Structures</span></a></li>
+                    <li data-title="fenwick tree (binary indexed tree) advanced data structures"><a href="5000_advanced-data-structures.html#fenwick-tree-binary-indexed-tree"><strong>Fenwick Tree (Binary Indexed Tree)</strong><span>Advanced Data Structures</span></a></li>
+                    <li data-title="lazy: เลื่อนงานไปทำทีหลัง advanced data structures"><a href="5000_advanced-data-structures.html#lazy-เลื่อนงานไปทำทีหลัง"><strong>Lazy: เลื่อนงานไปทำทีหลัง</strong><span>Advanced Data Structures</span></a></li>
+                    <li data-title="lazy deletion ใน heap advanced data structures"><a href="5000_advanced-data-structures.html#lazy-deletion-ใน-heap"><strong>Lazy deletion ใน heap</strong><span>Advanced Data Structures</span></a></li>
+                    <li data-title="lazy propagation ใน segment tree advanced data structures"><a href="5000_advanced-data-structures.html#lazy-propagation-ใน-segment-tree"><strong>Lazy propagation ใน segment tree</strong><span>Advanced Data Structures</span></a></li>
+                    <li data-title="persistent segment tree advanced data structures"><a href="5000_advanced-data-structures.html#persistent-segment-tree"><strong>Persistent Segment Tree</strong><span>Advanced Data Structures</span></a></li>
+                    <li data-title="heavy-light decomposition (hld) advanced data structures"><a href="5000_advanced-data-structures.html#heavy-light-decomposition-hld"><strong>Heavy-Light Decomposition (HLD)</strong><span>Advanced Data Structures</span></a></li>
+                    <li data-title="treap (ไม่ออกสอบ) advanced data structures"><a href="5000_advanced-data-structures.html#treap-ไม่ออกสอบ"><strong>Treap (ไม่ออกสอบ)</strong><span>Advanced Data Structures</span></a></li>
+                    <li data-title="convex hull trick และ li chao tree dp optimization"><a href="5001_dp-optimization.html#convex-hull-trick-และ-li-chao-tree"><strong>Convex Hull Trick และ Li Chao Tree</strong><span>DP Optimization</span></a></li>
+                    <li data-title="slope trick dp optimization"><a href="5001_dp-optimization.html#slope-trick"><strong>Slope Trick</strong><span>DP Optimization</span></a></li>
+                    <li data-title="broken profile dp (plug dp) dp optimization"><a href="5001_dp-optimization.html#broken-profile-dp-plug-dp"><strong>Broken Profile DP (Plug DP)</strong><span>DP Optimization</span></a></li>
+                    <li data-title="divide and conquer optimization dp optimization"><a href="5001_dp-optimization.html#divide-and-conquer-optimization"><strong>Divide and Conquer Optimization</strong><span>DP Optimization</span></a></li>
+                    <li data-title="wqs binary search (aliens trick) dp optimization"><a href="5001_dp-optimization.html#wqs-binary-search-aliens-trick"><strong>WQS Binary Search (Aliens Trick)</strong><span>DP Optimization</span></a></li>
+                    <li data-title="max flow max flow, matching, and fpt"><a href="5002_flow-matching-fpt.html#max-flow"><strong>Max Flow</strong><span>Max Flow, Matching, and FPT</span></a></li>
+                    <li data-title="residual graph และ augmenting path max flow, matching, and fpt"><a href="5002_flow-matching-fpt.html#residual-graph-และ-augmenting-path"><strong>Residual graph และ augmenting path</strong><span>Max Flow, Matching, and FPT</span></a></li>
+                    <li data-title="max-flow min-cut theorem max flow, matching, and fpt"><a href="5002_flow-matching-fpt.html#max-flow-min-cut-theorem"><strong>Max-flow min-cut theorem</strong><span>Max Flow, Matching, and FPT</span></a></li>
+                    <li data-title="bipartite matching max flow, matching, and fpt"><a href="5002_flow-matching-fpt.html#bipartite-matching"><strong>Bipartite Matching</strong><span>Max Flow, Matching, and FPT</span></a></li>
+                    <li data-title="fixed parameter algorithms (fpt) max flow, matching, and fpt"><a href="5002_flow-matching-fpt.html#fixed-parameter-algorithms-fpt"><strong>Fixed Parameter Algorithms (FPT)</strong><span>Max Flow, Matching, and FPT</span></a></li>
+                    <li data-title="bounded search tree max flow, matching, and fpt"><a href="5002_flow-matching-fpt.html#bounded-search-tree"><strong>Bounded search tree</strong><span>Max Flow, Matching, and FPT</span></a></li>
+                    <li data-title="kernelization max flow, matching, and fpt"><a href="5002_flow-matching-fpt.html#kernelization"><strong>Kernelization</strong><span>Max Flow, Matching, and FPT</span></a></li>
                     <li class="search-empty" hidden>ไม่พบหัวข้อที่ค้นหา</li>
             </ul>
         </section>
 
         <section class="course-grid" aria-label="ลำดับบทเรียน">
             <section class="course-section">
-                <h3>เริ่มต้น</h3>
+                <h2>เริ่มต้น</h2>
                 <p>Course orientation</p>
                 <ol>
                     <li><a href="0000_competitive-programming-starter.html">โครงสร้างเนื้อหาการสอน</a></li>
                 </ol>
             </section>
             <section class="course-section">
-                <h3>ค่าย 1: Programming Basics</h3>
+                <h2>ค่าย 1: Programming Basics</h2>
                 <p>C++ syntax, STL basics, functions, and recursion</p>
                 <ol>
                     <li><a href="1003_syntax.html">C++ Syntax</a></li>
@@ -87,7 +334,7 @@
                 </ol>
             </section>
             <section class="course-section">
-                <h3>ค่าย 2: Data Structures</h3>
+                <h2>ค่าย 2: Data Structures</h2>
                 <p>Core structures and complexity analysis</p>
                 <ol>
                     <li><a href="1001_basic.html">การเขียนโปรแกรมเชิงแข่งขัน</a></li>
@@ -106,7 +353,7 @@
                 </ol>
             </section>
             <section class="course-section">
-                <h3>ต่อยอด: Algorithms</h3>
+                <h2>ต่อยอด: Algorithms</h2>
                 <p>Greedy, search, dynamic programming, divide and conquer, and graph algorithms</p>
                 <ol>
                     <li><a href="3000_greedy-algorithm.html">Greedy Algorithm</a> <span class="badge">โต้ตอบได้</span></li>
@@ -123,7 +370,7 @@
                 </ol>
             </section>
             <section class="course-section">
-                <h3>ค่าย สสวท.: IOI Training Camp</h3>
+                <h2>ค่าย สสวท.: IOI Training Camp</h2>
                 <p>Advanced topics after POSN and TOI: data structures, DP optimization, and flow</p>
                 <ol>
                     <li><a href="5000_advanced-data-structures.html">Advanced Data Structures</a><ul class="topic-list"><li><a href="5000_advanced-data-structures.html#lowest-common-ancestor-lca">Lowest Common Ancestor (LCA)</a></li><li><a href="5000_advanced-data-structures.html#fenwick-tree-binary-indexed-tree">Fenwick Tree (Binary Indexed Tree)</a></li><li><a href="5000_advanced-data-structures.html#lazy-เลื่อนงานไปทำทีหลัง">Lazy: เลื่อนงานไปทำทีหลัง</a></li><li><a href="5000_advanced-data-structures.html#persistent-segment-tree">Persistent Segment Tree</a></li><li><a href="5000_advanced-data-structures.html#heavy-light-decomposition-hld">Heavy-Light Decomposition (HLD)</a></li><li><a href="5000_advanced-data-structures.html#treap-ไม่ออกสอบ">Treap (ไม่ออกสอบ)</a></li></ul></li>
@@ -144,17 +391,26 @@
         const results = document.getElementById('search-results');
         const items = Array.from(results.querySelectorAll('li:not(.search-empty)'));
         const emptyItem = results.querySelector('.search-empty');
-        searchInput.addEventListener('input', () => {
-            const query = searchInput.value.trim().toLowerCase();
-            results.hidden = query.length === 0;
+        const maxResults = 10;
+        const update = () => {
+            const words = searchInput.value.toLowerCase().split(/[\s-]+/).filter(Boolean);
+            results.hidden = words.length === 0;
             let visible = 0;
             items.forEach((item) => {
-                const show = item.dataset.title.includes(query);
+                const show = visible < maxResults && words.every((word) => item.dataset.title.includes(word));
                 item.hidden = !show;
                 if (show) visible += 1;
             });
-            if (emptyItem) emptyItem.hidden = visible !== 0;
+            emptyItem.hidden = visible !== 0;
+        };
+        searchInput.addEventListener('input', update);
+        searchInput.addEventListener('keydown', (event) => {
+            if (event.key !== 'Enter' || event.isComposing || results.hidden) return;
+            const first = items.find((item) => !item.hidden);
+            if (first) first.querySelector('a').click();
         });
+        // Browsers restore the typed query on back navigation without firing input.
+        window.addEventListener('pageshow', update);
         document.addEventListener('keydown', (event) => {
             if (event.key === '/' && event.target !== searchInput && !event.metaKey && !event.ctrlKey && !event.altKey) {
                 event.preventDefault();

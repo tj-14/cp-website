@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="กราฟเป็นโครงสร้างข้อมูลไม่เชิงเส้น ประกอบด้วย node (vertex) และ edge">
+    <meta name="description" content="กราฟ (graph) คือโครงสร้างข้อมูลที่เก็บ ความสัมพันธ์ระหว่างสิ่งของ ประกอบด้วยสองส่วน">
     <meta name="theme-color" content="#253241">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="คู่มือโอลิมปิกคอมพิวเตอร์">
     <meta property="og:locale" content="th_TH">
     <meta property="og:title" content="Graph Structure | คู่มือโอลิมปิกคอมพิวเตอร์">
-    <meta property="og:description" content="กราฟเป็นโครงสร้างข้อมูลไม่เชิงเส้น ประกอบด้วย node (vertex) และ edge">
+    <meta property="og:description" content="กราฟ (graph) คือโครงสร้างข้อมูลที่เก็บ ความสัมพันธ์ระหว่างสิ่งของ ประกอบด้วยสองส่วน">
     <meta property="og:url" content="https://tossatree.com/cp-website/2000_graph-structure.html">
     <link rel="canonical" href="https://tossatree.com/cp-website/2000_graph-structure.html">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,92 +102,132 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="graph-structure">Graph Structure<a class="heading-anchor" href="#graph-structure" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="graph-structure">Graph Structure<a class="heading-anchor" href="#graph-structure" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
-                    <li><a href="#คำอธิบาย">คำอธิบาย</a></li>
-                    <li><a href="#example">Example</a></li>
-                    <li><a href="#type">Type</a></li>
-                    <li><a href="#terminology">Terminology</a></li>
-                    <li><a href="#representation">Representation</a></li>
+                    <li><a href="#ตัวอย่างกราฟ">ตัวอย่างกราฟ</a></li>
+                    <li><a href="#ชนิดของกราฟ">ชนิดของกราฟ</a></li>
+                    <li><a href="#คำศัพท์">คำศัพท์</a></li>
+                    <li><a href="#การเก็บกราฟ-representation">การเก็บกราฟ (representation)</a></li>
                     <li><a href="#อ่านกราฟจาก-input">อ่านกราฟจาก input</a></li>
                     <li><a href="#traversal">Traversal</a></li>
                     <li><a href="#โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)</a></li>
                 </ul>
             </nav>
-<h4 id="คำอธิบาย">คำอธิบาย<a class="heading-anchor" href="#คำอธิบาย" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>กราฟ (graph) คือโครงสร้างข้อมูลที่เก็บ <strong>ความสัมพันธ์ระหว่างสิ่งของ</strong>
+ประกอบด้วยสองส่วน</p>
 <ul>
-<li><p>กราฟเป็นโครงสร้างข้อมูลไม่เชิงเส้น ประกอบด้วย node (vertex) และ
-edge</p></li>
-<li><p>มีนิยามดังนี้</p>
-<p>&gt; A Graph consists of a finite set of vertices (or nodes) and set
-of Edges which connect a pair of nodes</p></li>
+<li><p><strong>vertex</strong> หรือ <strong>node</strong> (โหนด): สิ่งของ
+เช่น เมือง คน หรือเว็บไซต์</p></li>
+<li><p><strong>edge</strong> (เส้นเชื่อม): ความสัมพันธ์ระหว่างสิ่งของสองชิ้น เช่น
+ถนนระหว่างเมือง หรือการเป็นเพื่อนกัน</p></li>
 </ul>
-<h4 id="example">Example<a class="heading-anchor" href="#example" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>เขียนย่อว่า <span class="math inline">G = (V,E)</span> เมื่อ <span
+class="math inline">V</span> คือเซตของ vertex และ <span
+class="math inline">E</span> คือเซตของ edge</p>
+<h2 id="ตัวอย่างกราฟ">ตัวอย่างกราฟ<a class="heading-anchor" href="#ตัวอย่างกราฟ" aria-hidden="true" tabindex="-1">#</a></h2>
 <figure>
-<p><img
+<p><img alt="กราฟไม่มีทิศทางที่มี 5 vertex และ 7 edge"
 src="assets/diagrams/undirected-graph.svg"
 style="width:82.0%" /></p>
-<figcaption><p>Undirected graph. Original diagram for this
-guide.</p></figcaption>
+<figcaption><p>กราฟไม่มีทิศทางที่มี 5 vertex และ 7 edge</p></figcaption>
 </figure>
+<p>กราฟนี้มี <span class="math inline">V = \left\{ 0,1,2,3,4
+\right\}</span> และ <span class="math inline">E = \left\{
+01,12,23,34,04,03,14 \right\}</span> โดย <span
+class="math inline">01</span> หมายถึง edge ระหว่าง vertex 0 กับ 1
+ตำแหน่งที่วาดไม่มีความหมาย กราฟเดียวกันวาดได้หลายแบบ สิ่งที่สำคัญคือ
+<strong>ใครเชื่อมกับใคร</strong></p>
+<p>โจทย์มักไม่บอกตรง ๆ ว่าเป็นกราฟ ให้ถามตัวเองว่าอะไรคือ vertex และอะไรคือ
+edge</p>
+<table>
+<thead>
+<tr>
+<th>สถานการณ์</th>
+<th>vertex</th>
+<th>edge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>แผนที่ถนน</td>
+<td>เมือง</td>
+<td>ถนน</td>
+</tr>
+<tr>
+<td>social network</td>
+<td>คน</td>
+<td>การเป็นเพื่อน</td>
+</tr>
+<tr>
+<td>ตารางเขาวงกต</td>
+<td>ช่องที่เดินได้</td>
+<td>ช่องที่อยู่ติดกัน</td>
+</tr>
+<tr>
+<td>วิชาที่ต้องเรียนก่อน</td>
+<td>วิชา</td>
+<td>วิชาหนึ่งต้องเรียนก่อนอีกวิชา</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ชนิดของกราฟ">ชนิดของกราฟ<a class="heading-anchor" href="#ชนิดของกราฟ" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
-<li><p>ในกราฟด้านบนประกอบด้วย set of vertices <span class="math inline">V
-= \left\{ 0,1,2,3,4 \right\}</span> และ set of edges <span
-class="math inline">E = \left\{ 01,12,23,34,04,14,13
-\right\}</span>.</p></li>
-<li><p>กราฟสามารถใช้ในการแก้ปัญหาจริงได้หลายปัญหา</p></li>
-<li><p>กราฟสามารถใช้แสดงแทนเครือข่าย</p></li>
-<li><p>เช่น เส้นทางในเมือง หรือเครือข่ายโทรศัพท์ หรือวงจรไฟฟ้า เป็นต้น</p></li>
-<li><p>กราฟถูกใช้ใน social network เช่น LinkedIn และ Facebook</p></li>
-<li><p>เช่น ใน Facebook บุคคลเป็น node ที่เก็บข้อมูลไอดี ชื่อ เพศ ต่าง ๆ
-และเชื่อมกันด้วยเส้นเชื่อมประเภทต่าง ๆ เช่น การเป็นเพื่อน</p></li>
-</ul>
-<h4 id="type">Type<a class="heading-anchor" href="#type" aria-hidden="true" tabindex="-1">#</a></h4>
-<p>Interactive reference: Introduction to Graphs by CS Academy <a
-href="#fn1" class="footnote-ref" id="fnref1"
-role="doc-noteref"><sup>1</sup></a></p>
-<ul>
-<li><p>Undirected graph</p></li>
-<li><p>Directed graph</p></li>
-<li><p>Weighted graph คือกราฟที่ edge มีค่าน้ำหนัก เช่น
+<li><p><strong>Undirected graph</strong>: edge ไม่มีทิศทาง ถ้าไปจาก <span
+class="math inline">u</span> ถึง <span class="math inline">v</span>
+ได้ก็กลับได้ เช่น ถนนสองทาง</p></li>
+<li><p><strong>Directed graph</strong>: edge มีทิศทาง <span
+class="math inline">u \rightarrow v</span> ไปได้ทางเดียว เช่น ถนนวันเวย์
+หรือการกดติดตาม</p></li>
+<li><p><strong>Weighted graph</strong>: edge มีค่าน้ำหนัก เช่น
 ระยะทางหรือค่าใช้จ่าย</p></li>
-<li><p>Unweighted graph คือกราฟที่ edge ทุกเส้นนับเท่ากัน</p></li>
-<li><p>Simple graph คือไม่มี self-loop และไม่มี edge ซ้ำระหว่างคู่เดิม</p></li>
+<li><p><strong>Unweighted graph</strong>: edge ทุกเส้นนับเท่ากัน</p></li>
+<li><p><strong>Simple graph</strong>: ไม่มี self-loop (edge จาก vertex
+ไปหาตัวเอง) และไม่มี edge ซ้ำระหว่างคู่เดิม</p></li>
 </ul>
-<h4 id="terminology">Terminology<a class="heading-anchor" href="#terminology" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>ลองวาดกราฟเองได้ที่ Introduction to Graphs ของ CS Academy <a href="#fn1"
+class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<h2 id="คำศัพท์">คำศัพท์<a class="heading-anchor" href="#คำศัพท์" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
-<li><p>vertex หรือ node: จุดในกราฟ</p></li>
-<li><p>edge: เส้นเชื่อมระหว่าง vertex</p></li>
-<li><p>degree: จำนวน edge ที่ติดกับ vertex หนึ่ง</p></li>
-<li><p>path: ลำดับของ vertex ที่เดินตาม edge ได้</p></li>
-<li><p>cycle: path ที่เริ่มและจบที่ vertex เดิม</p></li>
-<li><p>connected component: กลุ่ม vertex ที่เดินถึงกันได้</p></li>
+<li><p><strong>degree</strong>: จำนวน edge ที่ติดกับ vertex หนึ่ง (ในรูปด้านบน
+vertex 0 มี degree 3)</p></li>
+<li><p><strong>path</strong>: ลำดับของ vertex ที่เดินตาม edge ได้ เช่น <span
+class="math inline">2,1,4</span></p></li>
+<li><p><strong>cycle</strong>: path ที่เริ่มและจบที่ vertex เดิมโดยไม่ใช้ edge ซ้ำ
+เช่น <span class="math inline">0,1,4,0</span></p></li>
+<li><p><strong>connected component</strong>: กลุ่ม vertex
+ที่เดินถึงกันได้ทั้งหมด</p></li>
+<li><p><strong>tree</strong>: กราฟที่ connected และไม่มี cycle มี edge พอดี
+<span class="math inline">|V| - 1</span> เส้น</p></li>
 </ul>
-<p>ในกราฟมีทิศทางจะมีคำว่า indegree และ outdegree</p>
+<p>ในกราฟไม่มีทิศทาง ผลรวม degree ของทุก vertex เท่ากับ <span
+class="math inline">2|E|</span> เสมอ เพราะ edge
+แต่ละเส้นถูกนับจากปลายทั้งสองข้าง</p>
+<p>ในกราฟมีทิศทาง degree แยกเป็นสองแบบ</p>
 <ul>
-<li><p>indegree: จำนวน edge ที่ชี้เข้ามา</p></li>
-<li><p>outdegree: จำนวน edge ที่ชี้ออกไป</p></li>
+<li><p><strong>indegree</strong>: จำนวน edge ที่ชี้เข้ามา</p></li>
+<li><p><strong>outdegree</strong>: จำนวน edge ที่ชี้ออกไป</p></li>
 </ul>
-<h4 id="representation">Representation<a class="heading-anchor" href="#representation" aria-hidden="true" tabindex="-1">#</a></h4>
-<p>Interactive reference: Graph Representation by CS Academy <a
-href="#fn2" class="footnote-ref" id="fnref2"
-role="doc-noteref"><sup>2</sup></a></p>
-<ul>
-<li><p>adjacency matrix</p></li>
-<li><p>adjacency list</p></li>
-</ul>
-<h5 id="adjacency-matrix">Adjacency matrix<a class="heading-anchor" href="#adjacency-matrix" aria-hidden="true" tabindex="-1">#</a></h5>
+<h2 id="การเก็บกราฟ-representation">การเก็บกราฟ (representation)<a class="heading-anchor" href="#การเก็บกราฟ-representation" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>มีสามวิธีหลัก แต่ละวิธีเร็วในงานต่างกัน (ลองเล่นได้ที่ Graph Representation ของ CS
+Academy <a href="#fn2" class="footnote-ref" id="fnref2"
+role="doc-noteref"><sup>2</sup></a>)</p>
+<h3 id="adjacency-matrix">Adjacency matrix<a class="heading-anchor" href="#adjacency-matrix" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ใช้ตาราง <span class="math inline">n \times n</span> เก็บว่า edge
 ระหว่างคู่ vertex มีหรือไม่</p>
 <ul>
@@ -195,20 +235,21 @@ role="doc-noteref"><sup>2</sup></a></p>
 class="math inline">v</span> ได้ใน <span
 class="math inline">O(1)</span></p></li>
 <li><p>ใช้หน่วยความจำ <span class="math inline">O\left( n^{2}
-\right)</span></p></li>
-<li><p>เหมาะกับกราฟหนาแน่นหรือ <span class="math inline">n</span>
-เล็ก</p></li>
+\right)</span> เช่น <span class="math inline">n = 10^{5}</span> ต้องใช้
+<span class="math inline">10^{10}</span> ช่อง ซึ่งเป็นไปไม่ได้</p></li>
+<li><p>เหมาะกับกราฟหนาแน่นหรือ <span class="math inline">n</span> เล็ก
+(ไม่เกินไม่กี่พัน)</p></li>
 </ul>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span>vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;&gt;</span> adj<span class="op">(</span>n<span class="op">,</span> vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;(</span>n<span class="op">,</span> <span class="dv">0</span><span class="op">));</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>adj<span class="op">[</span>u<span class="op">][</span>v<span class="op">]</span> <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>adj<span class="op">[</span>v<span class="op">][</span>u<span class="op">]</span> <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> <span class="co">// ถ้าเป็น undirected graph</span></span></code></pre>
-<h5 id="adjacency-list">Adjacency list<a class="heading-anchor" href="#adjacency-list" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="adjacency-list">Adjacency list<a class="heading-anchor" href="#adjacency-list" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>เก็บรายชื่อเพื่อนบ้านของแต่ละ vertex</p>
 <ul>
 <li><p>ใช้หน่วยความจำ <span class="math inline">O(V + E)</span></p></li>
 <li><p>เหมาะกับกราฟส่วนใหญ่ในการแข่งขัน</p></li>
-<li><p>เดิน edge ทั้งหมดได้เร็ว</p></li>
+<li><p>ไล่เพื่อนบ้านของ vertex หนึ่งได้เร็ว เพราะไม่ต้องดูคู่ที่ไม่มี edge</p></li>
 </ul>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span>vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;&gt;</span> adj<span class="op">(</span>n<span class="op">);</span></span>
@@ -218,7 +259,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span>vector<span class="op">&lt;</span>pair<span class="op">&lt;</span><span class="dt">int</span><span class="op">,</span> <span class="dt">int</span><span class="op">&gt;&gt;&gt;</span> adj<span class="op">(</span>n<span class="op">);</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>adj<span class="op">[</span>u<span class="op">].</span>push_back<span class="op">({</span>v<span class="op">,</span> w<span class="op">});</span></span></code></pre>
-<h5 id="edge-list">Edge list<a class="heading-anchor" href="#edge-list" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="edge-list">Edge list<a class="heading-anchor" href="#edge-list" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>เก็บ edge ทั้งหมดเป็นรายการ <code>(u, v, w)</code> เหมาะกับอัลกอริทึมที่ไล่ทุก
 edge เช่น Kruskal และ Bellman-Ford</p>
 <pre
@@ -254,7 +295,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#c
 </tr>
 </tbody>
 </table>
-<h4 id="อ่านกราฟจาก-input">อ่านกราฟจาก input<a class="heading-anchor" href="#อ่านกราฟจาก-input" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="อ่านกราฟจาก-input">อ่านกราฟจาก input<a class="heading-anchor" href="#อ่านกราฟจาก-input" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>โจทย์ส่วนใหญ่ให้ <span class="math inline">n</span> (จำนวน vertex) และ
 <span class="math inline">m</span> (จำนวน edge) ตามด้วย edge ทีละบรรทัด</p>
 <pre
@@ -267,12 +308,13 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#c
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  adj<span class="op">[</span>u<span class="op">].</span>push_back<span class="op">(</span>v<span class="op">);</span></span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  adj<span class="op">[</span>v<span class="op">].</span>push_back<span class="op">(</span>u<span class="op">);</span></span>
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<p>ตรวจให้ดีว่าโจทย์ใช้หมายเลข vertex เริ่มที่ 0 หรือ 1</p>
-<h4 id="traversal">Traversal<a class="heading-anchor" href="#traversal" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>ตรวจให้ดีสองเรื่อง: โจทย์ใช้หมายเลข vertex เริ่มที่ 0 หรือ 1 และ edge
+มีทิศทางหรือไม่ (ถ้ามี ให้ลบบรรทัด <code>adj[v].push_back(u)</code>)</p>
+<h2 id="traversal">Traversal<a class="heading-anchor" href="#traversal" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>การเดินสำรวจกราฟ (BFS และ DFS) ใช้เวลา <span class="math inline">O(V +
 E)</span> บน adjacency list อ่านต่อพร้อม widget ให้ลองเดินทีละขั้นในบท Graph
 Algorithm</p>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -299,10 +341,10 @@ href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="2007_set-map.html" class="prev">Set and Map</a>
                 <a href="2011_hash-table.html" class="next">Hash Table</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

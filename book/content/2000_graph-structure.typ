@@ -3,63 +3,70 @@
 
 == Graph Structure
 
-=== คำอธิบาย
+กราฟ (graph) คือโครงสร้างข้อมูลที่เก็บ *ความสัมพันธ์ระหว่างสิ่งของ* ประกอบด้วยสองส่วน
 
-- กราฟเป็นโครงสร้างข้อมูลไม่เชิงเส้น ประกอบด้วย node (vertex) และ edge
-- มีนิยามดังนี้
+- *vertex* หรือ *node* (โหนด): สิ่งของ เช่น เมือง คน หรือเว็บไซต์
+- *edge* (เส้นเชื่อม): ความสัมพันธ์ระหว่างสิ่งของสองชิ้น เช่น ถนนระหว่างเมือง หรือการเป็นเพื่อนกัน
 
-  > A Graph consists of a finite set of vertices (or nodes) and set of Edges which connect a pair of nodes
+เขียนย่อว่า $G = (V, E)$ เมื่อ $V$ คือเซตของ vertex และ $E$ คือเซตของ edge
 
-=== Example
+=== ตัวอย่างกราฟ
 
 #figure(
   image("../assets/diagrams/undirected-graph.svg", width: 82%),
-  caption: [Undirected graph. Original diagram for this guide.],
+  caption: [กราฟไม่มีทิศทางที่มี 5 vertex และ 7 edge],
 )
 
-- ในกราฟด้านบนประกอบด้วย set of vertices $V = {0,1,2,3,4}$ และ set of edges $E = {01, 12, 23, 34, 04, 14, 13}$.
-- กราฟสามารถใช้ในการแก้ปัญหาจริงได้หลายปัญหา
-- กราฟสามารถใช้แสดงแทนเครือข่าย
-- เช่น เส้นทางในเมือง หรือเครือข่ายโทรศัพท์ หรือวงจรไฟฟ้า เป็นต้น
-- กราฟถูกใช้ใน social network เช่น LinkedIn และ Facebook
-- เช่น ใน Facebook บุคคลเป็น node ที่เก็บข้อมูลไอดี ชื่อ เพศ ต่าง ๆ และเชื่อมกันด้วยเส้นเชื่อมประเภทต่าง ๆ เช่น การเป็นเพื่อน
+กราฟนี้มี $V = {0, 1, 2, 3, 4}$ และ $E = {01, 12, 23, 34, 04, 03, 14}$ โดย $01$ หมายถึง edge ระหว่าง vertex 0 กับ 1
+ตำแหน่งที่วาดไม่มีความหมาย กราฟเดียวกันวาดได้หลายแบบ สิ่งที่สำคัญคือ *ใครเชื่อมกับใคร*
 
-=== Type
+โจทย์มักไม่บอกตรง ๆ ว่าเป็นกราฟ ให้ถามตัวเองว่าอะไรคือ vertex และอะไรคือ edge
 
-Interactive reference: Introduction to Graphs by CS Academy #footnote[https://csacademy.com/lesson/introduction_to_graphs/]
-- Undirected graph
-- Directed graph
-- Weighted graph คือกราฟที่ edge มีค่าน้ำหนัก เช่น ระยะทางหรือค่าใช้จ่าย
-- Unweighted graph คือกราฟที่ edge ทุกเส้นนับเท่ากัน
-- Simple graph คือไม่มี self-loop และไม่มี edge ซ้ำระหว่างคู่เดิม
+#table(
+  columns: 3,
+  header([สถานการณ์], [vertex], [edge]),
+  [แผนที่ถนน], [เมือง], [ถนน],
+  [social network], [คน], [การเป็นเพื่อน],
+  [ตารางเขาวงกต], [ช่องที่เดินได้], [ช่องที่อยู่ติดกัน],
+  [วิชาที่ต้องเรียนก่อน], [วิชา], [วิชาหนึ่งต้องเรียนก่อนอีกวิชา],
+)
 
-=== Terminology
+=== ชนิดของกราฟ
 
-- vertex หรือ node: จุดในกราฟ
-- edge: เส้นเชื่อมระหว่าง vertex
-- degree: จำนวน edge ที่ติดกับ vertex หนึ่ง
-- path: ลำดับของ vertex ที่เดินตาม edge ได้
-- cycle: path ที่เริ่มและจบที่ vertex เดิม
-- connected component: กลุ่ม vertex ที่เดินถึงกันได้
+- *Undirected graph*: edge ไม่มีทิศทาง ถ้าไปจาก $u$ ถึง $v$ ได้ก็กลับได้ เช่น ถนนสองทาง
+- *Directed graph*: edge มีทิศทาง $u -> v$ ไปได้ทางเดียว เช่น ถนนวันเวย์ หรือการกดติดตาม
+- *Weighted graph*: edge มีค่าน้ำหนัก เช่น ระยะทางหรือค่าใช้จ่าย
+- *Unweighted graph*: edge ทุกเส้นนับเท่ากัน
+- *Simple graph*: ไม่มี self-loop (edge จาก vertex ไปหาตัวเอง) และไม่มี edge ซ้ำระหว่างคู่เดิม
 
-ในกราฟมีทิศทางจะมีคำว่า indegree และ outdegree
+ลองวาดกราฟเองได้ที่ Introduction to Graphs ของ CS Academy #footnote[https://csacademy.com/lesson/introduction_to_graphs/]
 
-- indegree: จำนวน edge ที่ชี้เข้ามา
-- outdegree: จำนวน edge ที่ชี้ออกไป
+=== คำศัพท์
 
-=== Representation
+- *degree*: จำนวน edge ที่ติดกับ vertex หนึ่ง (ในรูปด้านบน vertex 0 มี degree 3)
+- *path*: ลำดับของ vertex ที่เดินตาม edge ได้ เช่น $2, 1, 4$
+- *cycle*: path ที่เริ่มและจบที่ vertex เดิมโดยไม่ใช้ edge ซ้ำ เช่น $0, 1, 4, 0$
+- *connected component*: กลุ่ม vertex ที่เดินถึงกันได้ทั้งหมด
+- *tree*: กราฟที่ connected และไม่มี cycle มี edge พอดี $|V| - 1$ เส้น
 
-Interactive reference: Graph Representation by CS Academy #footnote[https://csacademy.com/lesson/graph_representation/]
-- adjacency matrix
-- adjacency list
+ในกราฟไม่มีทิศทาง ผลรวม degree ของทุก vertex เท่ากับ $2|E|$ เสมอ เพราะ edge แต่ละเส้นถูกนับจากปลายทั้งสองข้าง
+
+ในกราฟมีทิศทาง degree แยกเป็นสองแบบ
+
+- *indegree*: จำนวน edge ที่ชี้เข้ามา
+- *outdegree*: จำนวน edge ที่ชี้ออกไป
+
+=== การเก็บกราฟ (representation)
+
+มีสามวิธีหลัก แต่ละวิธีเร็วในงานต่างกัน (ลองเล่นได้ที่ Graph Representation ของ CS Academy #footnote[https://csacademy.com/lesson/graph_representation/])
 
 ==== Adjacency matrix
 
 ใช้ตาราง $n times n$ เก็บว่า edge ระหว่างคู่ vertex มีหรือไม่
 
 - ตรวจว่ามี edge จาก $u$ ไป $v$ ได้ใน $O(1)$
-- ใช้หน่วยความจำ $O(n^2)$
-- เหมาะกับกราฟหนาแน่นหรือ $n$ เล็ก
+- ใช้หน่วยความจำ $O(n^2)$ เช่น $n = 10^5$ ต้องใช้ $10^10$ ช่อง ซึ่งเป็นไปไม่ได้
+- เหมาะกับกราฟหนาแน่นหรือ $n$ เล็ก (ไม่เกินไม่กี่พัน)
 
 ```cpp
 vector<vector<int>> adj(n, vector<int>(n, 0));
@@ -73,7 +80,7 @@ adj[v][u] = 1; // ถ้าเป็น undirected graph
 
 - ใช้หน่วยความจำ $O(V+E)$
 - เหมาะกับกราฟส่วนใหญ่ในการแข่งขัน
-- เดิน edge ทั้งหมดได้เร็ว
+- ไล่เพื่อนบ้านของ vertex หนึ่งได้เร็ว เพราะไม่ต้องดูคู่ที่ไม่มี edge
 
 ```cpp
 vector<vector<int>> adj(n);
@@ -121,7 +128,7 @@ for (int i = 0; i < m; i++) {
 }
 ```
 
-ตรวจให้ดีว่าโจทย์ใช้หมายเลข vertex เริ่มที่ 0 หรือ 1
+ตรวจให้ดีสองเรื่อง: โจทย์ใช้หมายเลข vertex เริ่มที่ 0 หรือ 1 และ edge มีทิศทางหรือไม่ (ถ้ามี ให้ลบบรรทัด `adj[v].push_back(u)`)
 
 === Traversal
 
