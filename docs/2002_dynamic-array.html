@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="dynamic-array">Dynamic Array<a class="heading-anchor" href="#dynamic-array" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="dynamic-array">Dynamic Array<a class="heading-anchor" href="#dynamic-array" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#คำอธิบาย">คำอธิบาย</a></li>
                     <li><a href="#การเพิ่มข้อมูล-push_back">การเพิ่มข้อมูล (push_back)</a></li>
@@ -123,7 +128,7 @@
                     <li><a href="#โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)</a></li>
                 </ul>
             </nav>
-<h4 id="คำอธิบาย">คำอธิบาย<a class="heading-anchor" href="#คำอธิบาย" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="คำอธิบาย">คำอธิบาย<a class="heading-anchor" href="#คำอธิบาย" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Array ธรรมดาต้องกำหนดขนาดตอนประกาศ <strong>Dynamic array</strong> คือ
 array ที่ขยายขนาดได้เองเมื่อใส่ข้อมูลเพิ่ม ใน C++ คือ <code>vector</code> นั่นเอง</p>
 <p>ภายในจะเก็บค่าสองค่า</p>
@@ -132,7 +137,7 @@ array ที่ขยายขนาดได้เองเมื่อใส�
 <li><p><strong>capacity</strong>: จำนวนช่องที่จองไว้แล้ว (<span
 class="math inline">\geq</span> size)</p></li>
 </ul>
-<h4 id="การเพิ่มข้อมูล-push_back">การเพิ่มข้อมูล (push_back)<a class="heading-anchor" href="#การเพิ่มข้อมูล-push_back" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="การเพิ่มข้อมูล-push_back">การเพิ่มข้อมูล (push_back)<a class="heading-anchor" href="#การเพิ่มข้อมูล-push_back" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>ถ้ายังมีช่องว่าง (size &lt; capacity) ใส่ข้อมูลท้ายสุดได้ทันทีใน <span
 class="math inline">O(1)</span></p></li>
@@ -140,13 +145,13 @@ class="math inline">O(1)</span></p></li>
 แล้วคืนพื้นที่เก่า ครั้งนั้นใช้ <span class="math inline">O(n)</span></p></li>
 </ul>
 <figure>
-<p><img
+<p><img alt="Dynamic array resize."
 src="assets/diagrams/dynamic-array.svg"
 style="width:88.0%" /></p>
 <figcaption><p>Dynamic array resize. Original diagram for this
 guide.</p></figcaption>
 </figure>
-<h5 id="ทำไมต้องขยายเป็นสองเท่า">ทำไมต้องขยายเป็นสองเท่า<a class="heading-anchor" href="#ทำไมต้องขยายเป็นสองเท่า" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="ทำไมต้องขยายเป็นสองเท่า">ทำไมต้องขยายเป็นสองเท่า<a class="heading-anchor" href="#ทำไมต้องขยายเป็นสองเท่า" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ถ้าขยายทีละ 1 ช่อง ทุกการ push จะต้องคัดลอกทั้ง array รวม <span
 class="math inline">1 + 2 + \cdots + (n - 1) = \frac{n(n - 1)}{2}</span>
 ครั้ง เป็น <span class="math inline">O\left( n^{2} \right)</span>
@@ -161,7 +166,7 @@ class="math inline">O(1)</span> ต่อครั้ง</strong> เรีย�
 <p>ลองกด push แล้วสังเกตจำนวนการคัดลอกเฉลี่ยต่อครั้ง จากนั้นเปลี่ยนเป็น “เพิ่มทีละ 1
 ช่อง” แล้ว push 100 ตัวเพื่อเทียบ</p>
 <div class="widget" data-widget="dynamic-array"><noscript><p>เปิด JavaScript เพื่อใช้งานแบบฝึกโต้ตอบนี้</p></noscript></div>
-<h4 id="การลบข้อมูล">การลบข้อมูล<a class="heading-anchor" href="#การลบข้อมูล" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="การลบข้อมูล">การลบข้อมูล<a class="heading-anchor" href="#การลบข้อมูล" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>ลบตัวท้าย (<code>pop_back</code>) เป็น <span
 class="math inline">O(1)</span> แค่ลด size</p></li>
@@ -171,13 +176,13 @@ class="math inline">O(n)</span></p></li>
 แต่ในการแข่งขันไม่จำเป็น</p></li>
 </ul>
 <figure>
-<p><img
+<p><img alt="Deleting an array element by shifting later elements left."
 src="assets/diagrams/array-delete.svg"
 style="width:88.0%" /></p>
 <figcaption><p>Deleting an array element by shifting later elements
 left. Original diagram for this guide.</p></figcaption>
 </figure>
-<h4 id="เขียน-dynamic-array-เอง">เขียน dynamic array เอง<a class="heading-anchor" href="#เขียน-dynamic-array-เอง" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="เขียน-dynamic-array-เอง">เขียน dynamic array เอง<a class="heading-anchor" href="#เขียน-dynamic-array-เอง" aria-hidden="true" tabindex="-1">#</a></h2>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;bits/stdc++.h&gt;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> <span class="kw">namespace</span> std<span class="op">;</span></span>
@@ -217,7 +222,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 <span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  removeAt<span class="op">(</span><span class="dv">1</span><span class="op">);</span></span>
 <span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  print<span class="op">();</span>        <span class="co">// cap = 8, cnt = 3: 1 3 4</span></span>
 <span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h4 id="vector-ใน-stl">vector ใน STL<a class="heading-anchor" href="#vector-ใน-stl" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="vector-ใน-stl">vector ใน STL<a class="heading-anchor" href="#vector-ใน-stl" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ในการแข่งขันใช้ <code>vector</code> ได้เลย มีพฤติกรรมเดียวกันทุกอย่าง</p>
 <table>
 <thead>
@@ -250,7 +255,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 </tr>
 </tbody>
 </table>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -266,10 +271,10 @@ Set</a> และ <a
 href="https://programming.in.th/">programming.in.th</a></p>
 
 <script defer src="assets/widgets/dynamic-array.js"></script>
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="2001_linked-list.html" class="prev">Linked List</a>
                 <a href="2004_binary-tree.html" class="next">Binary Tree</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

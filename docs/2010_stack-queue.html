@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="stack-queue">Stack &amp; Queue<a class="heading-anchor" href="#stack-queue" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="stack-queue">Stack &amp; Queue<a class="heading-anchor" href="#stack-queue" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#stack">Stack</a></li>
                     <li><a href="#queue">Queue</a></li>
@@ -128,13 +133,13 @@
 เป็น <span class="math inline">O(1)</span>
 และตรงกับลักษณะของโจทย์หลายประเภท</p>
 <figure>
-<p><img
+<p><img alt="Stack and queue behavior."
 src="assets/diagrams/stack-queue.svg"
 style="width:88.0%" /></p>
 <figcaption><p>Stack and queue behavior. Original diagram for this
 guide.</p></figcaption>
 </figure>
-<h4 id="stack">Stack<a class="heading-anchor" href="#stack" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="stack">Stack<a class="heading-anchor" href="#stack" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Stack (กองซ้อน) ทำงานแบบ <strong>LIFO</strong> (Last In, First Out):
 ข้อมูลที่ใส่หลังสุดถูกนำออกก่อน เหมือนกองจาน เพิ่มและหยิบได้เฉพาะใบบนสุด
 (<strong>top</strong>)</p>
@@ -157,7 +162,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 stack</p>
 <p>ห้าม <code>top()</code> หรือ <code>pop()</code> ตอน stack ว่าง (runtime
 error) ให้เช็ค <code>st.empty()</code> ก่อนเสมอ</p>
-<h4 id="queue">Queue<a class="heading-anchor" href="#queue" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="queue">Queue<a class="heading-anchor" href="#queue" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Queue (แถวคอย) ทำงานแบบ <strong>FIFO</strong> (First In, First Out):
 ข้อมูลที่เข้าก่อนออกก่อน เหมือนแถวซื้อของ เข้าทางท้าย (<strong>back/rear</strong>)
 ออกทางหน้า (<strong>front</strong>)</p>
@@ -208,7 +213,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
 </tr>
 </tbody>
 </table>
-<h4 id="deque">Deque<a class="heading-anchor" href="#deque" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="deque">Deque<a class="heading-anchor" href="#deque" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><code>deque</code> (double-ended queue) เพิ่มและนำออกได้
 <strong>ทั้งสองด้าน</strong> ใน <span class="math inline">O(1)</span>
 และเข้าถึง <code>dq[i]</code> ได้เหมือน vector</p>
@@ -219,8 +224,8 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#c
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>dq<span class="op">.</span>push_front<span class="op">(</span><span class="dv">0</span><span class="op">);</span>  <span class="co">// 0 1 2</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>dq<span class="op">.</span>pop_back<span class="op">();</span>     <span class="co">// 0 1</span></span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>dq<span class="op">.</span>pop_front<span class="op">();</span>    <span class="co">// 1</span></span></code></pre>
-<h4 id="การประยุกต์ใช้">การประยุกต์ใช้<a class="heading-anchor" href="#การประยุกต์ใช้" aria-hidden="true" tabindex="-1">#</a></h4>
-<h5 id="ตรวจวงเล็บ">ตรวจวงเล็บ<a class="heading-anchor" href="#ตรวจวงเล็บ" aria-hidden="true" tabindex="-1">#</a></h5>
+<h2 id="การประยุกต์ใช้">การประยุกต์ใช้<a class="heading-anchor" href="#การประยุกต์ใช้" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="ตรวจวงเล็บ">ตรวจวงเล็บ<a class="heading-anchor" href="#ตรวจวงเล็บ" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ข้อความ <code>{[()()]}</code> มีวงเล็บถูกต้องหรือไม่ อ่านทีละตัว
 ถ้าเป็นวงเล็บเปิดให้ push ถ้าเป็นวงเล็บปิดต้องคู่กับตัวบนสุดของ stack แล้ว pop เมื่ออ่านจบ
 stack ต้องว่าง (เลือกโหมด “ตรวจวงเล็บด้วย stack” ใน widget
@@ -241,7 +246,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#c
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> st<span class="op">.</span>empty<span class="op">();</span></span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h5 id="monotonic-stack-ค่าที่น้อยกว่าตัวแรกทางซ้าย">Monotonic stack: ค่าที่น้อยกว่าตัวแรกทางซ้าย<a class="heading-anchor" href="#monotonic-stack-ค่าที่น้อยกว่าตัวแรกทางซ้าย" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="monotonic-stack-ค่าที่น้อยกว่าตัวแรกทางซ้าย">Monotonic stack: ค่าที่น้อยกว่าตัวแรกทางซ้าย<a class="heading-anchor" href="#monotonic-stack-ค่าที่น้อยกว่าตัวแรกทางซ้าย" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>โจทย์: สำหรับแต่ละตำแหน่ง <span class="math inline">i</span> หาตำแหน่ง
 <span class="math inline">j &lt; i</span> ที่ใกล้ที่สุดซึ่ง
 <code>a[j] &lt; a[i]</code> วิธีตรง ๆ ใช้ <span class="math inline">O\left(
@@ -255,7 +260,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#c
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> answer <span class="op">=</span> st<span class="op">.</span>empty<span class="op">()</span> <span class="op">?</span> <span class="op">-</span><span class="dv">1</span> <span class="op">:</span> st<span class="op">.</span>back<span class="op">();</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  st<span class="op">.</span>push_back<span class="op">(</span>i<span class="op">);</span></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h5 id="sliding-window-minimum-ด้วย-deque">Sliding window minimum ด้วย deque<a class="heading-anchor" href="#sliding-window-minimum-ด้วย-deque" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="sliding-window-minimum-ด้วย-deque">Sliding window minimum ด้วย deque<a class="heading-anchor" href="#sliding-window-minimum-ด้วย-deque" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>หาค่าน้อยสุดของทุกช่วงยาว <span class="math inline">k</span> ที่ติดกัน: เก็บ
 index ใน deque โดยค่ายังเรียงจากน้อยไปมาก ตัวหน้าสุดคือค่าน้อยสุดของ window ปัจจุบัน
 ใช้เวลา <span class="math inline">O(n)</span></p>
@@ -267,24 +272,24 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#c
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>dq<span class="op">.</span>front<span class="op">()</span> <span class="op">&lt;=</span> i <span class="op">-</span> k<span class="op">)</span> dq<span class="op">.</span>pop_front<span class="op">();</span>  <span class="co">// หลุดออกจาก window แล้ว</span></span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>i <span class="op">&gt;=</span> k <span class="op">-</span> <span class="dv">1</span><span class="op">)</span> cout <span class="op">&lt;&lt;</span> a<span class="op">[</span>dq<span class="op">.</span>front<span class="op">()]</span> <span class="op">&lt;&lt;</span> <span class="ch">&#39; &#39;</span><span class="op">;</span></span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h5 id="queue-ในการจำลองและ-bfs">Queue ในการจำลองและ BFS<a class="heading-anchor" href="#queue-ในการจำลองและ-bfs" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="queue-ในการจำลองและ-bfs">Queue ในการจำลองและ BFS<a class="heading-anchor" href="#queue-ในการจำลองและ-bfs" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Queue เหมาะกับการจำลองสิ่งที่ “มาก่อนได้ก่อน” และเป็นหัวใจของ BFS ในบท Graph
 Algorithm</p>
-<h4 id="ลองคิด">ลองคิด<a class="heading-anchor" href="#ลองคิด" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ลองคิด">ลองคิด<a class="heading-anchor" href="#ลองคิด" aria-hidden="true" tabindex="-1">#</a></h2>
 <ol>
 <li><p>push 1, 2, 3 แล้ว pop หนึ่งครั้ง แล้ว push 4 ถ้าเป็น stack จะเหลืออะไร
 ถ้าเป็น queue จะเหลืออะไร</p></li>
 <li><p>ทำไม monotonic stack จึงเป็น <span class="math inline">O(n)</span>
 ทั้งที่มี <code>while</code> ซ้อนอยู่ใน <code>for</code></p></li>
 </ol>
-<h5 id="เฉลย">เฉลย<a class="heading-anchor" href="#เฉลย" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="เฉลย">เฉลย<a class="heading-anchor" href="#เฉลย" aria-hidden="true" tabindex="-1">#</a></h3>
 <ol>
 <li><p>Stack: 1 2 4 (4 อยู่บนสุด) Queue: 2 3 4 (2 อยู่หน้าสุด)</p></li>
 <li><p>แต่ละ index ถูก push หนึ่งครั้งและ pop ได้ไม่เกินหนึ่งครั้ง จำนวนรอบของ
 <code>while</code> รวมทั้งโปรแกรมจึงไม่เกิน <span
 class="math inline">n</span> (amortized analysis)</p></li>
 </ol>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -300,10 +305,10 @@ Set</a> และ <a
 href="https://programming.in.th/">programming.in.th</a></p>
 
 <script defer src="assets/widgets/stack-queue.js"></script>
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="2005_big-o-notation.html" class="prev">Big O Notation</a>
                 <a href="2001_linked-list.html" class="next">Linked List</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

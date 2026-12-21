@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="hash-table">Hash Table<a class="heading-anchor" href="#hash-table" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="hash-table">Hash Table<a class="heading-anchor" href="#hash-table" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#idea">Idea</a></li>
                     <li><a href="#polynomial-hashing">Polynomial hashing</a></li>
@@ -125,7 +130,7 @@
                     <li><a href="#โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)</a></li>
                 </ul>
             </nav>
-<h4 id="idea">Idea<a class="heading-anchor" href="#idea" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="idea">Idea<a class="heading-anchor" href="#idea" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>hash table เป็นโครงสร้างข้อมูลสำหรับเก็บคู่ key-value (dictionary) ที่ค้นหา
 เพิ่ม และลบได้เฉลี่ย <span class="math inline">O(1)</span></p></li>
@@ -133,7 +138,7 @@
 แล้วเก็บข้อมูลไว้ที่ช่องนั้น</p></li>
 </ul>
 <figure>
-<p><img
+<p><img alt="Hash table with chaining."
 src="assets/diagrams/hash-table.svg"
 style="width:88.0%" /></p>
 <figcaption><p>Hash table with chaining. Original diagram for this
@@ -157,7 +162,7 @@ index = hash % array_size // mod ค่า hash ด้วย array_size เพ�
 class="math inline">\left\lbrack 0,\text{ array\_size} - 1
 \right\rbrack</span></p></li>
 </ul>
-<h4 id="polynomial-hashing">Polynomial hashing<a class="heading-anchor" href="#polynomial-hashing" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="polynomial-hashing">Polynomial hashing<a class="heading-anchor" href="#polynomial-hashing" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>ตัวอย่าง hash function หนึ่งคือ polynomial hashing
 ซึ่งมีลักษณะดังนี้</p></li>
@@ -172,7 +177,7 @@ s\lbrack 1\rbrack A^{n - 2} + \cdots + s\lbrack n - 1\rbrack A^{0}
 <li><p>และ <strong>A</strong>, <strong>B</strong>
 เป็นค่าคงที่ที่เรากำหนด</p></li>
 </ul>
-<h5 id="ตัวอย่าง">ตัวอย่าง<a class="heading-anchor" href="#ตัวอย่าง" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="ตัวอย่าง">ตัวอย่าง<a class="heading-anchor" href="#ตัวอย่าง" aria-hidden="true" tabindex="-1">#</a></h3>
 <ul>
 <li><p>คำว่า ALLEY จะมีค่าดังตาราง</p></li>
 </ul>
@@ -206,7 +211,7 @@ s\lbrack 1\rbrack A^{n - 2} + \cdots + s\lbrack n - 1\rbrack A^{0}
 <ul>
 <li><p>เราก็สามารถกำหนดได้ว่าคำว่า ALLEY ควรจะอยู่ช่องที่ 52</p></li>
 </ul>
-<h4 id="ตัวอย่างโปรแกรม">ตัวอย่างโปรแกรม<a class="heading-anchor" href="#ตัวอย่างโปรแกรม" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ตัวอย่างโปรแกรม">ตัวอย่างโปรแกรม<a class="heading-anchor" href="#ตัวอย่างโปรแกรม" aria-hidden="true" tabindex="-1">#</a></h2>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;bits/stdc++.h&gt;</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -234,7 +239,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#c
 <span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
 <p>ได้ output แบบนี้</p>
 <pre><code>Hash value of ALLEY is 52</code></pre>
-<h5 id="ข้อสังเกต">ข้อสังเกต<a class="heading-anchor" href="#ข้อสังเกต" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="ข้อสังเกต">ข้อสังเกต<a class="heading-anchor" href="#ข้อสังเกต" aria-hidden="true" tabindex="-1">#</a></h3>
 <ul>
 <li><p>hash function ควรจะเป็น deterministic function
 ซึ่งหมายความว่าถึงเราจะรันกี่ครั้งก็ควรจะได้ค่าเดิมเสมอ</p></li>
@@ -243,22 +248,22 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#c
 <li><p>ตัวอย่างของ nondeterministic function คือการ random ค่าขึ้นมา
 ทำให้ไม่มีการการันตีว่ารันสองครั้งแล้วจะได้ค่าเดิม</p></li>
 </ul>
-<h4 id="collision">Collision<a class="heading-anchor" href="#collision" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="collision">Collision<a class="heading-anchor" href="#collision" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ค่า hash ของ key ที่ต่างกันอาจได้ index เดียวกัน เรียกว่า
 <strong>collision</strong> เช่น ถ้า hash(“John Smith”) และ hash(“Sandra
 Dee”) เท่ากัน ทั้งสองต้องอยู่ช่องเดียวกัน collision หลีกเลี่ยงไม่ได้เพราะจำนวน key
 ที่เป็นไปได้มากกว่าจำนวนช่อง จึงต้องมีวิธีจัดการ</p>
-<h5 id="separate-chaining">Separate chaining<a class="heading-anchor" href="#separate-chaining" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="separate-chaining">Separate chaining<a class="heading-anchor" href="#separate-chaining" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>แต่ละช่องเก็บเป็น list ของทุก key ที่ hash มาลงช่องนั้น การค้นหาต้องไล่ list
 ในช่องนั้น</p>
-<h5 id="open-addressing-linear-probing">Open addressing (linear probing)<a class="heading-anchor" href="#open-addressing-linear-probing" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="open-addressing-linear-probing">Open addressing (linear probing)<a class="heading-anchor" href="#open-addressing-linear-probing" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>แต่ละช่องเก็บได้ key เดียว ถ้าช่องที่คำนวณได้ไม่ว่าง ให้ขยับไปช่องถัดไปเรื่อย ๆ
 จนเจอช่องว่าง การค้นหาเดินแบบเดียวกันและหยุดเมื่อเจอ key หรือเจอช่องว่าง</p>
 <p>ลอง insert และ search ทั้งสองวิธี แล้วเลือกตัวอย่าง “ชนกันเยอะ” (7, 14, 21, 28
 หาร 7 ลงตัวจึงลงช่อง 0 ทั้งหมด ส่วน 3 แสดงว่า key อื่นก็โดนกลุ่มนี้ขวางได้) เพื่อดูว่า key
 กองรวมกันอย่างไร</p>
 <div class="widget" data-widget="hash-table"><noscript><p>เปิด JavaScript เพื่อใช้งานแบบฝึกโต้ตอบนี้</p></noscript></div>
-<h4 id="เปรียบเทียบ">เปรียบเทียบ<a class="heading-anchor" href="#เปรียบเทียบ" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="เปรียบเทียบ">เปรียบเทียบ<a class="heading-anchor" href="#เปรียบเทียบ" aria-hidden="true" tabindex="-1">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -297,7 +302,7 @@ function กระจายดีและ <span class="math inline">\alpha</spa
 ทุก operation จะเป็น <strong>เฉลี่ย</strong> <span
 class="math inline">O(1)</span> ตารางที่ใช้จริงจึงขยายขนาดเมื่อ <span
 class="math inline">\alpha</span> สูงเกินไป (คล้าย dynamic array)</p>
-<h4 id="hash-table-ใน-stl">Hash table ใน STL<a class="heading-anchor" href="#hash-table-ใน-stl" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="hash-table-ใน-stl">Hash table ใน STL<a class="heading-anchor" href="#hash-table-ใน-stl" aria-hidden="true" tabindex="-1">#</a></h2>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>unordered_map<span class="op">&lt;</span>string<span class="op">,</span> <span class="dt">int</span><span class="op">&gt;</span> cnt<span class="op">;</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>cnt<span class="op">[</span><span class="st">&quot;apple&quot;</span><span class="op">]++;</span></span>
@@ -307,7 +312,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#c
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>seen<span class="op">.</span>insert<span class="op">(</span><span class="dv">42</span><span class="op">);</span></span></code></pre>
 <p>ใช้งานเหมือน <code>map</code> และ <code>set</code> แต่ไม่เรียงลำดับ
 และเร็วกว่าเฉลี่ย <span class="math inline">O(1)</span></p>
-<h5 id="ระวัง-anti-hash-test">ระวัง anti-hash test<a class="heading-anchor" href="#ระวัง-anti-hash-test" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="ระวัง-anti-hash-test">ระวัง anti-hash test<a class="heading-anchor" href="#ระวัง-anti-hash-test" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>hash ของจำนวนเต็มใน STL คือค่าเดิม ผู้ตั้งโจทย์จึงสร้าง input ให้ทุก key ชนกันได้
 ทำให้ <code>unordered_map</code> ช้าเป็น <span
 class="math inline">O(n)</span> ต่อครั้ง (เกิดจริงบน Codeforces) ถ้ากังวลให้ใช้
@@ -327,14 +332,14 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#c
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>unordered_map<span class="op">&lt;</span><span class="dt">long</span> <span class="dt">long</span><span class="op">,</span> <span class="dt">int</span><span class="op">,</span> SafeHash<span class="op">&gt;</span> safeMap<span class="op">;</span></span></code></pre>
-<h4 id="string-hashing">String hashing<a class="heading-anchor" href="#string-hashing" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="string-hashing">String hashing<a class="heading-anchor" href="#string-hashing" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Polynomial hash ไม่ได้ใช้แค่ทำตาราง ยังใช้ <strong>เทียบ string ได้ใน <span
 class="math inline">O(1)</span></strong> ถ้าคำนวณ hash ของทุก prefix ไว้ก่อน
 ซึ่งเป็นพื้นฐานของ Rabin-Karp สำหรับค้นหา pattern ใน string (ดูบท Ad-hoc)
 ในการใช้จริงควรใช้ modulo เป็นจำนวนเฉพาะขนาดใหญ่ เช่น <span
 class="math inline">10^{9} + 7</span> และ <span
 class="math inline">A</span> ที่สุ่ม เพื่อให้โอกาสชนกันน้อยมาก</p>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -350,10 +355,10 @@ Set</a> และ <a
 href="https://programming.in.th/">programming.in.th</a></p>
 
 <script defer src="assets/widgets/hash-table.js"></script>
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="2000_graph-structure.html" class="prev">Graph Structure</a>
                 <a href="2009_review.html" class="next">Review</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

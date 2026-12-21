@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="dynamic-programming-ขั้นสูง">Dynamic Programming ขั้นสูง<a class="heading-anchor" href="#dynamic-programming-ขั้นสูง" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="dynamic-programming-ขั้นสูง">Dynamic Programming ขั้นสูง<a class="heading-anchor" href="#dynamic-programming-ขั้นสูง" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#กรอบความคิด-srtbot">กรอบความคิด SRTBOT</a></li>
                     <li><a href="#grid-paths">Grid paths</a></li>
@@ -128,7 +133,7 @@
 <p>บทนี้ต่อจากบท Dynamic Programming ซึ่งปูพื้นเรื่อง memoization, tabulation,
 coin change และ LIS ไว้แล้ว ที่นี่จะเพิ่ม DP ที่มี state สองมิติขึ้นไป
 และกรอบความคิดสำหรับออกแบบ DP ใหม่ ๆ</p>
-<h4 id="กรอบความคิด-srtbot">กรอบความคิด SRTBOT<a class="heading-anchor" href="#กรอบความคิด-srtbot" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="กรอบความคิด-srtbot">กรอบความคิด SRTBOT<a class="heading-anchor" href="#กรอบความคิด-srtbot" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>กรอบนี้มาจากวิชา MIT 6.006 ใช้ตรวจว่า DP ที่ออกแบบครบทุกส่วน</p>
 <ul>
 <li><p><strong>Subproblem</strong>: นิยามปัญหาย่อย เช่น
@@ -143,7 +148,7 @@ coin change และ LIS ไว้แล้ว ที่นี่จะเพ�
 <li><p><strong>Time</strong>: (จำนวน state) <span
 class="math inline">\times</span> (เวลาต่อ transition)</p></li>
 </ul>
-<h4 id="grid-paths">Grid paths<a class="heading-anchor" href="#grid-paths" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="grid-paths">Grid paths<a class="heading-anchor" href="#grid-paths" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>นับจำนวนทางเดินจากมุมซ้ายบนไปมุมขวาล่างของตาราง <span class="math inline">n
 \times n</span> โดยเดินได้แค่ขวาหรือลง และห้ามผ่านช่องที่เป็น <code>*</code></p>
 <ul>
@@ -169,7 +174,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">// คำตอบ dp[n-1][n-1]</span></span></code></pre>
-<h4 id="0-1-knapsack">0/1 Knapsack<a class="heading-anchor" href="#0-1-knapsack" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="0-1-knapsack">0/1 Knapsack<a class="heading-anchor" href="#0-1-knapsack" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>มีของ <span class="math inline">n</span> ชิ้น ชิ้นที่ <span
 class="math inline">i</span> หนัก <span class="math inline">w_{i}</span>
 มีมูลค่า <span class="math inline">v_{i}</span> ใส่กระเป๋าที่รับน้ำหนักได้ <span
@@ -200,7 +205,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
 <p>ถ้าวน <span class="math inline">c</span> จากน้อยไปมาก จะได้
 <strong>unbounded knapsack</strong> (เลือกชิ้นเดิมได้ไม่จำกัด)
 ซึ่งเป็นอีกโจทย์หนึ่ง</p>
-<h4 id="edit-distance">Edit distance<a class="heading-anchor" href="#edit-distance" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="edit-distance">Edit distance<a class="heading-anchor" href="#edit-distance" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>แปลงข้อความ <span class="math inline">a</span> เป็น <span
 class="math inline">b</span> ด้วยการ <strong>เพิ่ม</strong>,
 <strong>ลบ</strong> หรือ <strong>แทน</strong> ตัวอักษรทีละตัว
@@ -239,7 +244,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#c
 <p><strong>Longest common subsequence</strong> (LCS) ใช้ตารางแบบเดียวกัน:
 ถ้าตัวอักษรตรงกันได้ <code>dp[i-1][j-1] + 1</code> ไม่เช่นนั้น
 <code>max(dp[i-1][j], dp[i][j-1])</code></p>
-<h4 id="interval-dp">Interval DP<a class="heading-anchor" href="#interval-dp" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="interval-dp">Interval DP<a class="heading-anchor" href="#interval-dp" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>เมื่อปัญหาย่อยคือ <strong>ช่วง</strong> <span class="math inline">\lbrack
 l,r\rbrack</span> ของ array และปัญหาใหญ่สร้างจากช่วงที่สั้นกว่า</p>
 <p>ตัวอย่าง (Removal Game): มีเลขเรียงกัน ผู้เล่นสองคนผลัดกันหยิบเลขจากหัวหรือท้าย
@@ -270,7 +275,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#c
 <p>Time <span class="math inline">O\left( n^{2} \right)</span> ถ้า
 transition ต้องลองจุดแบ่งทุกจุดในช่วง (เช่น matrix chain multiplication) จะเป็น
 <span class="math inline">O\left( n^{3} \right)</span></p>
-<h4 id="bitmask-dp">Bitmask DP<a class="heading-anchor" href="#bitmask-dp" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="bitmask-dp">Bitmask DP<a class="heading-anchor" href="#bitmask-dp" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>เมื่อ state ต้องจำว่า <strong>เลือกอะไรไปแล้วบ้าง</strong> จากของไม่เกินประมาณ
 20 ชิ้น ให้แทนเซตด้วยบิตของจำนวนเต็ม <code>mask</code> (บิตที่ <span
 class="math inline">i</span> เป็น 1 แปลว่าเลือกชิ้นที่ <span
@@ -278,7 +283,7 @@ class="math inline">i</span> แล้ว) มี state <span
 class="math inline">2^{n}</span> แบบ ตัวอย่าง Hamiltonian path ใช้
 <code>dp[mask][v]</code> ดูได้ในบท Paths and Circuits และ Travelling
 Salesman ใช้ state เดียวกันแต่เก็บระยะทางน้อยสุด</p>
-<h4 id="เคล็ดลับ">เคล็ดลับ<a class="heading-anchor" href="#เคล็ดลับ" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="เคล็ดลับ">เคล็ดลับ<a class="heading-anchor" href="#เคล็ดลับ" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>ถ้าคิด transition ไม่ออก ลองถามว่า “การตัดสินใจ <strong>สุดท้าย</strong>
 คืออะไร” (ของชิ้นสุดท้าย ตัวอักษรสุดท้าย ก้าวสุดท้าย)</p></li>
@@ -291,7 +296,7 @@ class="math inline">i - 1</span>
 class="math inline">10^{5} \times 10^{5}</span>
 ใหญ่เกินหน่วยความจำแน่นอน</p></li>
 </ul>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -313,10 +318,10 @@ Set</a> และ <a
 href="https://programming.in.th/">programming.in.th</a></p>
 
 <script defer src="assets/widgets/edit-distance.js"></script>
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="3003_dynamic-programming.html" class="prev">Dynamic Programming</a>
                 <a href="3004_adhoc.html" class="next">Ad-hoc Problems</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

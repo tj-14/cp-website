@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="greedy">Greedy<a class="heading-anchor" href="#greedy" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="greedy">Greedy<a class="heading-anchor" href="#greedy" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#หลักการ">หลักการ</a></li>
                     <li><a href="#ปัญหาการทอนเหรียญ">ปัญหาการทอนเหรียญ</a></li>
@@ -125,7 +130,7 @@
                     <li><a href="#โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)</a></li>
                 </ul>
             </nav>
-<h4 id="หลักการ">หลักการ<a class="heading-anchor" href="#หลักการ" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="หลักการ">หลักการ<a class="heading-anchor" href="#หลักการ" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ปัญหา optimization หลายข้อแก้ได้โดยตัดสินใจทีละขั้น <strong>Greedy</strong>
 คือการเลือกตัวเลือกที่ดูดีที่สุด <strong>ณ ตอนนั้น</strong> เสมอ โดยไม่ย้อนกลับมาเปลี่ยน
 และหวังว่าการเลือกที่ดีที่สุดเฉพาะหน้า (local) จะนำไปสู่คำตอบที่ดีที่สุดโดยรวม
@@ -136,7 +141,7 @@ class="math inline">O\left( n\log n \right)</span>)</p></li>
 <li><p>ข้อเสีย: <strong>ไม่ได้ถูกเสมอไป</strong> greedy
 ที่ดูสมเหตุสมผลหลายแบบให้คำตอบผิด จึงต้องมีเหตุผลหรือพิสูจน์ว่ากฎที่เลือกถูกต้อง</p></li>
 </ul>
-<h4 id="ปัญหาการทอนเหรียญ">ปัญหาการทอนเหรียญ<a class="heading-anchor" href="#ปัญหาการทอนเหรียญ" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ปัญหาการทอนเหรียญ">ปัญหาการทอนเหรียญ<a class="heading-anchor" href="#ปัญหาการทอนเหรียญ" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ต้องการทอนเงิน <span class="math inline">n</span> บาทด้วยเหรียญมูลค่า <span
 class="math inline">c_{1},c_{2},\cdots,c_{k}</span>
 ให้ใช้จำนวนเหรียญน้อยที่สุด</p>
@@ -151,7 +156,7 @@ class="math inline">n = 6</span> greedy ได้ <span class="math inline">4 +
 1 + 1</span> (3 เหรียญ) ขณะที่คำตอบจริงคือ <span class="math inline">3 +
 3</span> (2 เหรียญ) greedy ใช้ได้กับชุดเหรียญบางแบบเท่านั้น กรณีทั่วไปต้องใช้ Dynamic
 Programming (ดูบท Dynamic Programming ซึ่งมี widget เปรียบเทียบทั้งสองวิธี)</p>
-<h4 id="ปัญหาการจัดตารางเวลา-interval-scheduling">ปัญหาการจัดตารางเวลา (interval scheduling)<a class="heading-anchor" href="#ปัญหาการจัดตารางเวลา-interval-scheduling" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ปัญหาการจัดตารางเวลา-interval-scheduling">ปัญหาการจัดตารางเวลา (interval scheduling)<a class="heading-anchor" href="#ปัญหาการจัดตารางเวลา-interval-scheduling" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>มีงาน <span class="math inline">n</span> งาน แต่ละงานมีเวลาเริ่มและเวลาจบ
 ทำได้ทีละงาน ต้องการเลือกงานที่ไม่ชนกันให้ได้ <strong>จำนวนมากที่สุด</strong></p>
 <table>
@@ -206,8 +211,8 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    lastEnd <span class="op">=</span> end<span class="op">;</span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h4 id="พิสูจน์ว่า-greedy-ถูก">พิสูจน์ว่า greedy ถูก<a class="heading-anchor" href="#พิสูจน์ว่า-greedy-ถูก" aria-hidden="true" tabindex="-1">#</a></h4>
-<h5 id="exchange-argument">Exchange argument<a class="heading-anchor" href="#exchange-argument" aria-hidden="true" tabindex="-1">#</a></h5>
+<h2 id="พิสูจน์ว่า-greedy-ถูก">พิสูจน์ว่า greedy ถูก<a class="heading-anchor" href="#พิสูจน์ว่า-greedy-ถูก" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="exchange-argument">Exchange argument<a class="heading-anchor" href="#exchange-argument" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>สมมติว่ามีคำตอบที่ดีที่สุด (optimal) อยู่แล้ว แล้วแสดงว่า <strong>สลับ</strong>
 บางส่วนให้เหมือน greedy ได้โดยคำตอบไม่แย่ลง ทำซ้ำไปเรื่อย ๆ จนได้คำตอบที่ตรงกับ
 greedy และยังดีที่สุด</p>
@@ -218,17 +223,17 @@ class="math inline">o</span> การเปลี่ยน <span class="math in
 เป็น <span class="math inline">g</span> จึงไม่ทำให้ชนกับงานถัดไปในคำตอบ
 จำนวนงานเท่าเดิม ดังนั้นมีคำตอบ optimal ที่เริ่มด้วย <span
 class="math inline">g</span> เสมอ แล้วใช้เหตุผลเดิมกับงานที่เหลือต่อไปได้</p>
-<h5 id="stay-ahead-argument">Stay-ahead argument<a class="heading-anchor" href="#stay-ahead-argument" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="stay-ahead-argument">Stay-ahead argument<a class="heading-anchor" href="#stay-ahead-argument" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>เทียบ greedy กับ optimal หลังตัดสินใจทีละขั้น แล้วพิสูจน์ว่า greedy ไม่เคยตามหลัง
 เช่น หลังเลือกงานไป <span class="math inline">k</span> งาน งานที่ <span
 class="math inline">k</span> ของ greedy จบไม่ช้ากว่างานที่ <span
 class="math inline">k</span> ของ optimal เสมอ</p>
-<h5 id="หา-counterexample-ก่อนเสมอ">หา counterexample ก่อนเสมอ<a class="heading-anchor" href="#หา-counterexample-ก่อนเสมอ" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="หา-counterexample-ก่อนเสมอ">หา counterexample ก่อนเสมอ<a class="heading-anchor" href="#หา-counterexample-ก่อนเสมอ" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ก่อนเขียนโค้ด ให้ลองหาตัวอย่างเล็ก ๆ ที่กฎผิด (เหมือนที่ widget แสดง)
 ถ้าหาไม่เจอหลังลองหลายแบบ ค่อยพยายามพิสูจน์ หรือเขียน brute force มาเทียบผลกับ
 input สุ่ม (stress test)</p>
-<h4 id="greedy-ที่พบบ่อยอีกสองแบบ">Greedy ที่พบบ่อยอีกสองแบบ<a class="heading-anchor" href="#greedy-ที่พบบ่อยอีกสองแบบ" aria-hidden="true" tabindex="-1">#</a></h4>
-<h5 id="จับคู่ด้วยสองตัวชี้-two-pointers">จับคู่ด้วยสองตัวชี้ (two pointers)<a class="heading-anchor" href="#จับคู่ด้วยสองตัวชี้-two-pointers" aria-hidden="true" tabindex="-1">#</a></h5>
+<h2 id="greedy-ที่พบบ่อยอีกสองแบบ">Greedy ที่พบบ่อยอีกสองแบบ<a class="heading-anchor" href="#greedy-ที่พบบ่อยอีกสองแบบ" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="จับคู่ด้วยสองตัวชี้-two-pointers">จับคู่ด้วยสองตัวชี้ (two pointers)<a class="heading-anchor" href="#จับคู่ด้วยสองตัวชี้-two-pointers" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>โจทย์ Ferris Wheel: กระเช้าหนึ่งตัวรับได้ไม่เกิน 2 คนและน้ำหนักรวมไม่เกิน <span
 class="math inline">x</span> ใช้กระเช้าน้อยที่สุดกี่ตัว Sort
 น้ำหนักแล้วพยายามจับคนที่เบาที่สุดคู่กับคนที่หนักที่สุด ถ้าเกิน คนที่หนักที่สุดต้องนั่งคนเดียว</p>
@@ -240,7 +245,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  j<span class="op">--;</span>                                  <span class="co">// คนหนักสุดได้กระเช้าแล้ว</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  gondolas<span class="op">++;</span></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h5 id="เรียงตามเวลาที่ใช้">เรียงตามเวลาที่ใช้<a class="heading-anchor" href="#เรียงตามเวลาที่ใช้" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="เรียงตามเวลาที่ใช้">เรียงตามเวลาที่ใช้<a class="heading-anchor" href="#เรียงตามเวลาที่ใช้" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>โจทย์ Tasks and Deadlines: ทำงานทีละงาน งานที่ <span
 class="math inline">i</span> ใช้เวลา <span
 class="math inline">a_{i}</span> และได้คะแนน <span
@@ -250,7 +255,7 @@ class="math inline">\sum d_{i} - \sum f_{i}</span> ส่วนแรกคง�
 <span class="math inline">\sum f_{i}</span> น้อยสุด ซึ่งได้จากการ
 <strong>ทำงานที่สั้นกว่าก่อน</strong> (exchange argument: ถ้างานยาวอยู่หน้างานสั้น
 สลับกันแล้ว <span class="math inline">\sum f_{i}</span> ลดลง)</p>
-<h4 id="โจทย์ที่มักใช้-greedy">โจทย์ที่มักใช้ greedy<a class="heading-anchor" href="#โจทย์ที่มักใช้-greedy" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ที่มักใช้-greedy">โจทย์ที่มักใช้ greedy<a class="heading-anchor" href="#โจทย์ที่มักใช้-greedy" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>Interval scheduling: เลือกงานที่จบเร็วสุด</p></li>
 <li><p>จำนวนห้องน้อยสุดสำหรับทุกงาน: sweep line หรือ priority queue</p></li>
@@ -259,14 +264,14 @@ class="math inline">\sum d_{i} - \sum f_{i}</span> ส่วนแรกคง�
 Algorithm)</p></li>
 <li><p>Dijkstra: เลือก node ที่ระยะน้อยสุดที่ยังไม่ยืนยัน</p></li>
 </ul>
-<h4 id="checklist">Checklist<a class="heading-anchor" href="#checklist" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="checklist">Checklist<a class="heading-anchor" href="#checklist" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>ระบุให้ชัดว่าต้อง maximize หรือ minimize อะไร</p></li>
 <li><p>เขียนกฎ greedy เป็นประโยคเดียว เช่น “เลือกงานที่จบเร็วสุด”</p></li>
 <li><p>ลองหา counterexample ด้วยตัวอย่างเล็ก ๆ</p></li>
 <li><p>ถ้าต้องพิสูจน์ ลอง exchange argument ก่อน</p></li>
 </ul>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -284,10 +289,10 @@ Set</a> และ <a
 href="https://programming.in.th/">programming.in.th</a></p>
 
 <script defer src="assets/widgets/interval-scheduling.js"></script>
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="2009_review.html" class="prev">Review</a>
                 <a href="3001_array-manipulation.html" class="next">Array Manipulation</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

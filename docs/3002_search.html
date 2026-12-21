@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="search">Search<a class="heading-anchor" href="#search" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="search">Search<a class="heading-anchor" href="#search" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#หลักการ">หลักการ</a></li>
                     <li><a href="#motivation-problem">Motivation problem</a></li>
@@ -126,13 +131,13 @@
                     <li><a href="#โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)</a></li>
                 </ul>
             </nav>
-<h4 id="หลักการ">หลักการ<a class="heading-anchor" href="#หลักการ" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="หลักการ">หลักการ<a class="heading-anchor" href="#หลักการ" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Search คือการลองสำรวจสถานะหรือคำตอบที่เป็นไปได้ทั้งหมดภายใต้เงื่อนไขของโจทย์
 เทคนิคนี้เป็นพื้นฐานของ brute force, backtracking, graph traversal และ
 optimization หลายแบบ</p>
 <p>ข้อดีคือคิดตรงไปตรงมาและใช้ตรวจคำตอบของวิธีที่ซับซ้อนได้ ข้อเสียคือ state space
 มักโตเร็วมาก จึงต้องวิเคราะห์จำนวนสถานะก่อนเขียนจริง</p>
-<h4 id="motivation-problem">Motivation problem<a class="heading-anchor" href="#motivation-problem" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="motivation-problem">Motivation problem<a class="heading-anchor" href="#motivation-problem" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>สมมติมีตัวเลข <span class="math inline">n</span> ตัว
 และต้องเลือกบางตัวให้ผลรวมเท่ากับ <span class="math inline">x</span> วิธี brute
 force คือพิจารณาทุก subset</p>
@@ -148,7 +153,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
 <p>จำนวน subset คือ <span class="math inline">2^{n}</span> ดังนั้นวิธีนี้เหมาะกับ
 <span class="math inline">n \leq 20</span></p>
-<h4 id="generating-permutations">Generating Permutations<a class="heading-anchor" href="#generating-permutations" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="generating-permutations">Generating Permutations<a class="heading-anchor" href="#generating-permutations" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>เขียน recursive function เพื่อ generate ทุก permutation ที่เป็นไปได้</p>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> p<span class="op">;</span></span>
@@ -170,7 +175,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
 <p>จำนวน permutation คือ <span class="math inline">n!</span> จึงใช้ได้เฉพาะ
 <span class="math inline">n</span> เล็กมาก</p>
-<h4 id="backtracking-และการตัดกิ่ง-pruning">Backtracking และการตัดกิ่ง (pruning)<a class="heading-anchor" href="#backtracking-และการตัดกิ่ง-pruning" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="backtracking-และการตัดกิ่ง-pruning">Backtracking และการตัดกิ่ง (pruning)<a class="heading-anchor" href="#backtracking-และการตัดกิ่ง-pruning" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Backtracking คือ recursion ที่ค่อย ๆ สร้างคำตอบทีละส่วน และ
 <strong>ถอยกลับทันที</strong> เมื่อรู้ว่าส่วนที่สร้างมาไปต่อไม่ได้ การตัดกิ่งเร็วเท่าไร
 search ยิ่งเร็วขึ้นมาก</p>
@@ -192,7 +197,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#c
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">// place(0) แล้ว ways = 92 เมื่อ n = 8</span></span></code></pre>
-<h4 id="search-บน-state-ด้วย-bfs">Search บน state ด้วย BFS<a class="heading-anchor" href="#search-บน-state-ด้วย-bfs" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="search-บน-state-ด้วย-bfs">Search บน state ด้วย BFS<a class="heading-anchor" href="#search-บน-state-ด้วย-bfs" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>หลายโจทย์ไม่ได้ให้กราฟมาตรง ๆ แต่ถามว่า <strong>ใช้กี่ขั้นน้อยที่สุด</strong>
 ในการเปลี่ยนสถานะหนึ่งไปอีกสถานะหนึ่ง ให้มองแต่ละสถานะเป็น node และแต่ละการกระทำเป็น
 edge แล้ว BFS (ดูหลักการ BFS ใน widget ของบท Graph Algorithm)</p>
@@ -218,7 +223,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#c
 <span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
 <span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
 <span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="co">// minSteps(3, 10) = 3: 3 -&gt; 6 -&gt; 5 -&gt; 10</span></span></code></pre>
-<h4 id="meet-in-the-middle">Meet in the middle<a class="heading-anchor" href="#meet-in-the-middle" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="meet-in-the-middle">Meet in the middle<a class="heading-anchor" href="#meet-in-the-middle" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ถ้า <span class="math inline">n</span> ใหญ่เกินกว่าจะลองทุก subset
 แต่ยังไม่ใหญ่มาก (ประมาณ 30-40) ให้ <strong>แบ่งครึ่ง</strong> แล้วลองทุก subset
 ของแต่ละครึ่งแยกกัน จากนั้นจับคู่ผลของสองฝั่ง</p>
@@ -252,7 +257,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#c
 <p>เวลา <span class="math inline">O\left( 2^{\frac{n}{2}} \cdot n
 \right)</span> แทน <span class="math inline">O\left( 2^{n}
 \right)</span></p>
-<h4 id="การเลือกเทคนิค">การเลือกเทคนิค<a class="heading-anchor" href="#การเลือกเทคนิค" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="การเลือกเทคนิค">การเลือกเทคนิค<a class="heading-anchor" href="#การเลือกเทคนิค" aria-hidden="true" tabindex="-1">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -291,7 +296,7 @@ transitions} \right)</span></td>
 </tr>
 </tbody>
 </table>
-<h4 id="ข้อควรระวัง">ข้อควรระวัง<a class="heading-anchor" href="#ข้อควรระวัง" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ข้อควรระวัง">ข้อควรระวัง<a class="heading-anchor" href="#ข้อควรระวัง" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>ต้องกำหนด state ให้ชัดว่าอะไรคือข้อมูลที่จำเป็นต่อการตัดสินใจต่อไป</p></li>
 <li><p>อย่าลืม mark visited ใน graph search ไม่เช่นนั้นอาจวนไม่จบ</p></li>
@@ -299,7 +304,7 @@ transitions} \right)</span></td>
 <li><p>วิเคราะห์จำนวนสถานะก่อนเสมอ เพราะ search
 ที่ถูกต้องแต่ช้าเกินไปจะไม่ผ่านเวลา</p></li>
 </ul>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -316,10 +321,10 @@ Middle</a></p></li>
 Set</a> และ <a
 href="https://programming.in.th/">programming.in.th</a></p>
 
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="3001_array-manipulation.html" class="prev">Array Manipulation</a>
                 <a href="3003_dynamic-programming.html" class="next">Dynamic Programming</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

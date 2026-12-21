@@ -17,7 +17,7 @@
       <text x="65" y="70" text-anchor="middle">2</text>
       <text x="65" y="112" text-anchor="middle">1</text>
     </g>
-    <path d="M270 86 H340" stroke="#2b5c84" stroke-width="3" marker-end="url(#arrow)" fill="none"/>
+    <path d="M270 86 H335" stroke="#2b5c84" stroke-width="3" marker-end="url(#arrow)" fill="none"/>
     <text x="305" y="75" font-size="16" text-anchor="middle" fill="#526477">pop</text>
     <text x="480" y="40" font-size="24">Queue: FIFO</text>
     <g transform="translate(440 92)" font-size="20">
@@ -29,7 +29,7 @@
       <text x="175" y="34" text-anchor="middle">3</text>
     </g>
     <path d="M405 119 H350" stroke="#2b5c84" stroke-width="3" marker-end="url(#arrow)" fill="none"/>
-    <path d="M675 119 H720" stroke="#2b5c84" stroke-width="3" marker-end="url(#arrow)" fill="none"/>
+    <path d="M720 119 H665" stroke="#2b5c84" stroke-width="3" marker-end="url(#arrow)" fill="none"/>
     <text x="378" y="108" font-size="16" text-anchor="middle" fill="#526477">dequeue</text>
     <text x="697" y="108" font-size="16" text-anchor="middle" fill="#526477">enqueue</text>
   </g>

@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="linked-list">Linked List<a class="heading-anchor" href="#linked-list" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="linked-list">Linked List<a class="heading-anchor" href="#linked-list" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#คำอธิบาย">คำอธิบาย</a></li>
                     <li><a href="#array-กับ-linked-list">Array กับ Linked list</a></li>
@@ -124,12 +129,12 @@
                     <li><a href="#โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)</a></li>
                 </ul>
             </nav>
-<h4 id="คำอธิบาย">คำอธิบาย<a class="heading-anchor" href="#คำอธิบาย" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="คำอธิบาย">คำอธิบาย<a class="heading-anchor" href="#คำอธิบาย" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Linked list คือโครงสร้างข้อมูลเชิงเส้นที่ข้อมูลแต่ละชุด (<strong>node</strong>)
 <strong>ไม่จำเป็นต้องอยู่ติดกันในหน่วยความจำ</strong> แต่ละ node เก็บข้อมูลและ
 <strong>pointer</strong> ชี้ไปยัง node ถัดไป</p>
 <figure>
-<p><img
+<p><img alt="Singly linked list."
 src="assets/diagrams/linked-list.svg"
 style="width:86.0%" /></p>
 <figcaption><p>Singly linked list. Original diagram for this
@@ -138,7 +143,7 @@ guide.</p></figcaption>
 <p>จากรูป node แรกเก็บ 12 และชี้ไปที่ node ที่เก็บ 99 ซึ่งชี้ต่อไปที่ 37 และ node
 สุดท้ายชี้ไปที่ <code>nullptr</code> (ไม่มี node ถัดไป) เราจำแค่ตำแหน่งของ node แรก
 (<strong>head</strong>) ก็เดินไปถึงทุก node ได้</p>
-<h4 id="array-กับ-linked-list">Array กับ Linked list<a class="heading-anchor" href="#array-กับ-linked-list" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="array-กับ-linked-list">Array กับ Linked list<a class="heading-anchor" href="#array-กับ-linked-list" aria-hidden="true" tabindex="-1">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -172,7 +177,7 @@ guide.</p></figcaption>
 </table>
 <p>Linked list จึงเหมาะกับโจทย์ที่ต้อง <strong>แทรกหรือลบกลางลำดับบ่อย ๆ</strong>
 โดยรู้ตำแหน่งอยู่แล้ว</p>
-<h4 id="singly-linked-list-ด้วย-pointer">Singly linked list ด้วย pointer<a class="heading-anchor" href="#singly-linked-list-ด้วย-pointer" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="singly-linked-list-ด้วย-pointer">Singly linked list ด้วย pointer<a class="heading-anchor" href="#singly-linked-list-ด้วย-pointer" aria-hidden="true" tabindex="-1">#</a></h2>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> Node <span class="op">{</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> data<span class="op">;</span></span>
@@ -188,7 +193,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> cur<span class="op">-&gt;</span>data <span class="op">&lt;&lt;</span> <span class="ch">&#39; &#39;</span><span class="op">;</span>  <span class="co">// 12 99 37</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h5 id="แทรก-insert">แทรก (insert)<a class="heading-anchor" href="#แทรก-insert" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="แทรก-insert">แทรก (insert)<a class="heading-anchor" href="#แทรก-insert" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>แทรก node ใหม่ <strong>หลัง</strong> node <code>p</code>: ให้ node
 ใหม่ชี้ไปที่ตัวที่ <code>p</code> เคยชี้ แล้วให้ <code>p</code> ชี้มาที่ node ใหม่
 (ลำดับสำคัญ ถ้าสลับกันจะทำส่วนท้ายหาย)</p>
@@ -198,7 +203,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  node<span class="op">-&gt;</span>next <span class="op">=</span> p<span class="op">-&gt;</span>next<span class="op">;</span>  <span class="co">// 1. node ใหม่ชี้ไปที่ตัวถัดจาก p</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  p<span class="op">-&gt;</span>next <span class="op">=</span> node<span class="op">;</span>        <span class="co">// 2. p ชี้มาที่ node ใหม่</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h5 id="ลบ-delete">ลบ (delete)<a class="heading-anchor" href="#ลบ-delete" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="ลบ-delete">ลบ (delete)<a class="heading-anchor" href="#ลบ-delete" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ลบ node ที่อยู่ <strong>หลัง</strong> <code>p</code>: ให้ <code>p</code>
 ชี้ข้ามไปยังตัวถัดไปของตัวที่ถูกลบ</p>
 <pre
@@ -210,7 +215,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#c
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
 <p>ทั้งสองแบบใช้เวลา <span class="math inline">O(1)</span> เพราะแก้ pointer
 แค่ไม่กี่ตัว</p>
-<h4 id="doubly-linked-list">Doubly linked list<a class="heading-anchor" href="#doubly-linked-list" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="doubly-linked-list">Doubly linked list<a class="heading-anchor" href="#doubly-linked-list" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>แต่ละ node เก็บ pointer สองตัว คือ <code>prev</code> ชี้ไปตัวก่อนหน้า และ
 <code>next</code> ชี้ไปตัวถัดไป ทำให้เดินได้ทั้งสองทิศ และลบ node ใดก็ได้ใน <span
 class="math inline">O(1)</span> เมื่อมี pointer ไปที่ node นั้น
@@ -227,7 +232,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#c
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  x<span class="op">-&gt;</span>next<span class="op">-&gt;</span>prev <span class="op">=</span> x<span class="op">-&gt;</span>prev<span class="op">;</span></span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">delete</span> x<span class="op">;</span></span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h4 id="linked-list-ด้วย-array-นิยมในการแข่งขัน">Linked list ด้วย array (นิยมในการแข่งขัน)<a class="heading-anchor" href="#linked-list-ด้วย-array-นิยมในการแข่งขัน" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="linked-list-ด้วย-array-นิยมในการแข่งขัน">Linked list ด้วย array (นิยมในการแข่งขัน)<a class="heading-anchor" href="#linked-list-ด้วย-array-นิยมในการแข่งขัน" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ในการแข่งขันมักเก็บ linked list ด้วย array ของ index แทน pointer
 เขียนง่ายกว่า ไม่ต้อง <code>new</code>/<code>delete</code> และเร็วกว่า ให้
 <code>nxt[i]</code> และ <code>prv[i]</code> เป็นตำแหน่งถัดไปและก่อนหน้าของคนที่
@@ -256,14 +261,14 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#c
 \right)</span></p>
 <p>STL มี <code>list&lt;int&gt;</code> เป็น doubly linked list สำเร็จรูป
 แต่ในการแข่งขันใช้ไม่บ่อยนัก เพราะ array หรือโครงสร้างข้อมูลอื่นมักเหมาะกว่า</p>
-<h4 id="ลองคิด">ลองคิด<a class="heading-anchor" href="#ลองคิด" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ลองคิด">ลองคิด<a class="heading-anchor" href="#ลองคิด" aria-hidden="true" tabindex="-1">#</a></h2>
 <ol>
 <li><p>ถ้าในฟังก์ชัน <code>insertAfter</code> สลับขั้นที่ 1 กับ 2 (ตั้ง
 <code>p-&gt;next = node</code> ก่อน) จะเกิดอะไรขึ้น</p></li>
 <li><p>ทำไมการหาตัวที่ <span class="math inline">i</span> ใน linked list
 จึงช้ากว่า array</p></li>
 </ol>
-<h5 id="เฉลย">เฉลย<a class="heading-anchor" href="#เฉลย" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="เฉลย">เฉลย<a class="heading-anchor" href="#เฉลย" aria-hidden="true" tabindex="-1">#</a></h3>
 <ol>
 <li><p>ขั้นที่ 1 จะตั้ง <code>node-&gt;next = p-&gt;next</code> ซึ่งตอนนั้นคือ
 <code>node</code> เอง จึงเกิดวงวนชี้ตัวเอง และส่วนท้ายของ list ที่เคยต่อจาก
@@ -271,7 +276,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#c
 <li><p>node ไม่อยู่ติดกันในหน่วยความจำ จึงคำนวณตำแหน่งตรง ๆ ไม่ได้ ต้องเดินตาม
 pointer ทีละตัว <span class="math inline">i</span> ครั้ง</p></li>
 </ol>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -284,10 +289,10 @@ II</a> (ต้องใช้โครงสร้างที่เร็วก
 Set</a> และ <a
 href="https://programming.in.th/">programming.in.th</a></p>
 
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="2010_stack-queue.html" class="prev">Stack and Queue</a>
                 <a href="2002_dynamic-array.html" class="next">Dynamic Array</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

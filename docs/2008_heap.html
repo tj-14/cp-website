@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="heap">Heap<a class="heading-anchor" href="#heap" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="heap">Heap<a class="heading-anchor" href="#heap" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#คำอธิบาย">คำอธิบาย</a></li>
                     <li><a href="#เก็บใน-array">เก็บใน array</a></li>
@@ -125,7 +130,7 @@
                     <li><a href="#โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)</a></li>
                 </ul>
             </nav>
-<h4 id="คำอธิบาย">คำอธิบาย<a class="heading-anchor" href="#คำอธิบาย" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="คำอธิบาย">คำอธิบาย<a class="heading-anchor" href="#คำอธิบาย" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Binary heap คือ binary tree ที่มีคุณสมบัติสองข้อ</p>
 <ol>
 <li><p><strong>Complete binary tree</strong>: ทุกชั้นเต็มยกเว้นชั้นล่างสุด
@@ -137,13 +142,13 @@ root เสมอ (<strong>max-heap</strong> กลับกัน ค่าม�
 <p>Heap <strong>ไม่ได้เรียงทั้งหมด</strong> รู้แค่ว่า root เป็นค่าน้อยสุด
 ซึ่งพอสำหรับงานที่ต้องดึงค่าน้อยสุดออกซ้ำ ๆ และทำให้ทุก operation เร็ว</p>
 <figure>
-<p><img
+<p><img alt="Min heap and array representation."
 src="assets/diagrams/heap.svg"
 style="width:88.0%" /></p>
 <figcaption><p>Min heap and array representation. Original diagram for
 this guide.</p></figcaption>
 </figure>
-<h4 id="เก็บใน-array">เก็บใน array<a class="heading-anchor" href="#เก็บใน-array" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="เก็บใน-array">เก็บใน array<a class="heading-anchor" href="#เก็บใน-array" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>เพราะเป็น complete tree จึงเก็บใน array ได้พอดีโดยไม่มีช่องว่าง
 เรียงทีละชั้นจากซ้ายไปขวา ถ้าเริ่ม index ที่ 0</p>
 <ul>
@@ -158,12 +163,12 @@ class="math inline">\left\lfloor \frac{i - 1}{2}
 class="math inline">\left\lfloor {\log_{2}n} \right\rfloor</span> ทุก
 operation ที่เดินตามความสูงจึงเป็น <span class="math inline">O\left( \log n
 \right)</span></p>
-<h4 id="operations-min-heap">Operations (min-heap)<a class="heading-anchor" href="#operations-min-heap" aria-hidden="true" tabindex="-1">#</a></h4>
-<h5 id="insert-sift-up">Insert: sift up<a class="heading-anchor" href="#insert-sift-up" aria-hidden="true" tabindex="-1">#</a></h5>
+<h2 id="operations-min-heap">Operations (min-heap)<a class="heading-anchor" href="#operations-min-heap" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="insert-sift-up">Insert: sift up<a class="heading-anchor" href="#insert-sift-up" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ใส่ค่าใหม่ที่ช่องท้ายสุดของ array (รักษาความเป็น complete tree) แล้ว
 <strong>ลอยขึ้น</strong> (sift up): ถ้าน้อยกว่า parent ให้สลับ ทำซ้ำจนไม่น้อยกว่า
 parent หรือถึง root</p>
-<h5 id="extract-min-sift-down">Extract min: sift down<a class="heading-anchor" href="#extract-min-sift-down" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="extract-min-sift-down">Extract min: sift down<a class="heading-anchor" href="#extract-min-sift-down" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>นำ root ออก แล้วย้ายตัวสุดท้ายขึ้นมาเป็น root แทน จากนั้น <strong>จมลง</strong>
 (sift down): สลับกับ <strong>ลูกที่น้อยกว่า</strong> ถ้าลูกนั้นน้อยกว่าตัวเอง
 ทำซ้ำจนไม่มีลูกที่น้อยกว่า</p>
@@ -199,7 +204,7 @@ parent หรือถึง root</p>
 </tr>
 </tbody>
 </table>
-<h4 id="implementation">Implementation<a class="heading-anchor" href="#implementation" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="implementation">Implementation<a class="heading-anchor" href="#implementation" aria-hidden="true" tabindex="-1">#</a></h2>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> h<span class="op">;</span>  <span class="co">// min-heap, index เริ่มที่ 0</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -229,29 +234,29 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 <span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
 <span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> top<span class="op">;</span></span>
 <span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h4 id="heap-sort">Heap sort<a class="heading-anchor" href="#heap-sort" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="heap-sort">Heap sort<a class="heading-anchor" href="#heap-sort" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Push ทุกค่าลง heap แล้ว pop ออกทีละตัว จะได้ค่าเรียงจากน้อยไปมาก ใช้เวลา <span
 class="math inline">O\left( n\log n \right)</span></p>
-<h4 id="ใช้ใน-stl">ใช้ใน STL<a class="heading-anchor" href="#ใช้ใน-stl" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ใช้ใน-stl">ใช้ใน STL<a class="heading-anchor" href="#ใช้ใน-stl" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ในการแข่งขันใช้ <code>priority_queue</code> ซึ่งเป็น heap สำเร็จรูป
 (ค่าเริ่มต้นเป็น max-heap) รายละเอียดอยู่ในบท Priority Queue</p>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>priority_queue<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> maxHeap<span class="op">;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>priority_queue<span class="op">&lt;</span><span class="dt">int</span><span class="op">,</span> vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;,</span> greater<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;&gt;</span> minHeap<span class="op">;</span></span></code></pre>
-<h4 id="ลองคิด">ลองคิด<a class="heading-anchor" href="#ลองคิด" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ลองคิด">ลองคิด<a class="heading-anchor" href="#ลองคิด" aria-hidden="true" tabindex="-1">#</a></h2>
 <ol>
 <li><p>ใน min-heap ค่ามากสุดอยู่ที่ไหนได้บ้าง</p></li>
 <li><p>ถ้า insert 5, 3, 8, 1 ลง min-heap ว่างตามลำดับ array สุดท้ายเป็นอย่างไร
 (ตรวจด้วย widget ได้)</p></li>
 </ol>
-<h5 id="เฉลย">เฉลย<a class="heading-anchor" href="#เฉลย" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="เฉลย">เฉลย<a class="heading-anchor" href="#เฉลย" aria-hidden="true" tabindex="-1">#</a></h3>
 <ol>
 <li><p>อยู่ที่ใบ (leaf) ตัวใดตัวหนึ่ง เพราะ node ที่มีลูกต้องน้อยกว่าหรือเท่ากับลูก
 จึงตรวจแค่ครึ่งหลังของ array ก็พอ</p></li>
 <li><p><code>1 3 8 5</code>: insert 3 สลับกับ 5, insert 8 อยู่ที่เดิม, insert 1
 ลอยขึ้นผ่าน 5 และ 3 จนถึง root</p></li>
 </ol>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -265,10 +270,10 @@ Set</a> และ <a
 href="https://programming.in.th/">programming.in.th</a></p>
 
 <script defer src="assets/widgets/heap.js"></script>
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="2004_binary-tree.html" class="prev">Binary Tree</a>
                 <a href="2006_priority-queue.html" class="next">Priority Queue</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

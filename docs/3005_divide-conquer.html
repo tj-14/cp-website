@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="divide-conquer">Divide &amp; Conquer<a class="heading-anchor" href="#divide-conquer" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="divide-conquer">Divide &amp; Conquer<a class="heading-anchor" href="#divide-conquer" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#หลักการ">หลักการ</a></li>
                     <li><a href="#binary-search">Binary search</a></li>
@@ -124,7 +129,7 @@
                     <li><a href="#โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)</a></li>
                 </ul>
             </nav>
-<h4 id="หลักการ">หลักการ<a class="heading-anchor" href="#หลักการ" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="หลักการ">หลักการ<a class="heading-anchor" href="#หลักการ" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Divide and conquer แก้ปัญหาด้วยสามขั้นตอน</p>
 <ol>
 <li><p><strong>Divide</strong>: แบ่งปัญหาเป็นปัญหาแบบเดียวกันที่เล็กลง
@@ -144,7 +149,7 @@
 <span class="math inline">O\left( n\log n \right)</span> (เช่น merge
 sort) และถ้าทิ้งครึ่งหนึ่งไปเลยทุกครั้ง จะเหลือ <span class="math inline">O\left(
 \log n \right)</span> (เช่น binary search)</p>
-<h4 id="binary-search">Binary search<a class="heading-anchor" href="#binary-search" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="binary-search">Binary search<a class="heading-anchor" href="#binary-search" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>หาค่าใน array <strong>ที่เรียงแล้ว</strong> โดยเทียบกับตัวตรงกลาง
 แล้วทิ้งครึ่งที่ไม่มีคำตอบแน่นอน ทุกขั้นช่วงที่เหลือเล็กลงครึ่งหนึ่ง จึงใช้เพียง <span
 class="math inline">O\left( \log n \right)</span> ขั้น (array <span
@@ -163,7 +168,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
 <p>ลองหาค่าต่าง ๆ ใน array ที่มีค่าซ้ำ เปิด “ให้ฉันทายก่อน”
 เพื่อทายว่าแต่ละขั้นคำตอบอยู่ฝั่งไหน</p>
 <div class="widget" data-widget="binary-search"><noscript><p>เปิด JavaScript เพื่อใช้งานแบบฝึกโต้ตอบนี้</p></noscript></div>
-<h5 id="ข้อผิดพลาดที่พบบ่อย">ข้อผิดพลาดที่พบบ่อย<a class="heading-anchor" href="#ข้อผิดพลาดที่พบบ่อย" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="ข้อผิดพลาดที่พบบ่อย">ข้อผิดพลาดที่พบบ่อย<a class="heading-anchor" href="#ข้อผิดพลาดที่พบบ่อย" aria-hidden="true" tabindex="-1">#</a></h3>
 <ul>
 <li><p><strong>วนไม่จบ</strong>: ถ้าเขียน <code>lo = mid</code> แทน
 <code>lo = mid + 1</code> ช่วงอาจไม่เล็กลงเมื่อเหลือสองตัว</p></li>
@@ -178,7 +183,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
 <p>STL มีให้ใช้แล้วคือ <code>lower_bound</code> (แรกที่ <span
 class="math inline">\geq x</span>) และ <code>upper_bound</code> (แรกที่
 <span class="math inline">&gt; x</span>) ดูบท STL</p>
-<h4 id="binary-search-คำตอบ">Binary search คำตอบ<a class="heading-anchor" href="#binary-search-คำตอบ" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="binary-search-คำตอบ">Binary search คำตอบ<a class="heading-anchor" href="#binary-search-คำตอบ" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>หลายโจทย์ถามหา <strong>ค่าน้อยสุด</strong> ที่ทำให้เงื่อนไขเป็นจริง
 ถ้าเงื่อนไขเป็นแบบ <strong>monotonic</strong> คือเมื่อค่าหนึ่งทำได้
 ค่าที่มากกว่าก็ทำได้เสมอ</p>
@@ -215,7 +220,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#c
 <p>เวลา <span class="math inline">O\left( n\log(\text{hi})
 \right)</span>: binary search ประมาณ 60 รอบ รอบละ <span
 class="math inline">O(n)</span></p>
-<h4 id="fast-exponentiation">Fast exponentiation<a class="heading-anchor" href="#fast-exponentiation" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="fast-exponentiation">Fast exponentiation<a class="heading-anchor" href="#fast-exponentiation" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>คำนวณ <span class="math inline">a^{n}</span> ด้วยการคูณตรง ๆ ใช้ <span
 class="math inline">O(n)</span> แต่ถ้าแบ่งครึ่ง</p>
 <p><span class="math display">a^{n} = \begin{cases}
@@ -251,8 +256,8 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#c
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> res<span class="op">;</span></span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h5 id="fibonacci-ใน-o-left-log-n-right">Fibonacci ใน <span class="math inline">O\left( \log n
-\right)</span><a class="heading-anchor" href="#fibonacci-ใน-o-left-log-n-right" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="fibonacci-ใน-o-left-log-n-right">Fibonacci ใน <span class="math inline">O\left( \log n
+\right)</span><a class="heading-anchor" href="#fibonacci-ใน-o-left-log-n-right" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>เพราะ <span class="math inline">\begin{pmatrix}
 F_{n + 1} \\
 F_{n}
@@ -287,7 +292,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#c
 <span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
 <span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> res<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">1</span><span class="op">];</span></span>
 <span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h4 id="merge-sort">Merge sort<a class="heading-anchor" href="#merge-sort" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="merge-sort">Merge sort<a class="heading-anchor" href="#merge-sort" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>แบ่ง array เป็นสองครึ่ง sort แต่ละครึ่งด้วย recursion แล้ว
 <strong>merge</strong> สองครึ่งที่เรียงแล้วด้วยสองตัวชี้ ใช้เวลา <span
 class="math inline">O\left( n\log n \right)</span> เสมอ</p>
@@ -310,7 +315,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb8-1"><a href="#c
 class="math inline">i &lt; j</span> ที่ <code>a[i] &gt; a[j]</code>)
 ได้ด้วย: ทุกครั้งที่หยิบจากฝั่งขวา ตัวที่เหลือในฝั่งซ้ายทั้งหมด <span class="math inline">m
 - i + 1</span> ตัวเป็น inversion กับมัน</p>
-<h4 id="หัวข้อเพิ่มเติม">หัวข้อเพิ่มเติม<a class="heading-anchor" href="#หัวข้อเพิ่มเติม" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="หัวข้อเพิ่มเติม">หัวข้อเพิ่มเติม<a class="heading-anchor" href="#หัวข้อเพิ่มเติม" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p><strong>Closest pair of points</strong>: แบ่งจุดเป็นสองฝั่งตามแกน
 <span class="math inline">x</span> แล้วตรวจเฉพาะแถบแคบ ๆ ตรงกลางตอนรวม ได้
@@ -328,7 +333,7 @@ role="doc-noteref"><sup>3</sup></a>)</p></li>
 class="footnote-ref" id="fnref4"
 role="doc-noteref"><sup>4</sup></a></p></li>
 </ul>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -366,10 +371,10 @@ href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </section>
 
 <script defer src="assets/widgets/binary-search.js"></script>
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="3004_adhoc.html" class="prev">Ad-hoc Problems</a>
                 <a href="3100_graph-algorithm.html" class="next">Graph Algorithm</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

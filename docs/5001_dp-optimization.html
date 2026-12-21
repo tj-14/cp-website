@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="dp-optimization">DP Optimization<a class="heading-anchor" href="#dp-optimization" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="dp-optimization">DP Optimization<a class="heading-anchor" href="#dp-optimization" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#convex-hull-trick-และ-li-chao-tree">Convex Hull Trick และ Li Chao Tree</a></li>
                     <li><a href="#slope-trick">Slope Trick</a></li>
@@ -139,7 +144,7 @@ href="https://vjudge.net/contest/700721">contest 1</a>, <a
 href="https://vjudge.net/contest/700742">contest 2</a>, <a
 href="https://vjudge.net/contest/700730">contest 3</a></p></li>
 </ul>
-<h4 id="convex-hull-trick-และ-li-chao-tree">Convex Hull Trick และ Li Chao Tree<a class="heading-anchor" href="#convex-hull-trick-และ-li-chao-tree" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="convex-hull-trick-และ-li-chao-tree">Convex Hull Trick และ Li Chao Tree<a class="heading-anchor" href="#convex-hull-trick-และ-li-chao-tree" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>หลายโจทย์มี transition รูป</p>
 <p><span class="math display">\text{ dp}\lbrack i\rbrack =
 \min\limits_{j &lt; i}\left( m_{j} \cdot x_{i} + c_{j}
@@ -198,7 +203,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 class="math inline">x</span> ด้วย ใช้ <strong>convex hull trick</strong>
 แบบ deque ได้ <span class="math inline">O(1)</span> ต่อครั้ง แต่ Li Chao tree
 เขียนง่ายกว่าและไม่ต้องการเงื่อนไขเรื่องลำดับ</p>
-<h4 id="slope-trick">Slope Trick<a class="heading-anchor" href="#slope-trick" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="slope-trick">Slope Trick<a class="heading-anchor" href="#slope-trick" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Slope trick ใช้กับ DP ที่ <span
 class="math inline">\text{dp}_{i}(x)</span> เป็นฟังก์ชันของค่า <span
 class="math inline">x</span> ที่</p>
@@ -244,7 +249,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
 class="math inline">a_{i}</span> ซึ่งเป็นโจทย์ <a
 href="https://codeforces.com/contest/713/problem/C">CF 713C Sonya and
 Problem Wihtout a Legend</a></p>
-<h4 id="broken-profile-dp-plug-dp">Broken Profile DP (Plug DP)<a class="heading-anchor" href="#broken-profile-dp-plug-dp" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="broken-profile-dp-plug-dp">Broken Profile DP (Plug DP)<a class="heading-anchor" href="#broken-profile-dp-plug-dp" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ใช้กับโจทย์ปูกระเบื้องหรือเติมตารางที่มีมิติหนึ่งเล็ก (ประมาณ <span
 class="math inline">n \leq 10</span>) แทนที่จะเติมทีละ
 <strong>คอลัมน์</strong> ทั้งคอลัมน์ ให้เติมทีละ <strong>ช่อง</strong> แล้วเก็บ mask
@@ -283,7 +288,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#c
 <p>Time <span class="math inline">O\left( nm2^{n} \right)</span>
 ถ้าเติมทีละคอลัมน์ทั้งคอลัมน์จะต้องลองทุกคู่ mask ได้ <span
 class="math inline">O\left( m4^{n} \right)</span></p>
-<h4 id="divide-and-conquer-optimization">Divide and Conquer Optimization<a class="heading-anchor" href="#divide-and-conquer-optimization" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="divide-and-conquer-optimization">Divide and Conquer Optimization<a class="heading-anchor" href="#divide-and-conquer-optimization" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ใช้กับ DP แบ่ง array เป็น <span class="math inline">k</span> กลุ่ม</p>
 <p><span class="math display">\text{ dp}_{k}\lbrack i\rbrack =
 \min\limits_{j &lt; i}\left( \text{dp}_{k - 1}\lbrack j\rbrack + C(j,i)
@@ -326,7 +331,7 @@ DP ที่ <span class="math inline">\text{opt}\lbrack l\rbrack\lbrack r -
 opt}\lbrack l + 1\rbrack\lbrack r\rbrack</span> ลดจาก <span
 class="math inline">O\left( n^{3} \right)</span> เหลือ <span
 class="math inline">O\left( n^{2} \right)</span></p>
-<h4 id="wqs-binary-search-aliens-trick">WQS Binary Search (Aliens Trick)<a class="heading-anchor" href="#wqs-binary-search-aliens-trick" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="wqs-binary-search-aliens-trick">WQS Binary Search (Aliens Trick)<a class="heading-anchor" href="#wqs-binary-search-aliens-trick" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ถ้าโจทย์บังคับให้ใช้ <strong>พอดี</strong> <span
 class="math inline">k</span> กลุ่ม (หรือเลือกพอดี <span
 class="math inline">k</span> ชิ้น) state ต้องมีมิติ <span
@@ -363,7 +368,7 @@ class="math inline">\text{val } - \lambda k</span> ยังถูกต้อ�
 <p>Time <span class="math inline">O\left( T\log(\text{MAX\_SLOPE})
 \right)</span> เมื่อ <span class="math inline">T</span> คือเวลาของ DP
 ที่ไม่มีมิติ <span class="math inline">k</span></p>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Convex hull trick และ Li Chao tree</p>
 <ul>
 <li><p><a href="https://atcoder.jp/contests/dp/tasks/dp_z">AtCoder DP Z
@@ -392,7 +397,7 @@ Minimization Problem</a> (D&amp;C optimization)</p></li>
 <li><p><a href="https://codeforces.com/contest/739/problem/E">CF 739E
 Gosha is hunting</a> (WQS)</p></li>
 </ul>
-<h4 id="อ่านเพิ่ม">อ่านเพิ่ม<a class="heading-anchor" href="#อ่านเพิ่ม" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="อ่านเพิ่ม">อ่านเพิ่ม<a class="heading-anchor" href="#อ่านเพิ่ม" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>Li Chao tree: <a
 href="https://robert1003.github.io/2020/02/06/li-chao-segment-tree.html">A
@@ -432,10 +437,10 @@ href="https://www.serbanology.com/vault/The%20Trick%20From%20Aliens">The
 Trick From Aliens</a></p></li>
 </ul>
 
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="5000_advanced-data-structures.html" class="prev">Advanced Data Structures</a>
                 <a href="5002_flow-matching-fpt.html" class="next">Max Flow, Matching, and FPT</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

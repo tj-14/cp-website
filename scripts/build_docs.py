@@ -8,7 +8,6 @@ sitemap.xml, so the website and book stay aligned.
 
 from __future__ import annotations
 
-import datetime
 import html
 import re
 import shutil
@@ -34,7 +33,11 @@ KATEX_INTEGRITY = {
     "js": "sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp",
 }
 
-YEAR = datetime.date.today().year
+PDF_URL = "https://tossatree.com/assets/pdf/comp_book.pdf"
+
+# Fixed rather than today's year: a build-date value makes CI's committed-docs check
+# fail every January 1st.
+COPYRIGHT_YEARS = "2023-2026"
 
 SECTIONS = [
     (
@@ -103,6 +106,23 @@ SECTIONS = [
 TOPIC_SECTIONS = {"ค่าย สสวท.: IOI Training Camp"}
 TOPIC_SKIP_PREFIXES = ("โจทย์ฝึกฝน", "อ่านเพิ่ม")
 
+# Headings that repeat across chapters and say nothing about the topic in search results.
+SEARCH_SKIP_LABELS = {
+    "คำอธิบาย", "หลักการ", "แนวคิด", "ตัวอย่าง", "ลองคิด", "เฉลย", "เพิ่มเติม", "ข้อสังเกต",
+    "ข้อควรระวัง", "ข้อผิดพลาดที่พบบ่อย", "แบบฝึกหัด", "เปรียบเทียบ", "เลือกใช้อะไรดี",
+    "Implementation", "Operations", "Motivation problem", "Example", "Idea", "Type",
+}
+# Abbreviations students type that do not appear in the title or heading itself.
+SEARCH_ALIASES = {
+    "Standard Template Library": "stl",
+    "Big O Notation": "time complexity",
+    "Priority Queue": "pq",
+    "Binary Search Tree": "bst",
+    "Dynamic Programming": "dp",
+    "Dynamic Programming Advanced": "dp",
+    "Union-Find (Disjoint Set Union)": "dsu",
+}
+
 ORDER = [item for _, _, items in SECTIONS for item in items]
 SECTION_OF = {slug: section_title for section_title, _, items in SECTIONS for slug, _ in items}
 
@@ -144,17 +164,26 @@ SEARCH_SCRIPT = """    <script>
         const results = document.getElementById('search-results');
         const items = Array.from(results.querySelectorAll('li:not(.search-empty)'));
         const emptyItem = results.querySelector('.search-empty');
-        searchInput.addEventListener('input', () => {
-            const query = searchInput.value.trim().toLowerCase();
-            results.hidden = query.length === 0;
+        const maxResults = 10;
+        const update = () => {
+            const words = searchInput.value.toLowerCase().split(/[\\s-]+/).filter(Boolean);
+            results.hidden = words.length === 0;
             let visible = 0;
             items.forEach((item) => {
-                const show = item.dataset.title.includes(query);
+                const show = visible < maxResults && words.every((word) => item.dataset.title.includes(word));
                 item.hidden = !show;
                 if (show) visible += 1;
             });
-            if (emptyItem) emptyItem.hidden = visible !== 0;
+            emptyItem.hidden = visible !== 0;
+        };
+        searchInput.addEventListener('input', update);
+        searchInput.addEventListener('keydown', (event) => {
+            if (event.key !== 'Enter' || event.isComposing || results.hidden) return;
+            const first = items.find((item) => !item.hidden);
+            if (first) first.querySelector('a').click();
         });
+        // Browsers restore the typed query on back navigation without firing input.
+        window.addEventListener('pageshow', update);
         document.addEventListener('keydown', (event) => {
             if (event.key === '/' && event.target !== searchInput && !event.metaKey && !event.ctrlKey && !event.altKey) {
                 event.preventDefault();
@@ -164,11 +193,24 @@ SEARCH_SCRIPT = """    <script>
     </script>"""
 
 
-def shift_headings(fragment: str) -> str:
-    for level in range(6, 1, -1):
-        fragment = re.sub(fr"<h{level}([^>]*)>", fr"<h{min(level + 1, 6)}\1>", fragment)
-        fragment = re.sub(fr"</h{level}>", fr"</h{min(level + 1, 6)}>", fragment)
-    return fragment
+def promote_headings(fragment: str) -> str:
+    """Lesson files start at `==`; promote so the lesson title is the page's <h1>."""
+    return re.sub(r"<(/?)h([2-6])\b", lambda m: f"<{m.group(1)}h{int(m.group(2)) - 1}", fragment)
+
+
+def add_image_alt(fragment: str) -> str:
+    """Use each figure's caption as the alt text of its image."""
+
+    def repl(match: re.Match[str]) -> str:
+        figure = match.group(0)
+        caption = re.search(r"<figcaption>(.*?)</figcaption>", figure, re.S)
+        if not caption or " alt=" in figure:
+            return figure
+        text = html.unescape(re.sub(r"<[^>]+>", "", caption.group(1)))
+        text = re.sub(r"\s+", " ", text).replace("Original diagram for this guide.", "").strip()
+        return re.sub(r"<img\b", lambda _: f'<img alt="{html.escape(text, quote=True)}"', figure, count=1)
+
+    return re.sub(r"<figure\b.*?</figure>", repl, fragment, flags=re.S)
 
 
 def resource_label(url: str) -> str:
@@ -229,7 +271,7 @@ def render_content(path: Path) -> str:
     )
     if result.returncode != 0:
         raise SystemExit(f"error: pandoc failed on {path.name}:\n{result.stderr}")
-    fragment = shift_headings(result.stdout)
+    fragment = add_image_alt(promote_headings(result.stdout))
     fragment = fragment.replace("../assets/", "assets/")
     fragment = fragment.replace("book/assets/", "assets/")
     fragment = re.sub(r'src="[^"]*/book/(?:content/)?assets/', 'src="assets/', fragment)
@@ -269,9 +311,11 @@ def slugify(text: str) -> str:
     return text.strip("-") or "section"
 
 
-def add_heading_anchors(fragment: str) -> tuple[str, list[tuple[str, str]]]:
+def add_heading_anchors(fragment: str) -> tuple[str, list[tuple[str, str]], list[tuple[str, str]]]:
+    """Return the fragment, its h2 sections, and every heading worth searching for."""
     used: dict[str, int] = {}
     sections: list[tuple[str, str]] = []
+    searchable: list[tuple[str, str]] = []
 
     def repl(match: re.Match[str]) -> str:
         tag, attrs, inner = match.group(1), match.group(2), match.group(3)
@@ -286,17 +330,25 @@ def add_heading_anchors(fragment: str) -> tuple[str, list[tuple[str, str]]]:
             section_id = base if count == 0 else f"{base}-{count + 1}"
             attrs = f'{attrs} id="{section_id}"'
         anchor = f'<a class="heading-anchor" href="#{section_id}" aria-hidden="true" tabindex="-1">#</a>'
-        if tag == "h4":
+        if tag == "h2":
             sections.append((section_id, label))
+        if (
+            tag in ("h2", "h3")
+            and 'class="math' not in inner
+            and label not in SEARCH_SKIP_LABELS
+            and not label.startswith(TOPIC_SKIP_PREFIXES)
+        ):
+            searchable.append((section_id, label))
         return f"<{tag}{attrs}>{inner}{anchor}</{tag}>"
 
-    return re.sub(r"<(h[2-5])([^>]*)>(.*?)</\1>", repl, fragment, flags=re.S), sections
+    fragment = re.sub(r"<(h[1-4])([^>]*)>(.*?)</\1>", repl, fragment, flags=re.S)
+    return fragment, sections, searchable
 
 
 def insert_lesson_toc(fragment: str, sections: list[tuple[str, str]]) -> str:
     if len(sections) < 3:
         return fragment
-    match = re.search(r"<h3[^>]*>.*?</h3>", fragment, re.S)
+    match = re.search(r"<h1[^>]*>.*?</h1>", fragment, re.S)
     if not match:
         return fragment
     links = "\n".join(
@@ -305,7 +357,7 @@ def insert_lesson_toc(fragment: str, sections: list[tuple[str, str]]) -> str:
     )
     toc = f"""
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
 {links}
                 </ul>
@@ -319,7 +371,8 @@ def page_description(fragment: str) -> str:
     if match:
         text = re.sub(r"<[^>]+>", "", match.group(1))
         text = html.unescape(text)
-        text = re.sub(r"\\\((.*?)\\\)", r"\1", text)
+        text = text.replace(r"\rightarrow", "→")
+        text = re.sub(r"\\(?:left|right)\b", "", text)
         text = re.sub(r"\s+", " ", text).strip()
     if len(text) < 20:
         text = DEFAULT_DESCRIPTION
@@ -350,14 +403,14 @@ def page_head(title: str, description: str, canonical: str | None = None, with_m
 def header_html() -> str:
     return f"""    <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">{SITE_TITLE}</a></h1>
-        <p>{SITE_TAGLINE}</p>
+        <p class="site-title"><a href="index.html">{SITE_TITLE}</a></p>
+        <p class="site-tagline">{SITE_TAGLINE}</p>
     </header>"""
 
 
 def footer_html() -> str:
     return f"""    <footer>
-        <p>&copy; 2023-{YEAR} Computer Olympiad Guide | เนื้อหาจากประสบการณ์การสอนค่าย สอวน.</p>
+        <p>&copy; {COPYRIGHT_YEARS} Computer Olympiad Guide | เนื้อหาจากประสบการณ์การสอนค่าย สอวน.</p>
         <p>สนามฝึกซ้อม: <a href="https://programming.in.th/" target="_blank" rel="noopener">programming.in.th</a> | <a href="https://cses.fi/problemset/" target="_blank" rel="noopener">CSES Problem Set</a></p>
     </footer>"""
 
@@ -378,10 +431,10 @@ def page_nav(index: int) -> str:
     if index < len(ORDER) - 1:
         slug, title = ORDER[index + 1]
         next_html = f'<a href="{slug}.html" class="next">{html.escape(title)}</a>'
-    return f"""            <div class="page-nav">
+    return f"""            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 {prev_html}
                 {next_html}
-            </div>"""
+            </nav>"""
 
 
 def site_nav(current_slug: str) -> str:
@@ -401,7 +454,7 @@ def site_nav(current_slug: str) -> str:
         )
     # Open by default so the nav works without JavaScript; the inline script collapses it
     # on phone widths before first paint so lessons are not pushed below ~35 links.
-    return f"""        <aside class="site-nav" aria-label="สารบัญหลัก">
+    return f"""        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -410,9 +463,14 @@ def site_nav(current_slug: str) -> str:
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {{
                     document.currentScript.previousElementSibling.open = false;
+                }} else {{
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }}
             </script>
-        </aside>"""
+        </nav>"""
 
 
 def wrap_page(
@@ -467,8 +525,16 @@ def topic_list(slug: str, topics: list[tuple[str, str]]) -> str:
     return f'<ul class="topic-list">{links}</ul>' if links else ""
 
 
+def search_item(href: str, label: str, context: str) -> str:
+    keywords = f"{label} {context} {SEARCH_ALIASES.get(label, '')}".lower().strip()
+    return (
+        f'                    <li data-title="{html.escape(keywords, quote=True)}">'
+        f'<a href="{href}"><strong>{html.escape(label)}</strong><span>{html.escape(context)}</span></a></li>'
+    )
+
+
 def build_index(
-    entries: list[tuple[str, str, str]],
+    entries: list[tuple[str, str, list[tuple[str, str]]]],
     interactive: set[str],
     topics: dict[str, list[tuple[str, str]]],
 ) -> str:
@@ -482,21 +548,21 @@ def build_index(
             links.append(f'                    <li><a href="{slug}.html">{html.escape(title)}</a>{mark}{sub}</li>')
         cards.append(
             f"""            <section class="course-section">
-                <h3>{html.escape(section_title)}</h3>
+                <h2>{html.escape(section_title)}</h2>
                 <p>{html.escape(section_desc)}</p>
                 <ol>
 {chr(10).join(links)}
                 </ol>
             </section>"""
         )
-    search_items = []
-    for slug, title, heading_text in entries:
-        section_title = SECTION_OF.get(slug, "")
-        data_title = f"{title} {section_title} {heading_text}".lower()
-        search_items.append(
-            f'                    <li data-title="{html.escape(data_title, quote=True)}">'
-            f'<a href="{slug}.html"><strong>{html.escape(title)}</strong><span>{html.escape(section_title)}</span></a></li>'
-        )
+    # Chapters come first so they outrank their own sections.
+    search_items = [search_item(f"{slug}.html", title, SECTION_OF[slug]) for slug, title, _ in entries]
+    for slug, title, headings in entries:
+        search_items += [
+            search_item(f"{slug}.html#{section_id}", label, title)
+            for section_id, label in headings
+            if label != title
+        ]
 
     head = page_head(
         f"{SITE_TITLE} | Computer Olympiad Guide",
@@ -512,8 +578,8 @@ def build_index(
 
     <main id="main-content" class="container home" tabindex="-1">
         <section class="home-intro">
-            <h2>เส้นทางเรียน Competitive Programming สำหรับนักเรียนไทย</h2>
-            <p>อ่านตามลำดับค่าย สอวน. หรือค้นหาหัวข้อที่ต้องใช้ทบทวนได้ทันที บทที่มีป้าย <span class="badge">โต้ตอบได้</span> มีแบบฝึกให้ลองเดินอัลกอริทึมทีละขั้นและทายคำตอบ</p>
+            <h1>เส้นทางเรียน Competitive Programming สำหรับนักเรียนไทย</h1>
+            <p>อ่านตามลำดับค่าย สอวน. หรือค้นหาหัวข้อที่ต้องใช้ทบทวนได้ทันที บทที่มีป้าย <span class="badge">โต้ตอบได้</span> มีแบบฝึกให้ลองเดินอัลกอริทึมทีละขั้นและทายคำตอบ หรือ<a href="{PDF_URL}">อ่านทั้งเล่มเป็น PDF</a></p>
             <label class="search-box">
                 <span>ค้นหาหัวข้อ</span>
                 <input id="topic-search" type="search" placeholder="เช่น DP, graph, recursion, queue (กด / เพื่อค้นหา)" autocomplete="off">
@@ -551,7 +617,7 @@ def build_404() -> str:
 
     <main id="main-content" class="container" tabindex="-1">
         <section class="not-found">
-            <h2>ไม่พบหน้าที่ค้นหา (404)</h2>
+            <h1>ไม่พบหน้าที่ค้นหา (404)</h1>
             <p>หน้าที่คุณพยายามเปิดอาจถูกย้ายหรือลบไปแล้ว</p>
             <p><a href="index.html">← กลับสู่หน้าหลัก</a></p>
         </section>
@@ -581,7 +647,7 @@ def write_extras() -> None:
 
 def main() -> None:
     copy_assets()
-    entries: list[tuple[str, str, str]] = []
+    entries: list[tuple[str, str, list[tuple[str, str]]]] = []
     interactive: set[str] = set()
     topics: dict[str, list[tuple[str, str]]] = {}
     for index, (slug, title) in enumerate(ORDER):
@@ -589,14 +655,13 @@ def main() -> None:
         if not source.exists():
             continue
         fragment = render_content(source)
-        fragment, sections = add_heading_anchors(fragment)
+        fragment, sections, searchable = add_heading_anchors(fragment)
         fragment = insert_lesson_toc(fragment, sections)
         with_math = 'class="math' in fragment
         description = page_description(fragment)
         page_html = wrap_page(slug, title, fragment, page_nav(index), description, with_math)
         (DOCS / f"{slug}.html").write_text(page_html, encoding="utf-8")
-        heading_text = " ".join(label for _, label in sections)
-        entries.append((slug, title, heading_text))
+        entries.append((slug, title, searchable))
         topics[slug] = sections
         if "data-widget=" in fragment:
             interactive.add(slug)

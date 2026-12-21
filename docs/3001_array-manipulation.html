@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="array-manipulation">Array Manipulation<a class="heading-anchor" href="#array-manipulation" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="array-manipulation">Array Manipulation<a class="heading-anchor" href="#array-manipulation" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#คำอธิบาย">คำอธิบาย</a></li>
                     <li><a href="#motivation-problem">Motivation problem</a></li>
@@ -127,7 +132,7 @@
                     <li><a href="#โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)</a></li>
                 </ul>
             </nav>
-<h4 id="คำอธิบาย">คำอธิบาย<a class="heading-anchor" href="#คำอธิบาย" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="คำอธิบาย">คำอธิบาย<a class="heading-anchor" href="#คำอธิบาย" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>โจทย์กลุ่ม array manipulation คือโจทย์ที่มีข้อมูลเรียงเป็นลำดับ
 แล้วต้องตอบคำถามหรือแก้ไขค่าในช่วงของ array ให้เร็วกว่าไล่ดูทุกช่องทุกครั้ง</p>
 <p>ตัวอย่างคำถามที่พบบ่อย</p>
@@ -139,7 +144,7 @@ l,r\rbrack</span></p></li>
 <li><p>หาค่าน้อยสุดหรือมากสุดในช่วง</p></li>
 <li><p>นับจำนวนค่าที่ตรงเงื่อนไขบางอย่าง</p></li>
 </ul>
-<h4 id="motivation-problem">Motivation problem<a class="heading-anchor" href="#motivation-problem" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="motivation-problem">Motivation problem<a class="heading-anchor" href="#motivation-problem" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ถ้ามี array ขนาด <span class="math inline">n</span> และมีคำถาม <span
 class="math inline">q</span> ครั้ง แต่ละครั้งถามผลรวมตั้งแต่ตำแหน่ง <span
 class="math inline">l</span> ถึง <span class="math inline">r</span>
@@ -154,7 +159,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 เวลารวมจะเป็น <span class="math inline">O(nq)</span> ซึ่งช้าเกินไปเมื่อ <span
 class="math inline">n,q</span> มีค่าประมาณ <span
 class="math inline">10^{5}</span></p>
-<h4 id="prefix-sum">Prefix sum<a class="heading-anchor" href="#prefix-sum" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="prefix-sum">Prefix sum<a class="heading-anchor" href="#prefix-sum" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ถ้า array ไม่มีการแก้ไขค่า เราสามารถ preprocess ด้วย prefix sum ได้</p>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pref<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
@@ -165,7 +170,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
 <p><code>pref[r] - pref[l-1]</code></p>
 <p>เวลา preprocess คือ <span class="math inline">O(n)</span> และตอบแต่ละ
 query ได้ใน <span class="math inline">O(1)</span></p>
-<h4 id="difference-array">Difference array<a class="heading-anchor" href="#difference-array" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="difference-array">Difference array<a class="heading-anchor" href="#difference-array" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ถ้าโจทย์ให้เพิ่มค่า <span class="math inline">x</span> ทุกตำแหน่งในช่วง <span
 class="math inline">\lbrack l,r\rbrack</span> หลายครั้ง แล้วค่อยถามค่า array
 สุดท้าย ใช้ difference array ได้</p>
@@ -184,7 +189,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#c
 <p>ลองคลิกสองช่องเพื่อดูว่าผลรวมช่วงมาจาก prefix sum สองค่าอย่างไร
 แล้วเปลี่ยนเป็นโหมด difference array เพื่อเพิ่มค่าทั้งช่วงหลายครั้ง</p>
 <div class="widget" data-widget="prefix-sum"><noscript><p>เปิด JavaScript เพื่อใช้งานแบบฝึกโต้ตอบนี้</p></noscript></div>
-<h4 id="prefix-sum-สองมิติ">Prefix sum สองมิติ<a class="heading-anchor" href="#prefix-sum-สองมิติ" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="prefix-sum-สองมิติ">Prefix sum สองมิติ<a class="heading-anchor" href="#prefix-sum-สองมิติ" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>สำหรับตาราง ให้ <code>P[i][j]</code> เป็นผลรวมของสี่เหลี่ยมตั้งแต่ <span
 class="math inline">(1,1)</span> ถึง <span
 class="math inline">(i,j)</span> ผลรวมของสี่เหลี่ยม <span
@@ -199,7 +204,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#c
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> <span class="dt">long</span> rect<span class="op">(</span><span class="dt">int</span> r1<span class="op">,</span> <span class="dt">int</span> c1<span class="op">,</span> <span class="dt">int</span> r2<span class="op">,</span> <span class="dt">int</span> c2<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> P<span class="op">[</span>r2<span class="op">][</span>c2<span class="op">]</span> <span class="op">-</span> P<span class="op">[</span>r1 <span class="op">-</span> <span class="dv">1</span><span class="op">][</span>c2<span class="op">]</span> <span class="op">-</span> P<span class="op">[</span>r2<span class="op">][</span>c1 <span class="op">-</span> <span class="dv">1</span><span class="op">]</span> <span class="op">+</span> P<span class="op">[</span>r1 <span class="op">-</span> <span class="dv">1</span><span class="op">][</span>c1 <span class="op">-</span> <span class="dv">1</span><span class="op">];</span></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h4 id="fenwick-tree">Fenwick Tree<a class="heading-anchor" href="#fenwick-tree" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="fenwick-tree">Fenwick Tree<a class="heading-anchor" href="#fenwick-tree" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Fenwick Tree หรือ Binary Indexed Tree ใช้ตอบ range sum และ point update
 ได้เร็ว</p>
 <ul>
@@ -232,7 +237,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#c
 <p>ใช้กับโจทย์ Dynamic Range Sum Queries <a href="#fn1"
 class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>
 ได้โดยตรง</p>
-<h4 id="segment-tree">Segment Tree<a class="heading-anchor" href="#segment-tree" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="segment-tree">Segment Tree<a class="heading-anchor" href="#segment-tree" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Segment Tree เหมาะเมื่อ operation ซับซ้อนกว่า sum เช่น min, max, gcd หรือมี
 range update</p>
 <ul>
@@ -280,7 +285,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#c
 <p>เปลี่ยน <code>+</code> เป็น <code>min</code>, <code>max</code> หรือ
 <code>gcd</code> (และค่าที่คืนเมื่อไม่ทับกันเป็น identity ของ operation นั้น) ก็ได้
 segment tree สำหรับ operation อื่นทันที</p>
-<h4 id="เลือกใช้อะไรดี">เลือกใช้อะไรดี<a class="heading-anchor" href="#เลือกใช้อะไรดี" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="เลือกใช้อะไรดี">เลือกใช้อะไรดี<a class="heading-anchor" href="#เลือกใช้อะไรดี" aria-hidden="true" tabindex="-1">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -317,7 +322,7 @@ segment tree สำหรับ operation อื่นทันที</p>
 </tr>
 </tbody>
 </table>
-<h4 id="แหล่งฝึก">แหล่งฝึก<a class="heading-anchor" href="#แหล่งฝึก" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="แหล่งฝึก">แหล่งฝึก<a class="heading-anchor" href="#แหล่งฝึก" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>Fenwick Tree <a href="#fn2" class="footnote-ref" id="fnref2"
 role="doc-noteref"><sup>2</sup></a></p></li>
@@ -328,7 +333,7 @@ id="fnref4" role="doc-noteref"><sup>4</sup></a></p></li>
 <li><p>Visualgo Segment Tree <a href="#fn5" class="footnote-ref"
 id="fnref5" role="doc-noteref"><sup>5</sup></a></p></li>
 </ul>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -371,10 +376,10 @@ href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </section>
 
 <script defer src="assets/widgets/prefix-sum.js"></script>
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="3000_greedy-algorithm.html" class="prev">Greedy Algorithm</a>
                 <a href="3002_search.html" class="next">Search</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

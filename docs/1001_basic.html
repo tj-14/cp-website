@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="การเขียนโปรแกรมเชิงแข่งขัน">การเขียนโปรแกรมเชิงแข่งขัน<a class="heading-anchor" href="#การเขียนโปรแกรมเชิงแข่งขัน" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="การเขียนโปรแกรมเชิงแข่งขัน">การเขียนโปรแกรมเชิงแข่งขัน<a class="heading-anchor" href="#การเขียนโปรแกรมเชิงแข่งขัน" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#หลักการ">หลักการ</a></li>
                     <li><a href="#ขั้นตอนการทำโจทย์หนึ่งข้อ">ขั้นตอนการทำโจทย์หนึ่งข้อ</a></li>
@@ -124,19 +129,19 @@
                     <li><a href="#โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)</a></li>
                 </ul>
             </nav>
-<h4 id="หลักการ">หลักการ<a class="heading-anchor" href="#หลักการ" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="หลักการ">หลักการ<a class="heading-anchor" href="#หลักการ" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>การเขียนโปรแกรมเชิงแข่งขัน (competitive programming)
 ประกอบด้วยสองทักษะที่ต้องฝึกคู่กัน</p>
-<h5 id="ออกแบบวิธีคิด-algorithm-design">ออกแบบวิธีคิด (algorithm design)<a class="heading-anchor" href="#ออกแบบวิธีคิด-algorithm-design" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="ออกแบบวิธีคิด-algorithm-design">ออกแบบวิธีคิด (algorithm design)<a class="heading-anchor" href="#ออกแบบวิธีคิด-algorithm-design" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>อ่านโจทย์ให้เข้าใจ แล้วหาวิธีแก้ที่ <strong>ถูกต้อง</strong> และ
 <strong>เร็วพอ</strong> ตามขนาดข้อมูล วิธีแก้ส่วนใหญ่คือการนำเทคนิคที่รู้จักกันดี (เช่น
 sorting, BFS, DP) มาผสมกับข้อสังเกตเฉพาะของโจทย์นั้น ยิ่งรู้จัก pattern
 มากก็ยิ่งเห็นทางได้เร็ว</p>
-<h5 id="เขียนโปรแกรมตามวิธีคิด-implementation">เขียนโปรแกรมตามวิธีคิด (implementation)<a class="heading-anchor" href="#เขียนโปรแกรมตามวิธีคิด-implementation" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="เขียนโปรแกรมตามวิธีคิด-implementation">เขียนโปรแกรมตามวิธีคิด (implementation)<a class="heading-anchor" href="#เขียนโปรแกรมตามวิธีคิด-implementation" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>วิธีคิดที่ถูกยังไม่พอ ต้องแปลงเป็นโค้ดที่ถูกต้องภายในเวลาจำกัด โปรแกรมในการแข่งขันมักสั้น
 (ไม่กี่สิบถึงไม่กี่ร้อยบรรทัด) และไม่ต้องดูแลต่อหลังแข่ง
 จึงเน้นความเร็วและความถูกต้องมากกว่าความสวยงาม</p>
-<h4 id="ขั้นตอนการทำโจทย์หนึ่งข้อ">ขั้นตอนการทำโจทย์หนึ่งข้อ<a class="heading-anchor" href="#ขั้นตอนการทำโจทย์หนึ่งข้อ" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ขั้นตอนการทำโจทย์หนึ่งข้อ">ขั้นตอนการทำโจทย์หนึ่งข้อ<a class="heading-anchor" href="#ขั้นตอนการทำโจทย์หนึ่งข้อ" aria-hidden="true" tabindex="-1">#</a></h2>
 <ol>
 <li><p><strong>อ่านโจทย์และ constraint</strong> ให้ครบ ขนาดของ <span
 class="math inline">n</span> บอกใบ้ว่าต้องใช้วิธีเร็วแค่ไหน</p></li>
@@ -149,7 +154,7 @@ class="math inline">n</span> บอกใบ้ว่าต้องใช้ว
 <li><p><strong>ส่งและอ่านผลตรวจ</strong>
 ถ้าไม่ผ่านให้หาว่าผิดเพราะอะไรจากสัญลักษณ์ผลตรวจ</p></li>
 </ol>
-<h4 id="การประเมินเวลา">การประเมินเวลา<a class="heading-anchor" href="#การประเมินเวลา" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="การประเมินเวลา">การประเมินเวลา<a class="heading-anchor" href="#การประเมินเวลา" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>grader ทั่วไปรัน C++ ได้ประมาณ <span class="math inline">10^{8}</span>
 คำสั่งง่าย ๆ ต่อวินาที (เครื่องเร็วอาจได้มากกว่านั้นหลายเท่า แต่ควรใช้ <span
 class="math inline">10^{8}</span> เป็นตัวเลขที่ปลอดภัย) นำ time complexity
@@ -204,7 +209,7 @@ class="math inline">O(1)</span> (มักเป็นสูตรคณิต�
 </tbody>
 </table>
 <p>รายละเอียดการวิเคราะห์อยู่ในบท Big O Notation</p>
-<h4 id="ผลตรวจจาก-grader">ผลตรวจจาก grader<a class="heading-anchor" href="#ผลตรวจจาก-grader" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ผลตรวจจาก-grader">ผลตรวจจาก grader<a class="heading-anchor" href="#ผลตรวจจาก-grader" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>grader ไทยหลายแห่ง เช่น programming.in.th แสดงผลแต่ละ test case
 เป็นสัญลักษณ์</p>
 <table>
@@ -238,7 +243,7 @@ class="math inline">O(1)</span> (มักเป็นสูตรคณิต�
 </tr>
 </tbody>
 </table>
-<h4 id="การบริหารเวลา">การบริหารเวลา<a class="heading-anchor" href="#การบริหารเวลา" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="การบริหารเวลา">การบริหารเวลา<a class="heading-anchor" href="#การบริหารเวลา" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>อ่านทุกข้อก่อน แล้วประเมินว่าข้อไหนใช้เวลาเท่าไรและได้คะแนนเท่าไร
 จากนั้นเรียงลำดับว่าจะทำข้อไหนก่อน</p></li>
@@ -247,7 +252,7 @@ class="math inline">O(1)</span> (มักเป็นสูตรคณิต�
 <li><p>ตั้งกฎให้ตัวเอง เช่น ถ้า debug เกิน 30 นาทีโดยไม่คืบหน้า ให้ไปอ่านข้ออื่นอย่างน้อย
 5 นาทีแล้วค่อยกลับมา</p></li>
 </ul>
-<h4 id="เมื่อหา-bug-ไม่เจอ">เมื่อหา bug ไม่เจอ<a class="heading-anchor" href="#เมื่อหา-bug-ไม่เจอ" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="เมื่อหา-bug-ไม่เจอ">เมื่อหา bug ไม่เจอ<a class="heading-anchor" href="#เมื่อหา-bug-ไม่เจอ" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>พิมพ์ค่าตัวแปรระหว่างทาง (debug print) ไปที่ <code>cerr</code> แทน
 <code>cout</code> เพื่อไม่ปนกับคำตอบ</p></li>
@@ -255,7 +260,7 @@ class="math inline">O(1)</span> (มักเป็นสูตรคณิต�
 <li><p><strong>Stress test</strong>: เขียน brute force ที่ช้าแต่แน่ใจว่าถูก
 แล้วสุ่ม input เล็ก ๆ มาเทียบคำตอบกับวิธีจริงจนกว่าจะเจอ input ที่ต่างกัน</p></li>
 </ul>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -272,10 +277,10 @@ Array</a></p></li>
 Set</a> และ <a
 href="https://programming.in.th/">programming.in.th</a></p>
 
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="1004_recursion.html" class="prev">Recursion</a>
                 <a href="2005_big-o-notation.html" class="next">Big O Notation</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

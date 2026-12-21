@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="set และ map ใน STL เก็บข้อมูล เรียงลำดับเสมอ โดยภายในเป็น red-black tree (self-balancing BST แบบหนึ่ง ดูบท Binary Search Tree) ความสูงจึงเป็น O\left( \log n…">
+    <meta name="description" content="set และ map ใน STL เก็บข้อมูล เรียงลำดับเสมอ โดยภายในเป็น red-black tree (self-balancing BST แบบหนึ่ง ดูบท Binary Search Tree) ความสูงจึงเป็น O( \log n )…">
     <meta name="theme-color" content="#253241">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="คู่มือโอลิมปิกคอมพิวเตอร์">
     <meta property="og:locale" content="th_TH">
     <meta property="og:title" content="Set and Map | คู่มือโอลิมปิกคอมพิวเตอร์">
-    <meta property="og:description" content="set และ map ใน STL เก็บข้อมูล เรียงลำดับเสมอ โดยภายในเป็น red-black tree (self-balancing BST แบบหนึ่ง ดูบท Binary Search Tree) ความสูงจึงเป็น O\left( \log n…">
+    <meta property="og:description" content="set และ map ใน STL เก็บข้อมูล เรียงลำดับเสมอ โดยภายในเป็น red-black tree (self-balancing BST แบบหนึ่ง ดูบท Binary Search Tree) ความสูงจึงเป็น O( \log n )…">
     <meta property="og:url" content="https://tossatree.com/cp-website/2007_set-map.html">
     <link rel="canonical" href="https://tossatree.com/cp-website/2007_set-map.html">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="set-map">Set &amp; Map<a class="heading-anchor" href="#set-map" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="set-map">Set &amp; Map<a class="heading-anchor" href="#set-map" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#คำอธิบาย">คำอธิบาย</a></li>
                     <li><a href="#set">set</a></li>
@@ -124,7 +129,7 @@
                     <li><a href="#โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)</a></li>
                 </ul>
             </nav>
-<h4 id="คำอธิบาย">คำอธิบาย<a class="heading-anchor" href="#คำอธิบาย" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="คำอธิบาย">คำอธิบาย<a class="heading-anchor" href="#คำอธิบาย" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><code>set</code> และ <code>map</code> ใน STL เก็บข้อมูล
 <strong>เรียงลำดับเสมอ</strong> โดยภายในเป็น red-black tree (self-balancing
 BST แบบหนึ่ง ดูบท Binary Search Tree) ความสูงจึงเป็น <span
@@ -137,7 +142,7 @@ class="math inline">O\left( \log n \right)</span> ทำให้ค้นหา
 <li><p><code>map</code> เก็บคู่ <strong>key-value</strong> ที่ key ไม่ซ้ำกัน
 เหมือน dictionary ใน Python หรือ array ที่ index เป็นอะไรก็ได้</p></li>
 </ul>
-<h4 id="set">set<a class="heading-anchor" href="#set" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="set">set<a class="heading-anchor" href="#set" aria-hidden="true" tabindex="-1">#</a></h2>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>set<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> s<span class="op">;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>s<span class="op">.</span>insert<span class="op">(</span><span class="dv">2</span><span class="op">);</span></span>
@@ -151,7 +156,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>s<span class="op">.</span>erase<span class="op">(</span><span class="dv">5</span><span class="op">);</span>                  <span class="co">// ลบ 5</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="op">*</span>s<span class="op">.</span>begin<span class="op">();</span>          <span class="co">// 2 = ค่าน้อยสุด</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="op">*</span>s<span class="op">.</span>rbegin<span class="op">();</span>         <span class="co">// 10 = ค่ามากสุด</span></span></code></pre>
-<h5 id="ค้นหาค่าที่ใกล้ที่สุด">ค้นหาค่าที่ใกล้ที่สุด<a class="heading-anchor" href="#ค้นหาค่าที่ใกล้ที่สุด" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="ค้นหาค่าที่ใกล้ที่สุด">ค้นหาค่าที่ใกล้ที่สุด<a class="heading-anchor" href="#ค้นหาค่าที่ใกล้ที่สุด" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>เพราะข้อมูลเรียงอยู่แล้ว จึงหาค่าแรกที่ <span class="math inline">\geq x</span>
 หรือ <span class="math inline">&gt; x</span> ได้ใน <span
 class="math inline">O\left( \log n \right)</span> ใช้บ่อยมากในการแข่งขัน</p>
@@ -167,7 +172,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
 <p>ต้องใช้ <code>s.lower_bound(x)</code> ไม่ใช่
 <code>lower_bound(s.begin(), s.end(), x)</code> เพราะแบบหลังกับ set ใช้เวลา
 <span class="math inline">O(n)</span></p>
-<h4 id="multiset">multiset<a class="heading-anchor" href="#multiset" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="multiset">multiset<a class="heading-anchor" href="#multiset" aria-hidden="true" tabindex="-1">#</a></h2>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>multiset<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> ms <span class="op">=</span> <span class="op">{</span><span class="dv">5</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">3</span><span class="op">};</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> ms<span class="op">.</span>count<span class="op">(</span><span class="dv">5</span><span class="op">);</span>      <span class="co">// 2</span></span>
@@ -177,7 +182,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#c
 <p><code>ms.erase(x)</code> ลบทุกตัวที่เท่ากับ <code>x</code>
 ถ้าต้องการลบตัวเดียวต้องใช้ <code>ms.erase(ms.find(x))</code> (ตรวจก่อนว่า
 <code>find</code> ไม่คืน <code>end()</code>)</p>
-<h4 id="map">map<a class="heading-anchor" href="#map" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="map">map<a class="heading-anchor" href="#map" aria-hidden="true" tabindex="-1">#</a></h2>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>map<span class="op">&lt;</span>string<span class="op">,</span> <span class="dt">int</span><span class="op">&gt;</span> cnt<span class="op">;</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>cnt<span class="op">[</span><span class="st">&quot;apple&quot;</span><span class="op">]</span> <span class="op">=</span> <span class="dv">3</span><span class="op">;</span>          <span class="co">// เพิ่มหรือแก้ค่า</span></span>
@@ -194,7 +199,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#c
 <p>ระวัง: แค่ <strong>อ่าน</strong> <code>cnt["cherry"]</code> ก็สร้าง key
 <code>"cherry"</code> ด้วยค่า 0 ขึ้นมาทันที ถ้าต้องการแค่ตรวจให้ใช้
 <code>count</code> หรือ <code>find</code></p>
-<h4 id="ความเร็ว">ความเร็ว<a class="heading-anchor" href="#ความเร็ว" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ความเร็ว">ความเร็ว<a class="heading-anchor" href="#ความเร็ว" aria-hidden="true" tabindex="-1">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -235,7 +240,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#c
 <code>unordered_map</code> ใช้ hash table (ดูบท Hash Table) เร็วกว่าเฉลี่ย
 <span class="math inline">O(1)</span> แต่ไม่มี <code>lower_bound</code>
 และอาจช้าลงมากถ้าถูกออกแบบ input มาให้ชนกัน</p>
-<h4 id="ตัวอย่าง-นับความถี่และหาค่าที่พบบ่อยที่สุด">ตัวอย่าง: นับความถี่และหาค่าที่พบบ่อยที่สุด<a class="heading-anchor" href="#ตัวอย่าง-นับความถี่และหาค่าที่พบบ่อยที่สุด" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="ตัวอย่าง-นับความถี่และหาค่าที่พบบ่อยที่สุด">ตัวอย่าง: นับความถี่และหาค่าที่พบบ่อยที่สุด<a class="heading-anchor" href="#ตัวอย่าง-นับความถี่และหาค่าที่พบบ่อยที่สุด" aria-hidden="true" tabindex="-1">#</a></h2>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span>string<span class="op">&gt;</span> words <span class="op">=</span> <span class="op">{</span><span class="st">&quot;a&quot;</span><span class="op">,</span> <span class="st">&quot;b&quot;</span><span class="op">,</span> <span class="st">&quot;a&quot;</span><span class="op">,</span> <span class="st">&quot;c&quot;</span><span class="op">,</span> <span class="st">&quot;b&quot;</span><span class="op">,</span> <span class="st">&quot;a&quot;</span><span class="op">};</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>map<span class="op">&lt;</span>string<span class="op">,</span> <span class="dt">int</span><span class="op">&gt;</span> freq<span class="op">;</span></span>
@@ -246,7 +251,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#c
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>best<span class="op">.</span>empty<span class="op">()</span> <span class="op">||</span> c <span class="op">&gt;</span> freq<span class="op">[</span>best<span class="op">])</span> best <span class="op">=</span> w<span class="op">;</span></span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> best <span class="op">&lt;&lt;</span> <span class="ch">&#39; &#39;</span> <span class="op">&lt;&lt;</span> freq<span class="op">[</span>best<span class="op">];</span>  <span class="co">// a 3</span></span></code></pre>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>
 <ul>
@@ -263,10 +268,10 @@ Tickets</a> (<code>multiset</code> + <code>upper_bound</code>)</p></li>
 Set</a> และ <a
 href="https://programming.in.th/">programming.in.th</a></p>
 
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="2003_binary-search-tree.html" class="prev">Binary Search Tree</a>
                 <a href="2000_graph-structure.html" class="next">Graph Structure</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

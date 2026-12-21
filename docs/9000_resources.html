@@ -19,12 +19,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -89,18 +89,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="แนวทางการฝึกด้วยตัวเอง">แนวทางการฝึกด้วยตัวเอง<a class="heading-anchor" href="#แนวทางการฝึกด้วยตัวเอง" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="แนวทางการฝึกด้วยตัวเอง">แนวทางการฝึกด้วยตัวเอง<a class="heading-anchor" href="#แนวทางการฝึกด้วยตัวเอง" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#สำหรับก่อน-สอวน-ค่าย-1">สำหรับก่อน สอวน. ค่าย 1</a></li>
                     <li><a href="#สำหรับ-สอวน-ค่าย-1">สำหรับ สอวน. ค่าย 1</a></li>
@@ -113,7 +118,7 @@
             </nav>
 <p>อ้างอิงเนื้อหาตามลำดับของค่าย สอวน.
 เพราะเป็นแนวทางหลักในเส้นทางการเขียนโปรแกรมเชิงแข่งขัน</p>
-<h4 id="สำหรับก่อน-สอวน-ค่าย-1">สำหรับก่อน สอวน. ค่าย 1<a class="heading-anchor" href="#สำหรับก่อน-สอวน-ค่าย-1" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="สำหรับก่อน-สอวน-ค่าย-1">สำหรับก่อน สอวน. ค่าย 1<a class="heading-anchor" href="#สำหรับก่อน-สอวน-ค่าย-1" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ถ้าไม่เคยเขียนภาษา C++ มาก่อน แนะนำให้เริ่มจาก <a
 href="https://cplusplus.com/files/tutorial.pdf">C++ Language
 Tutorial</a> แล้วต่อด้วย <a
@@ -128,7 +133,7 @@ Handbook</a> ซึ่งเป็นหนังสือหลักของ�
 <li><p>recursion แบบง่าย</p></li>
 </ul>
 <p>ควรฝึกโจทย์ที่ไม่ต้องใช้อัลกอริทึมซับซ้อนก่อน เพื่อให้ชินกับการอ่านโจทย์และ debug</p>
-<h4 id="สำหรับ-สอวน-ค่าย-1">สำหรับ สอวน. ค่าย 1<a class="heading-anchor" href="#สำหรับ-สอวน-ค่าย-1" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="สำหรับ-สอวน-ค่าย-1">สำหรับ สอวน. ค่าย 1<a class="heading-anchor" href="#สำหรับ-สอวน-ค่าย-1" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>หัวข้อที่ควรมั่นใจ</p>
 <ul>
 <li><p>C++ syntax และ STL พื้นฐาน เช่น <code>vector</code>,
@@ -140,7 +145,7 @@ Handbook</a> ซึ่งเป็นหนังสือหลักของ�
 </ul>
 <p>วิธีฝึกที่แนะนำคือเลือกโจทย์ง่ายวันละ 2-3 ข้อ แล้วหลังทำเสร็จให้จดว่าโจทย์นั้นใช้ pattern
 อะไร</p>
-<h4 id="สำหรับ-สอวน-ค่าย-2">สำหรับ สอวน. ค่าย 2<a class="heading-anchor" href="#สำหรับ-สอวน-ค่าย-2" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="สำหรับ-สอวน-ค่าย-2">สำหรับ สอวน. ค่าย 2<a class="heading-anchor" href="#สำหรับ-สอวน-ค่าย-2" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>หัวข้อหลักจะเริ่มเป็น data structures และ algorithms</p>
 <ul>
 <li><p>stack, queue, priority queue</p></li>
@@ -153,8 +158,8 @@ Handbook</a> ซึ่งเป็นหนังสือหลักของ�
 </ul>
 <p>ในช่วงนี้ควรเริ่มอ่านเฉลยหลังพยายามเองพอสมควร เพราะสิ่งสำคัญคือการสะสม pattern
 ของโจทย์</p>
-<h4 id="สำหรับขั้นต่อไป">สำหรับขั้นต่อไป<a class="heading-anchor" href="#สำหรับขั้นต่อไป" aria-hidden="true" tabindex="-1">#</a></h4>
-<h5 id="อ่านเพิ่มเป็นหัวข้อ">อ่านเพิ่มเป็นหัวข้อ<a class="heading-anchor" href="#อ่านเพิ่มเป็นหัวข้อ" aria-hidden="true" tabindex="-1">#</a></h5>
+<h2 id="สำหรับขั้นต่อไป">สำหรับขั้นต่อไป<a class="heading-anchor" href="#สำหรับขั้นต่อไป" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="อ่านเพิ่มเป็นหัวข้อ">อ่านเพิ่มเป็นหัวข้อ<a class="heading-anchor" href="#อ่านเพิ่มเป็นหัวข้อ" aria-hidden="true" tabindex="-1">#</a></h3>
 <ul>
 <li><p><a href="https://usaco.guide/">USACO Guide</a> เนื้อหาเรียงตามระดับ
 พร้อมโจทย์</p></li>
@@ -167,7 +172,7 @@ Problem Solving</a> (เนื้อหาซ้อนกับ Competitive Prog
 href="https://www.youtube.com/watch?v=1S0mP_I8YzU&amp;list=PL0ROnaCzUGB65_YkASLAEmcW_mtxFtq4m">การออกแบบและวิเคราะห์อัลกอริทึม</a>
 โดย อ.สมชาย ประสิทธิ์จูตระกูล</p></li>
 </ul>
-<h5 id="เว็บไซต์ทำโจทย์-graders">เว็บไซต์ทำโจทย์ (graders)<a class="heading-anchor" href="#เว็บไซต์ทำโจทย์-graders" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="เว็บไซต์ทำโจทย์-graders">เว็บไซต์ทำโจทย์ (graders)<a class="heading-anchor" href="#เว็บไซต์ทำโจทย์-graders" aria-hidden="true" tabindex="-1">#</a></h3>
 <ul>
 <li><p><a href="https://cses.fi/problemset/">CSES Problem Set</a>
 ชุดโจทย์คู่กับหนังสือหลัก เรียงตามหัวข้อ</p></li>
@@ -182,7 +187,7 @@ href="https://kenkoooo.com/atcoder/">AtCoder Problems</a>
 เพื่อเลือกโจทย์ตามระดับ</p></li>
 <li><p><a href="https://open.kattis.com/">Kattis</a></p></li>
 </ul>
-<h4 id="สำหรับค่าย-สสวท">สำหรับค่าย สสวท.<a class="heading-anchor" href="#สำหรับค่าย-สสวท" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="สำหรับค่าย-สสวท">สำหรับค่าย สสวท.<a class="heading-anchor" href="#สำหรับค่าย-สสวท" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p><a
 href="https://thailand-oi-task-team.github.io/materials/">เอกสารค่าย
@@ -190,14 +195,14 @@ href="https://thailand-oi-task-team.github.io/materials/">เอกสารค�
 <li><p>บท Advanced Data Structures, DP Optimization และ Max Flow,
 Matching และ FPT ในคู่มือนี้ สรุปจากสไลด์ที่ใช้สอนในค่าย</p></li>
 </ul>
-<h4 id="วิธีใช้เวลาอ่านเฉลย">วิธีใช้เวลาอ่านเฉลย<a class="heading-anchor" href="#วิธีใช้เวลาอ่านเฉลย" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="วิธีใช้เวลาอ่านเฉลย">วิธีใช้เวลาอ่านเฉลย<a class="heading-anchor" href="#วิธีใช้เวลาอ่านเฉลย" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>อ่านเฉพาะ idea ก่อน อย่าเพิ่งดู code</p></li>
 <li><p>ปิดเฉลยแล้วลอง implement เอง</p></li>
 <li><p>ถ้าติด ให้เทียบเฉพาะส่วนที่ต่าง</p></li>
 <li><p>หลังผ่านแล้ว ให้เขียนสรุป 2-3 บรรทัดว่าโจทย์นี้สอน pattern อะไร</p></li>
 </ul>
-<h4 id="checklist-การฝึก">Checklist การฝึก<a class="heading-anchor" href="#checklist-การฝึก" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="checklist-การฝึก">Checklist การฝึก<a class="heading-anchor" href="#checklist-การฝึก" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>ทำโจทย์ง่ายให้เร็วและถูกก่อนเพิ่มความยาก</p></li>
 <li><p>หลัง contest ให้ upsolve ข้อที่ทำไม่ได้อย่างน้อย 1 ข้อ</p></li>
@@ -205,10 +210,10 @@ Matching และ FPT ในคู่มือนี้ สรุปจาก�
 <li><p>วัดความก้าวหน้าจากจำนวน pattern ที่จำได้ ไม่ใช่จำนวนโจทย์อย่างเดียว</p></li>
 </ul>
 
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="3102_path-circuit.html" class="prev">Path and Circuit</a>
                 <a href="5000_advanced-data-structures.html" class="next">Advanced Data Structures</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>

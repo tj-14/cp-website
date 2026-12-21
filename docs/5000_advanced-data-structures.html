@@ -32,12 +32,12 @@
 <body>
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header>
-        <h1><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></h1>
-        <p>Computer Olympiad Guide for Thai High School Students</p>
+        <p class="site-title"><a href="index.html">คู่มือโอลิมปิกคอมพิวเตอร์</a></p>
+        <p class="site-tagline">Computer Olympiad Guide for Thai High School Students</p>
     </header>
 
     <div class="container page-layout">
-        <aside class="site-nav" aria-label="สารบัญหลัก">
+        <nav class="site-nav" aria-label="สารบัญหลัก">
             <details class="site-nav-menu" open>
             <summary>สารบัญบทเรียน</summary>
             <a class="site-nav-home" href="index.html">ภาพรวมหลักสูตร</a>
@@ -102,18 +102,23 @@
             <script>
                 if (matchMedia('(max-width: 768px)').matches) {
                     document.currentScript.previousElementSibling.open = false;
+                } else {
+                    // Bring the current chapter into view when the list is taller than the screen.
+                    const nav = document.currentScript.parentElement;
+                    const current = nav.querySelector('[aria-current="page"]');
+                    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
                 }
             </script>
-        </aside>
+        </nav>
         <main id="main-content" tabindex="-1">
             <div class="breadcrumb">
                 <a href="index.html">← กลับสู่หน้าหลัก (Back to Home)</a>
             </div>
 
             <article class="content">
-<h3 id="advanced-data-structures">Advanced Data Structures<a class="heading-anchor" href="#advanced-data-structures" aria-hidden="true" tabindex="-1">#</a></h3>
+<h1 id="advanced-data-structures">Advanced Data Structures<a class="heading-anchor" href="#advanced-data-structures" aria-hidden="true" tabindex="-1">#</a></h1>
             <nav class="lesson-toc" aria-label="สารบัญในบทเรียน">
-                <h4>ในบทนี้</h4>
+                <p class="lesson-toc-title">ในบทนี้</p>
                 <ul>
                     <li><a href="#lowest-common-ancestor-lca">Lowest Common Ancestor (LCA)</a></li>
                     <li><a href="#fenwick-tree-binary-indexed-tree">Fenwick Tree (Binary Indexed Tree)</a></li>
@@ -145,7 +150,7 @@ Data Structures (sol)</a></p></li>
 แต่ต้องแปลงโจทย์ให้เหลือ “update ช่วง / query ช่วง” หรือ “query บนเส้นทางใน tree”
 ก่อน</p></li>
 </ol>
-<h4 id="lowest-common-ancestor-lca">Lowest Common Ancestor (LCA)<a class="heading-anchor" href="#lowest-common-ancestor-lca" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="lowest-common-ancestor-lca">Lowest Common Ancestor (LCA)<a class="heading-anchor" href="#lowest-common-ancestor-lca" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>LCA ของ <span class="math inline">u</span> และ <span
 class="math inline">v</span> ใน rooted tree คือ vertex
 ที่ลึกที่สุดที่เป็นบรรพบุรุษของทั้งคู่</p>
@@ -193,7 +198,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#c
 <p>ระยะทางระหว่าง <span class="math inline">u</span> กับ <span
 class="math inline">v</span> คือ
 <code>dep[u] + dep[v] - 2 * dep[lca(u, v)]</code></p>
-<h4 id="fenwick-tree-binary-indexed-tree">Fenwick Tree (Binary Indexed Tree)<a class="heading-anchor" href="#fenwick-tree-binary-indexed-tree" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="fenwick-tree-binary-indexed-tree">Fenwick Tree (Binary Indexed Tree)<a class="heading-anchor" href="#fenwick-tree-binary-indexed-tree" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ถ้าต้องการแค่ point update กับ prefix sum, Fenwick tree สั้นกว่า segment
 tree มาก ช่อง <code>bit[i]</code> เก็บผลรวมช่วงยาว <code>i &amp; -i</code>
 (บิตต่ำสุดของ <span class="math inline">i</span>) ที่จบที่ <span
@@ -213,10 +218,10 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">// sum ของ [l, r] = prefix(r) - prefix(l - 1)</span></span></code></pre>
 <p>ซ้อนลูปสองชั้นจะได้ <strong>2D Fenwick tree</strong> สำหรับผลรวมสี่เหลี่ยม ใช้
 <span class="math inline">O\left( \log^{2}n \right)</span> ต่อคำสั่ง</p>
-<h4 id="lazy-เลื่อนงานไปทำทีหลัง">Lazy: เลื่อนงานไปทำทีหลัง<a class="heading-anchor" href="#lazy-เลื่อนงานไปทำทีหลัง" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="lazy-เลื่อนงานไปทำทีหลัง">Lazy: เลื่อนงานไปทำทีหลัง<a class="heading-anchor" href="#lazy-เลื่อนงานไปทำทีหลัง" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>แนวคิด lazy คือ <strong>ไม่ทำงานจนกว่าจะจำเป็น</strong>
 แล้วจดไว้ว่าค้างอะไรอยู่</p>
-<h5 id="lazy-deletion-ใน-heap">Lazy deletion ใน heap<a class="heading-anchor" href="#lazy-deletion-ใน-heap" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="lazy-deletion-ใน-heap">Lazy deletion ใน heap<a class="heading-anchor" href="#lazy-deletion-ใน-heap" aria-hidden="true" tabindex="-1">#</a></h3>
 <p><code>priority_queue</code> ลบสมาชิกที่ไม่ใช่ top ไม่ได้ วิธีแก้คือเก็บอีก heap
 หนึ่งไว้จดว่า “ลบแล้ว” และค่อยทิ้งตอนมันขึ้นมาเป็น top</p>
 <pre
@@ -231,7 +236,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#c
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> pq<span class="op">.</span>top<span class="op">();</span></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<h5 id="lazy-propagation-ใน-segment-tree">Lazy propagation ใน segment tree<a class="heading-anchor" href="#lazy-propagation-ใน-segment-tree" aria-hidden="true" tabindex="-1">#</a></h5>
+<h3 id="lazy-propagation-ใน-segment-tree">Lazy propagation ใน segment tree<a class="heading-anchor" href="#lazy-propagation-ใน-segment-tree" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ถ้าบวก <span class="math inline">x</span> ทั้งช่วง <span
 class="math inline">\lbrack l,r\rbrack</span> โดย update ทีละตัวจะใช้ <span
 class="math inline">O\left( n\log n \right)</span> แทนที่จะเป็นอย่างนั้น เมื่อ
@@ -277,7 +282,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#c
 <p>ถ้ามี update หลายแบบ เช่น <strong>set</strong> และ <strong>add</strong>
 ให้เก็บ lazy แยกกัน (<code>lzSet</code>, <code>lzAdd</code>)
 และคิดให้ดีว่าเมื่อซ้อนกันต้องทำอะไรก่อน เช่น set ล้าง add ที่ค้างอยู่ทั้งหมด</p>
-<h4 id="persistent-segment-tree">Persistent Segment Tree<a class="heading-anchor" href="#persistent-segment-tree" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="persistent-segment-tree">Persistent Segment Tree<a class="heading-anchor" href="#persistent-segment-tree" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Persistent data structure เก็บ <strong>ทุกเวอร์ชัน</strong> หลังการ update
 แต่ละครั้ง และ query เวอร์ชันเก่าได้</p>
 <p>สังเกตว่า point update เปลี่ยนแค่ node บนเส้นทางจาก root ถึง leaf ซึ่งมี <span
@@ -318,7 +323,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#c
 <p>หน่วยความจำรวม <span class="math inline">O\left( n + q\log n
 \right)</span> ต่างจากการ copy ทั้ง tree ทุกครั้งซึ่งใช้ <span
 class="math inline">O(nq)</span></p>
-<h4 id="heavy-light-decomposition-hld">Heavy-Light Decomposition (HLD)<a class="heading-anchor" href="#heavy-light-decomposition-hld" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="heavy-light-decomposition-hld">Heavy-Light Decomposition (HLD)<a class="heading-anchor" href="#heavy-light-decomposition-hld" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>HLD ใช้ตอบ query บน <strong>เส้นทาง</strong> ใน tree เช่น
 “ค่ามากสุดบนเส้นทาง <span class="math inline">u</span> ถึง <span
 class="math inline">v</span>” พร้อม update ค่าใน vertex</p>
@@ -374,7 +379,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#c
 <span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a><span class="co">// เริ่มด้วย dfs_sz(0); nxt[0] = 0; dfs_hld(0);</span></span></code></pre>
 <p>ข้อดีของการเรียงแบบนี้คือได้ทั้ง path query และ subtree query (ช่วง
 <code>[in[v], out[v])</code>) ในโครงสร้างเดียว</p>
-<h4 id="treap-ไม่ออกสอบ">Treap (ไม่ออกสอบ)<a class="heading-anchor" href="#treap-ไม่ออกสอบ" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="treap-ไม่ออกสอบ">Treap (ไม่ออกสอบ)<a class="heading-anchor" href="#treap-ไม่ออกสอบ" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Treap คือ binary search tree ที่แต่ละ node มี priority แบบสุ่ม และเรียงเป็น
 heap ตาม priority ทำให้ความสูงเฉลี่ย <span class="math inline">O\left( \log
 n \right)</span> รุ่นที่ใช้บ่อยคือ <strong>implicit treap</strong> ซึ่ง
@@ -387,7 +392,7 @@ href="https://usaco.guide/adv/treaps?lang=cpp">Treaps (USACO Guide)</a>,
 <a
 href="https://www.youtube.com/watch?v=obNToo8ZfTk&amp;list=PLrOEQRd-CQtRp8TRICVsyG9bFqu-IfW1Z">วิดีโอ
 Treap</a></p>
-<h4 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>LCA</p>
 <ul>
 <li><p><a href="https://cses.fi/problemset/task/1687">Company Queries
@@ -428,7 +433,7 @@ href="https://acm.timus.ru/problem.aspx?space=1&amp;num=1553">Timus 1553
 Caves and Tunnels</a> (HLD)</p></li>
 <li><p><code>o57_mar_c2_circleempire</code> บน Evaluator</p></li>
 </ul>
-<h4 id="อ่านเพิ่ม">อ่านเพิ่ม<a class="heading-anchor" href="#อ่านเพิ่ม" aria-hidden="true" tabindex="-1">#</a></h4>
+<h2 id="อ่านเพิ่ม">อ่านเพิ่ม<a class="heading-anchor" href="#อ่านเพิ่ม" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><p>LCA: <a
 href="https://usaco.guide/plat/binary-jump?lang=cpp">Binary Jumping
@@ -459,10 +464,10 @@ href="https://assets.hkoi.org/training2024/ds-iv.pdf">DS
 (IV)</a></p></li>
 </ul>
 
-            <div class="page-nav">
+            <nav class="page-nav" aria-label="บทก่อนหน้าและบทถัดไป">
                 <a href="9000_resources.html" class="prev">Resources</a>
                 <a href="5001_dp-optimization.html" class="next">DP Optimization</a>
-            </div>
+            </nav>
             </article>
         </main>
     </div>
