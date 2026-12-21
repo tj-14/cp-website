@@ -17,6 +17,7 @@
 - รูปและ widget: `book/assets/` (widget ใส่ในบทด้วย `#widget("name")` แล้วเขียน `book/assets/widgets/name.js`)
 - หน้าตาเว็บ: `docs/style.css`
 - ลำดับบทและ template HTML: `scripts/build_docs.py`
+- หน้าตา PDF: `book/template/book.typ` และลำดับบทใน PDF: `book/comp_book.typ` (ใช้ฟอนต์ Sarabun และ IBM Plex Sans Thai)
 
 ไฟล์ `docs/*.html` สร้างจาก `make site` ไม่ต้องแก้เอง
 
