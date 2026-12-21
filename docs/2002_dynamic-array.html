@@ -145,11 +145,11 @@ class="math inline">O(1)</span></p></li>
 แล้วคืนพื้นที่เก่า ครั้งนั้นใช้ <span class="math inline">O(n)</span></p></li>
 </ul>
 <figure>
-<p><img alt="Dynamic array resize."
+<p><img alt="เมื่อเต็ม จะจองพื้นที่ใหม่ที่ใหญ่เป็นสองเท่าแล้วคัดลอกข้อมูลเดิมไป"
 src="assets/diagrams/dynamic-array.svg"
 style="width:88.0%" /></p>
-<figcaption><p>Dynamic array resize. Original diagram for this
-guide.</p></figcaption>
+<figcaption><p>เมื่อเต็ม
+จะจองพื้นที่ใหม่ที่ใหญ่เป็นสองเท่าแล้วคัดลอกข้อมูลเดิมไป</p></figcaption>
 </figure>
 <h3 id="ทำไมต้องขยายเป็นสองเท่า">ทำไมต้องขยายเป็นสองเท่า<a class="heading-anchor" href="#ทำไมต้องขยายเป็นสองเท่า" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ถ้าขยายทีละ 1 ช่อง ทุกการ push จะต้องคัดลอกทั้ง array รวม <span
@@ -176,11 +176,10 @@ class="math inline">O(n)</span></p></li>
 แต่ในการแข่งขันไม่จำเป็น</p></li>
 </ul>
 <figure>
-<p><img alt="Deleting an array element by shifting later elements left."
+<p><img alt="ลบตัวที่ index 2 โดยเลื่อนตัวที่อยู่หลังมาทางซ้าย"
 src="assets/diagrams/array-delete.svg"
 style="width:88.0%" /></p>
-<figcaption><p>Deleting an array element by shifting later elements
-left. Original diagram for this guide.</p></figcaption>
+<figcaption><p>ลบตัวที่ index 2 โดยเลื่อนตัวที่อยู่หลังมาทางซ้าย</p></figcaption>
 </figure>
 <h2 id="เขียน-dynamic-array-เอง">เขียน dynamic array เอง<a class="heading-anchor" href="#เขียน-dynamic-array-เอง" aria-hidden="true" tabindex="-1">#</a></h2>
 <pre

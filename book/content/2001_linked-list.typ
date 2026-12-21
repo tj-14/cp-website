@@ -9,7 +9,7 @@ Linked list คือโครงสร้างข้อมูลเชิง�
 
 #figure(
   image("../assets/diagrams/linked-list.svg", width: 86%),
-  caption: [Singly linked list. Original diagram for this guide.],
+  caption: [Singly linked list ที่มี 3 node],
 )
 
 จากรูป node แรกเก็บ 12 และชี้ไปที่ node ที่เก็บ 99 ซึ่งชี้ต่อไปที่ 37 และ node สุดท้ายชี้ไปที่ `nullptr` (ไม่มี node ถัดไป)
@@ -22,7 +22,8 @@ Linked list คือโครงสร้างข้อมูลเชิง�
   header([Operation], [Array / vector], [Linked list]),
   [เข้าถึงตัวที่ $i$], [$O(1)$], [$O(n)$ ต้องเดินจาก head],
   [แทรก/ลบ ตรงกลาง (เมื่อรู้ตำแหน่งแล้ว)], [$O(n)$ ต้องเลื่อนตัวอื่น], [$O(1)$ แก้ pointer],
-  [แทรก/ลบ ท้าย], [$O(1)$ เฉลี่ย], [$O(1)$ ถ้าเก็บ tail],
+  [แทรกท้าย], [$O(1)$ เฉลี่ย], [$O(1)$ ถ้าเก็บ tail],
+  [ลบท้าย], [$O(1)$], [$O(1)$ ถ้าเป็น doubly linked list (singly ต้องเดินหาตัวก่อนท้าย $O(n)$)],
   [หน่วยความจำ], [ต่อเนื่อง, cache ดี], [กระจาย, ใช้ pointer เพิ่ม],
 )
 

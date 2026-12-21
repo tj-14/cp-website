@@ -185,7 +185,9 @@ class="math inline">W</span> ให้มูลค่ารวมมากที
 และน้ำหนักรวมไม่เกิน <span class="math inline">c</span></p></li>
 <li><p><strong>Relate</strong>: ชิ้นที่ <span class="math inline">i</span>
 ไม่เลือกหรือเลือก:
-<code>dp[i][c] = max(dp[i-1][c], dp[i-1][c - w_i] + v_i)</code></p></li>
+<code>dp[i][c] = max(dp[i-1][c], dp[i-1][c - w_i] + v_i)</code> (ถ้า
+<span class="math inline">c &lt; w_{i}</span> ใส่ชิ้นนี้ไม่ได้ จึงเหลือแค่
+<code>dp[i-1][c]</code>)</p></li>
 <li><p><strong>Base</strong>: <code>dp[0][c] = 0</code></p></li>
 <li><p><strong>Time</strong>: <span
 class="math inline">O(nW)</span></p></li>

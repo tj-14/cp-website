@@ -194,7 +194,7 @@ HLD ใช้ตอบ query บน *เส้นทาง* ใน tree เช�
 
 - *Heavy child* ของ $v$ คือลูกที่ subtree ใหญ่ที่สุด ลูกที่เหลือเป็น *light child*
 - ต่อ heavy edge กันได้เป็น *heavy path* และแต่ละ vertex อยู่ใน heavy path เดียว
-- ทุกครั้งที่เดินผ่าน light edge ขึ้นไป ขนาด subtree อย่างน้อยเท่าตัว ดังนั้นเส้นทางใด ๆ ผ่าน light edge ไม่เกิน $O(log n)$ ครั้ง
+- ทุกครั้งที่เดินผ่าน light edge ขึ้นไป ขนาด subtree จะเพิ่มเป็นอย่างน้อยสองเท่า ดังนั้นเส้นทางใด ๆ ผ่าน light edge ไม่เกิน $O(log n)$ ครั้ง
 
 ถ้า DFS โดยไปที่ heavy child ก่อนเสมอ แต่ละ heavy path จะได้ลำดับ `in[]` ที่ติดกัน จึงใช้ segment tree ตัวเดียวบน `in[]` ได้ เส้นทางหนึ่งแตกเป็น $O(log n)$ ช่วง แต่ละช่วงใช้ $O(log n)$ รวม $O(log^2 n)$
 

@@ -15,7 +15,7 @@ Binary search tree (BST) คือ binary tree ที่ทุก node มีค
 
 #figure(
   image("../assets/diagrams/binary-tree.svg", width: 82%),
-  caption: [Binary tree shape used as a basis for binary search trees. Original diagram for this guide.],
+  caption: [ใน BST ทุกค่าฝั่ง L ต้องน้อยกว่า root และทุกค่าฝั่ง R ต้องมากกว่า root],
 )
 
 === Operations

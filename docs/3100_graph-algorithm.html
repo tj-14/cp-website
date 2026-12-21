@@ -323,7 +323,8 @@ class="math inline">2^{31}</span></p>
 1</span> รอบ (shortest path ไม่มี cycle จึงมี edge ไม่เกิน <span
 class="math inline">n - 1</span> เส้น) ใช้ได้แม้มีน้ำหนักติดลบ ถ้ารอบที่ <span
 class="math inline">n</span> ยัง relax ได้อีก แปลว่ามี <strong>negative
-cycle</strong> ที่ไปถึงได้จาก <span class="math inline">s</span></p>
+cycle</strong> ที่ไปถึงได้จาก <span class="math inline">s</span> (ถ้าต้องหา
+negative cycle ที่ใดก็ได้ในกราฟ ให้เริ่มด้วย <code>dist = 0</code> ทุกโหนด)</p>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> Edge <span class="op">{</span> <span class="dt">int</span> u<span class="op">,</span> v<span class="op">;</span> <span class="dt">long</span> <span class="dt">long</span> w<span class="op">;</span> <span class="op">};</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span>Edge<span class="op">&gt;</span> edges<span class="op">;</span></span>
@@ -345,7 +346,7 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb10-1"><a href="#
 <code>k</code> คือระยะสั้นสุดที่ใช้โหนด <span class="math inline">0..k</span>
 เป็นจุดกลางทาง (นี่คือ DP) ต้องวน <code>k</code> เป็น loop นอกสุดเสมอ</p>
 <pre
-class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">// เริ่มต้น: d[i][i] = 0, d[u][v] = w ถ้ามี edge, ที่เหลือ = INF</span></span>
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">// เริ่มต้น: d[i][i] = 0, d[u][v] = w ที่น้อยสุดถ้ามี edge ซ้ำ, ที่เหลือ = INF</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> k <span class="op">&lt;</span> n<span class="op">;</span> k<span class="op">++)</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> n<span class="op">;</span> j<span class="op">++)</span></span>
@@ -476,7 +477,7 @@ class="math inline">2^{j}</span> ของ <code>v</code> แล้วกระ�
 class="math inline">2^{j}</span> ทำให้ตอบแต่ละคำถามได้ใน <span
 class="math inline">O\left( \log n \right)</span></p>
 <pre
-class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> LOG <span class="op">=</span> <span class="dv">17</span><span class="op">;</span>  <span class="co">// 2^17 &gt; 100000</span></span>
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> LOG <span class="op">=</span> <span class="dv">18</span><span class="op">;</span>  <span class="co">// 2^18 &gt; 200000 (n สูงสุดของโจทย์ CSES)</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> up<span class="op">[</span>LOG<span class="op">][</span>N<span class="op">],</span> depth<span class="op">[</span>N<span class="op">];</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> dfs<span class="op">(</span><span class="dt">int</span> u<span class="op">,</span> <span class="dt">int</span> p<span class="op">)</span> <span class="op">{</span></span>

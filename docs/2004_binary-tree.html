@@ -137,11 +137,11 @@ array, linked list, stack และ queue ที่เป็นเชิงเ�
 tree</strong> คือ tree ที่แต่ละ node มีลูกได้ไม่เกินสองตัว เรียกว่า <strong>left
 child</strong> และ <strong>right child</strong></p>
 <figure>
-<p><img alt="Binary tree."
+<p><img alt="Binary tree: L และ R เป็นลูกซ้ายและลูกขวาของ root"
 src="assets/diagrams/binary-tree.svg"
 style="width:82.0%" /></p>
-<figcaption><p>Binary tree. Original diagram for this
-guide.</p></figcaption>
+<figcaption><p>Binary tree: L และ R เป็นลูกซ้ายและลูกขวาของ
+root</p></figcaption>
 </figure>
 <h2 id="คำศัพท์">คำศัพท์<a class="heading-anchor" href="#คำศัพท์" aria-hidden="true" tabindex="-1">#</a></h2>
 <pre><code>       j        &lt;-- root (depth 0)
@@ -213,7 +213,9 @@ class="math inline">i</span> คือ <span class="math inline">2i</span> แ�
 class="math inline">\left\lfloor \frac{i}{2} \right\rfloor</span>
 ไม่ต้องเก็บ pointer เลย (ใช้ใน heap และ segment tree)</p>
 <h2 id="traversal">Traversal<a class="heading-anchor" href="#traversal" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>การเยี่ยมทุก node มีสามแบบหลักตามจังหวะที่ประมวลผล node เทียบกับลูก</p>
+<p>การเยี่ยมทุก node ด้วย recursion มีสามแบบ ต่างกันที่จังหวะประมวลผล node
+เทียบกับลูก (pre = ก่อน, in = ระหว่าง, post = หลัง) ส่วนแบบที่สี่คือ level order
+ไล่ทีละชั้นด้วย queue</p>
 <table>
 <thead>
 <tr>
@@ -270,19 +272,22 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#c
 <p>ทั้งสองฟังก์ชันเยี่ยมทุก node ครั้งเดียว จึงเป็น <span
 class="math inline">O(n)</span></p>
 <h2 id="tree-ทั่วไป-ลูกกี่ตัวก็ได้">Tree ทั่วไป (ลูกกี่ตัวก็ได้)<a class="heading-anchor" href="#tree-ทั่วไป-ลูกกี่ตัวก็ได้" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>ในโจทย์ส่วนใหญ่ tree ไม่จำกัดจำนวนลูก ให้เก็บแบบ adjacency list เหมือนกราฟ แล้ว
-DFS โดยจำ parent ไว้เพื่อไม่เดินย้อนกลับ</p>
+<p>ในโจทย์ส่วนใหญ่ tree ไม่จำกัดจำนวนลูก และให้ edge มาโดยไม่บอกว่าใครเป็น parent
+ให้เก็บแบบ adjacency list เหมือนกราฟ แล้ว DFS โดยจำ parent
+ไว้เพื่อไม่เดินย้อนกลับ</p>
 <pre
-class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> children<span class="op">[</span>N<span class="op">];</span></span>
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> adj<span class="op">[</span>N<span class="op">];</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> sub<span class="op">[</span>N<span class="op">];</span>  <span class="co">// sub[u] = จำนวน node ใน subtree ของ u</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> dfs<span class="op">(</span><span class="dt">int</span> u<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> dfs<span class="op">(</span><span class="dt">int</span> u<span class="op">,</span> <span class="dt">int</span> parent<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  sub<span class="op">[</span>u<span class="op">]</span> <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> v <span class="op">:</span> children<span class="op">[</span>u<span class="op">])</span> <span class="op">{</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    dfs<span class="op">(</span>v<span class="op">);</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    sub<span class="op">[</span>u<span class="op">]</span> <span class="op">+=</span> sub<span class="op">[</span>v<span class="op">];</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> v <span class="op">:</span> adj<span class="op">[</span>u<span class="op">])</span> <span class="op">{</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>v <span class="op">==</span> parent<span class="op">)</span> <span class="cf">continue</span><span class="op">;</span>  <span class="co">// ไม่เดินย้อนกลับ</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    dfs<span class="op">(</span>v<span class="op">,</span> u<span class="op">);</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    sub<span class="op">[</span>u<span class="op">]</span> <span class="op">+=</span> sub<span class="op">[</span>v<span class="op">];</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co">// เรียก dfs(root, 0) เมื่อ node เริ่มที่หมายเลข 1</span></span></code></pre>
 <h2 id="โจทย์ฝึกฝน-practice-problems">โจทย์ฝึกฝน (Practice Problems)<a class="heading-anchor" href="#โจทย์ฝึกฝน-practice-problems" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ลองทำโจทย์เหล่านี้จาก CSES Problem Set เพื่อฝึกใช้ทักษะจากบทนี้
 โดยเริ่มจากโจทย์ที่ง่ายที่สุดก่อน</p>

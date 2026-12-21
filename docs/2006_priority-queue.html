@@ -137,14 +137,15 @@
 ไม่ว่าจะเข้ามาเมื่อไร</p></li>
 <li><p>ถ้า priority เท่ากัน <code>priority_queue</code> ของ STL
 <strong>ไม่รับประกัน</strong> ว่าตัวไหนออกก่อน ถ้าลำดับสำคัญให้ใส่ค่าที่ใช้ตัดสินเพิ่ม เช่น
-เก็บ pair ของ (priority, ลำดับที่เข้า)</p></li>
+เก็บ pair ของ (priority, ลำดับที่เข้า) โดยใน max-heap ให้เก็บลำดับเป็นค่าติดลบ
+เพื่อให้ตัวที่เข้าก่อนออกก่อน</p></li>
 </ul>
 <figure>
-<p><img alt="Priority queue removes the highest-priority item first."
+<p><img alt="B ถูกนำออกก่อน เพราะมี priority สูงสุด (p=8) แม้ไม่ได้เข้ามาก่อน"
 src="assets/diagrams/priority-queue.svg"
 style="width:86.0%" /></p>
-<figcaption><p>Priority queue removes the highest-priority item first.
-Original diagram for this guide.</p></figcaption>
+<figcaption><p>B ถูกนำออกก่อน เพราะมี priority สูงสุด (p=8)
+แม้ไม่ได้เข้ามาก่อน</p></figcaption>
 </figure>
 <h2 id="operations">Operations<a class="heading-anchor" href="#operations" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>

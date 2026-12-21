@@ -237,9 +237,9 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#c
 </tbody>
 </table>
 <p>ถ้าไม่ต้องการลำดับ <code>unordered_set</code> และ
-<code>unordered_map</code> ใช้ hash table (ดูบท Hash Table) เร็วกว่าเฉลี่ย
-<span class="math inline">O(1)</span> แต่ไม่มี <code>lower_bound</code>
-และอาจช้าลงมากถ้าถูกออกแบบ input มาให้ชนกัน</p>
+<code>unordered_map</code> ใช้ hash table (ดูบท Hash Table) ซึ่งเร็วกว่า
+คือเฉลี่ย <span class="math inline">O(1)</span> ต่อครั้ง แต่ไม่มี
+<code>lower_bound</code> และอาจช้าลงมากถ้าถูกออกแบบ input มาให้ชนกัน</p>
 <h2 id="ตัวอย่าง-นับความถี่และหาค่าที่พบบ่อยที่สุด">ตัวอย่าง: นับความถี่และหาค่าที่พบบ่อยที่สุด<a class="heading-anchor" href="#ตัวอย่าง-นับความถี่และหาค่าที่พบบ่อยที่สุด" aria-hidden="true" tabindex="-1">#</a></h2>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span>string<span class="op">&gt;</span> words <span class="op">=</span> <span class="op">{</span><span class="st">&quot;a&quot;</span><span class="op">,</span> <span class="st">&quot;b&quot;</span><span class="op">,</span> <span class="st">&quot;a&quot;</span><span class="op">,</span> <span class="st">&quot;c&quot;</span><span class="op">,</span> <span class="st">&quot;b&quot;</span><span class="op">,</span> <span class="st">&quot;a&quot;</span><span class="op">};</span></span>

@@ -285,8 +285,9 @@ class="math inline">n</span> state และแต่ละ state ลอง <spa
 class="math inline">k</span> เหรียญ</p>
 <h3 id="ย้อนรอยหาเหรียญที่ใช้-backtracking">ย้อนรอยหาเหรียญที่ใช้ (backtracking)<a class="heading-anchor" href="#ย้อนรอยหาเหรียญที่ใช้-backtracking" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>ถ้าโจทย์ถามว่าใช้เหรียญอะไรบ้าง ให้เก็บ <code>pick[i]</code> = เหรียญที่ทำให้
-<code>dp[i]</code> ดีที่สุด แล้วเดินย้อนจาก <span
-class="math inline">n</span></p>
+<code>dp[i]</code> ดีที่สุด แล้วเดินย้อนจาก <span class="math inline">n</span>
+(ทำเฉพาะเมื่อ <code>dp[n]</code> ไม่เป็น <code>INF</code> ไม่เช่นนั้น loop
+จะไม่จบ)</p>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// ใน loop: ถ้า dp[i - c] + 1 &lt; dp[i] ให้ตั้ง dp[i] และ pick[i] = c</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> n<span class="op">;</span> i <span class="op">&gt;</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">-=</span> pick<span class="op">[</span>i<span class="op">])</span> <span class="op">{</span></span>
@@ -301,6 +302,21 @@ dp}\lbrack i\rbrack = \sum_{c \leq i}\text{ dp}\lbrack i -
 c\rbrack</span></p>
 <p>นี่คือโจทย์ CSES Coin Combinations I (อย่าลืม mod <span
 class="math inline">10^{9} + 7</span>)</p>
+<p>แต่ถ้า <strong>ไม่สนลำดับ</strong> คือนับ <span class="math inline">2 +
+3</span> กับ <span class="math inline">3 + 2</span> เป็นวิธีเดียวกัน (Coin
+Combinations II) ให้สลับ loop เอาเหรียญไว้ข้างนอก</p>
+<pre
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">long</span> <span class="dt">long</span><span class="op">&gt;</span> dp<span class="op">(</span>n <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">0</span><span class="op">);</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>dp<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> c <span class="op">:</span> coins<span class="op">)</span> <span class="op">{</span>              <span class="co">// พิจารณาเหรียญทีละชนิด</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> c<span class="op">;</span> i <span class="op">&lt;=</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    dp<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> <span class="op">(</span>dp<span class="op">[</span>i<span class="op">]</span> <span class="op">+</span> dp<span class="op">[</span>i <span class="op">-</span> c<span class="op">])</span> <span class="op">%</span> MOD<span class="op">;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
+<p>เมื่อเหรียญอยู่ loop นอก เหรียญชนิดหลังถูกใส่หลังเหรียญชนิดก่อนเสมอ
+แต่ละชุดเหรียญจึงถูกนับครั้งเดียว เช่น เหรียญ <span class="math inline">\{
+2,3,5\}</span> กับ <span class="math inline">n = 9</span> ได้ 8
+วิธีเมื่อนับลำดับ แต่ได้ 3 วิธีเมื่อไม่สนลำดับ</p>
 <h2 id="longest-increasing-subsequence-lis">Longest Increasing Subsequence (LIS)<a class="heading-anchor" href="#longest-increasing-subsequence-lis" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>ให้ array <span class="math inline">a</span> จงหาความยาวของ
 subsequence ที่เพิ่มขึ้นอย่างเดียว (strictly increasing) ที่ยาวที่สุด Subsequence
@@ -375,13 +391,13 @@ class="math inline">\max\limits_{i}\text{ dp}\lbrack i\rbrack</span>
 ที่ให้ค่าดีที่สุด ใช้ย้อนรอยหา LIS จริง เช่น จาก <span class="math inline">i =
 7</span>: <code>6 ← 3 ← 2 ← 1</code></p>
 <pre
-class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> dp<span class="op">(</span>n<span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> i<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>a<span class="op">[</span>j<span class="op">]</span> <span class="op">&lt;</span> a<span class="op">[</span>i<span class="op">])</span> dp<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> max<span class="op">(</span>dp<span class="op">[</span>i<span class="op">],</span> dp<span class="op">[</span>j<span class="op">]</span> <span class="op">+</span> <span class="dv">1</span><span class="op">);</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="op">*</span>max_element<span class="op">(</span>dp<span class="op">.</span>begin<span class="op">(),</span> dp<span class="op">.</span>end<span class="op">());</span></span></code></pre>
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> dp<span class="op">(</span>n<span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> i<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>a<span class="op">[</span>j<span class="op">]</span> <span class="op">&lt;</span> a<span class="op">[</span>i<span class="op">])</span> dp<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> max<span class="op">(</span>dp<span class="op">[</span>i<span class="op">],</span> dp<span class="op">[</span>j<span class="op">]</span> <span class="op">+</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="op">*</span>max_element<span class="op">(</span>dp<span class="op">.</span>begin<span class="op">(),</span> dp<span class="op">.</span>end<span class="op">());</span></span></code></pre>
 <h3 id="วิธี-o-left-n-log-n-right">วิธี <span class="math inline">O\left( n\log n \right)</span><a class="heading-anchor" href="#วิธี-o-left-n-log-n-right" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>เปลี่ยน state เป็น <code>tail[k]</code> = ค่าสุดท้ายที่
 <strong>น้อยที่สุด</strong> ของ increasing subsequence ที่ยาว <span
@@ -440,13 +456,13 @@ class="math inline">k + 1</span> ยิ่งค่าสุดท้ายน�
 <p>คำตอบคือขนาดของ <code>tail</code> = 4 (ระวัง: <code>tail</code>
 ไม่จำเป็นต้องเป็น LIS จริงเสมอไป)</p>
 <pre
-class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> tail<span class="op">;</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> x <span class="op">:</span> a<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">auto</span> it <span class="op">=</span> lower_bound<span class="op">(</span>tail<span class="op">.</span>begin<span class="op">(),</span> tail<span class="op">.</span>end<span class="op">(),</span> x<span class="op">);</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>it <span class="op">==</span> tail<span class="op">.</span>end<span class="op">())</span> tail<span class="op">.</span>push_back<span class="op">(</span>x<span class="op">);</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span> <span class="op">*</span>it <span class="op">=</span> x<span class="op">;</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> tail<span class="op">.</span>size<span class="op">();</span></span></code></pre>
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> tail<span class="op">;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> x <span class="op">:</span> a<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">auto</span> it <span class="op">=</span> lower_bound<span class="op">(</span>tail<span class="op">.</span>begin<span class="op">(),</span> tail<span class="op">.</span>end<span class="op">(),</span> x<span class="op">);</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>it <span class="op">==</span> tail<span class="op">.</span>end<span class="op">())</span> tail<span class="op">.</span>push_back<span class="op">(</span>x<span class="op">);</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span> <span class="op">*</span>it <span class="op">=</span> x<span class="op">;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> tail<span class="op">.</span>size<span class="op">();</span></span></code></pre>
 <p>ถ้าโจทย์ยอมให้เท่ากันได้ (non-decreasing) ให้เปลี่ยน <code>lower_bound</code>
 เป็น <code>upper_bound</code></p>
 <h2 id="dp-ที่พบบ่อย">DP ที่พบบ่อย<a class="heading-anchor" href="#dp-ที่พบบ่อย" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -590,6 +606,8 @@ Combinations</a></p></li>
 Coins</a></p></li>
 <li><p><a href="https://cses.fi/problemset/task/1635">Coin Combinations
 I</a></p></li>
+<li><p><a href="https://cses.fi/problemset/task/1636">Coin Combinations
+II</a> (ไม่สนลำดับ)</p></li>
 <li><p><a href="https://cses.fi/problemset/task/1637">Removing
 Digits</a></p></li>
 <li><p><a href="https://cses.fi/problemset/task/1145">Increasing

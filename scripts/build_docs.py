@@ -207,7 +207,7 @@ def add_image_alt(fragment: str) -> str:
         if not caption or " alt=" in figure:
             return figure
         text = html.unescape(re.sub(r"<[^>]+>", "", caption.group(1)))
-        text = re.sub(r"\s+", " ", text).replace("Original diagram for this guide.", "").strip()
+        text = re.sub(r"\s+", " ", text).strip()
         return re.sub(r"<img\b", lambda _: f'<img alt="{html.escape(text, quote=True)}"', figure, count=1)
 
     return re.sub(r"<figure\b.*?</figure>", repl, fragment, flags=re.S)

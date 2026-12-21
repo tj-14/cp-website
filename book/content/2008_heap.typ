@@ -15,7 +15,7 @@ Heap *ไม่ได้เรียงทั้งหมด* รู้แค่
 
 #figure(
   image("../assets/diagrams/heap.svg", width: 88%),
-  caption: [Min heap and array representation. Original diagram for this guide.],
+  caption: [Min-heap และการเก็บใน array ทีละชั้นจากซ้ายไปขวา],
 )
 
 === เก็บใน array

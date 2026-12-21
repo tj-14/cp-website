@@ -225,14 +225,20 @@ class="math inline">x</span> แล้ว <span class="math inline">f_{i}(x) =
 \min\limits_{y \leq x}\left( f_{i - 1}(y) + |y - a_{i}| \right)</span>
 ฟังก์ชันนี้เป็น convex และไม่เพิ่มขึ้น จึงเก็บเฉพาะ breakpoint ทางซ้ายใน max-heap</p>
 <ul>
-<li><p>บวก <span class="math inline">|x - a_{i}|</span>: เพิ่ม breakpoint
-ที่ <span class="math inline">a_{i}</span></p></li>
-<li><p>ถ้า breakpoint ขวาสุด (<code>top</code>) มากกว่า <span
-class="math inline">a_{i}</span> ค่าต่ำสุดเพิ่มขึ้น <code>top - a_i</code>
-และการตัดส่วนที่ slope เป็นบวกทิ้ง (ขั้น <span class="math inline">\min</span> บน
-<span class="math inline">y \leq x</span>) คือการ pop <code>top</code>
-ออก</p></li>
+<li><p>บวก <span class="math inline">|x - a_{i}|</span>: slope เปลี่ยนจาก
+<span class="math inline">- 1</span> เป็น <span class="math inline">+
+1</span> ที่ <span class="math inline">a_{i}</span> คือเพิ่มขึ้น 2 จึงใส่
+breakpoint <span class="math inline">a_{i}</span>
+<strong>สองตัว</strong></p></li>
+<li><p>ท่อนขวาสุดจะมี slope <span class="math inline">+ 1</span> ขั้น <span
+class="math inline">\min</span> บน <span class="math inline">y \leq
+x</span> ตัดท่อนนี้ให้แบน คือ pop breakpoint ขวาสุด (<code>top</code>)
+ออกหนึ่งตัว</p></li>
+<li><p>ถ้า <code>top</code> มากกว่า <span class="math inline">a_{i}</span>
+ค่าต่ำสุดเพิ่มขึ้น <code>top - a_i</code></p></li>
 </ul>
+<p>ถ้า <code>top</code> เท่ากับ <span class="math inline">a_{i}</span>
+การใส่สองตัวแล้ว pop หนึ่งตัวเท่ากับใส่ตัวเดียว โค้ดจึงเหลือสั้น ๆ</p>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>priority_queue<span class="op">&lt;</span><span class="dt">long</span> <span class="dt">long</span><span class="op">&gt;</span> pq<span class="op">;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> <span class="dt">long</span> ans <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>

@@ -44,7 +44,7 @@ while (lo < hi) {
 
 ==== ข้อผิดพลาดที่พบบ่อย
 
-- *วนไม่จบ*: ถ้าเขียน `lo = mid` แทน `lo = mid + 1` ช่วงอาจไม่เล็กลงเมื่อเหลือสองตัว
+- *วนไม่จบ*: ถ้าเขียน `lo = mid` แทน `lo = mid + 1` ช่วงจะไม่เล็กลงเมื่อเหลือตัวเดียว (`hi = lo + 1` ทำให้ `mid = lo`)
 - *overflow*: `(lo + hi) / 2` ล้นได้ถ้า `lo + hi` เกินขอบเขต `int` ใช้ `lo + (hi - lo) / 2`
 - *ลืม sort* ก่อน binary search
 - *เข้าถึง `a[n]`*: เมื่อไม่มีคำตอบ `lo` จะเป็น `n` ต้องเช็คก่อนใช้ `a[lo]`
@@ -105,7 +105,7 @@ long long power(long long a, long long n) {
   if (n == 0) return 1;
   long long half = power(a, n / 2);   // n / 2 ปัดลงอยู่แล้วเมื่อ n คี่
   long long res = half * half % MOD;
-  if (n % 2 == 1) res = res * a % MOD;
+  if (n % 2 == 1) res = res * (a % MOD) % MOD;
   return res;
 }
 ```

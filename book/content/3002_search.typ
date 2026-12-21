@@ -51,7 +51,7 @@ void gen() {
 }
 ```
 
-จำนวน permutation คือ $n!$ จึงใช้ได้เฉพาะ $n$ เล็กมาก
+จำนวน permutation คือ $n!$ จึงใช้ได้กับ $n$ ไม่เกินประมาณ 10 ($10! approx 3.6 times 10^6$ แต่ $13! approx 6.2 times 10^9$)
 
 === Backtracking และการตัดกิ่ง (pruning)
 
@@ -145,7 +145,7 @@ long long countSubsets(const vector<long long>& a, long long target) {
   [Permutation brute force], [$O(n!)$], [ต้องลองลำดับทั้งหมด],
   [Backtracking + pruning], [ขึ้นกับการตัดกิ่ง], [มีเงื่อนไขที่ตรวจได้ระหว่างสร้างคำตอบ],
   [BFS บน state], [$O("states" + "transitions")$], [หาจำนวนขั้นน้อยสุด],
-  [Meet in the middle], [$O(2^(n/2))$], [$n$ กลาง ๆ เช่น 30-44],
+  [Meet in the middle], [$O(2^(n/2))$ ต่อครึ่ง], [$n$ กลาง ๆ ประมาณ 30-40],
 )
 
 === ข้อควรระวัง

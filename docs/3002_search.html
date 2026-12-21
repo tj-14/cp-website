@@ -173,8 +173,10 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    used<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre>
-<p>จำนวน permutation คือ <span class="math inline">n!</span> จึงใช้ได้เฉพาะ
-<span class="math inline">n</span> เล็กมาก</p>
+<p>จำนวน permutation คือ <span class="math inline">n!</span> จึงใช้ได้กับ
+<span class="math inline">n</span> ไม่เกินประมาณ 10 (<span
+class="math inline">10! \approx 3.6 \times 10^{6}</span> แต่ <span
+class="math inline">13! \approx 6.2 \times 10^{9}</span>)</p>
 <h2 id="backtracking-และการตัดกิ่ง-pruning">Backtracking และการตัดกิ่ง (pruning)<a class="heading-anchor" href="#backtracking-และการตัดกิ่ง-pruning" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Backtracking คือ recursion ที่ค่อย ๆ สร้างคำตอบทีละส่วน และ
 <strong>ถอยกลับทันที</strong> เมื่อรู้ว่าส่วนที่สร้างมาไปต่อไม่ได้ การตัดกิ่งเร็วเท่าไร
@@ -290,9 +292,9 @@ transitions} \right)</span></td>
 </tr>
 <tr>
 <td>Meet in the middle</td>
-<td><span class="math inline">O\left( 2^{\frac{n}{2}}
-\right)</span></td>
-<td><span class="math inline">n</span> กลาง ๆ เช่น 30-44</td>
+<td><span class="math inline">O\left( 2^{\frac{n}{2}} \right)</span>
+ต่อครึ่ง</td>
+<td><span class="math inline">n</span> กลาง ๆ ประมาณ 30-40</td>
 </tr>
 </tbody>
 </table>

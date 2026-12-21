@@ -60,6 +60,8 @@ factorial(4) = 4 * factorial(3)
 
 ระหว่างนั้น call stack ลึกสุด 4 ชั้น: `factorial(4) → factorial(3) → factorial(2) → factorial(1)`
 
+ระวัง: factorial โตเร็วมาก `int` เก็บได้ถึงแค่ $12!$ และ `long long` เก็บได้ถึง $20!$ โจทย์จึงมักให้ตอบเป็นเศษจากการหารด้วย $10^9 + 7$
+
 === ตัวอย่าง: Fibonacci
 
 $ f(n) = cases(

@@ -182,6 +182,10 @@ class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#c
              = 24</code></pre>
 <p>ระหว่างนั้น call stack ลึกสุด 4 ชั้น:
 <code>factorial(4) → factorial(3) → factorial(2) → factorial(1)</code></p>
+<p>ระวัง: factorial โตเร็วมาก <code>int</code> เก็บได้ถึงแค่ <span
+class="math inline">12!</span> และ <code>long long</code> เก็บได้ถึง <span
+class="math inline">20!</span> โจทย์จึงมักให้ตอบเป็นเศษจากการหารด้วย <span
+class="math inline">10^{9} + 7</span></p>
 <h2 id="ตัวอย่าง-fibonacci">ตัวอย่าง: Fibonacci<a class="heading-anchor" href="#ตัวอย่าง-fibonacci" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><span class="math display">f(n) = \begin{cases}
 n &amp; \text{ if }n \leq 1 \\

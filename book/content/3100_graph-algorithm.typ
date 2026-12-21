@@ -193,7 +193,7 @@ Time complexity $O((n + m) log n)$ ระวังใช้ `long long` เม�
 ==== Bellman-Ford
 
 Relax *ทุก edge* ซ้ำ $n - 1$ รอบ (shortest path ไม่มี cycle จึงมี edge ไม่เกิน $n - 1$ เส้น) ใช้ได้แม้มีน้ำหนักติดลบ
-ถ้ารอบที่ $n$ ยัง relax ได้อีก แปลว่ามี *negative cycle* ที่ไปถึงได้จาก $s$
+ถ้ารอบที่ $n$ ยัง relax ได้อีก แปลว่ามี *negative cycle* ที่ไปถึงได้จาก $s$ (ถ้าต้องหา negative cycle ที่ใดก็ได้ในกราฟ ให้เริ่มด้วย `dist = 0` ทุกโหนด)
 
 ```cpp
 struct Edge { int u, v; long long w; };
@@ -219,7 +219,7 @@ Time complexity $O(n m)$
 หาระยะสั้นสุดของ *ทุกคู่* โหนด `d[i][j]` หลังรอบที่ `k` คือระยะสั้นสุดที่ใช้โหนด $0..k$ เป็นจุดกลางทาง (นี่คือ DP) ต้องวน `k` เป็น loop นอกสุดเสมอ
 
 ```cpp
-// เริ่มต้น: d[i][i] = 0, d[u][v] = w ถ้ามี edge, ที่เหลือ = INF
+// เริ่มต้น: d[i][i] = 0, d[u][v] = w ที่น้อยสุดถ้ามี edge ซ้ำ, ที่เหลือ = INF
 for (int k = 0; k < n; k++)
   for (int i = 0; i < n; i++)
     for (int j = 0; j < n; j++)
@@ -330,7 +330,7 @@ Diameter คือ path ที่ยาวที่สุดในต้นไ�
 LCA ของ $a$ และ $b$ คือบรรพบุรุษร่วมที่ลึกที่สุด ใช้ *binary lifting*: เก็บ `up[j][v]` = บรรพบุรุษชั้นที่ $2^j$ ของ `v` แล้วกระโดดทีละ $2^j$ ทำให้ตอบแต่ละคำถามได้ใน $O(log n)$
 
 ```cpp
-const int LOG = 17;  // 2^17 > 100000
+const int LOG = 18;  // 2^18 > 200000 (n สูงสุดของโจทย์ CSES)
 int up[LOG][N], depth[N];
 
 void dfs(int u, int p) {

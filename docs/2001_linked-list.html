@@ -134,11 +134,10 @@
 <strong>ไม่จำเป็นต้องอยู่ติดกันในหน่วยความจำ</strong> แต่ละ node เก็บข้อมูลและ
 <strong>pointer</strong> ชี้ไปยัง node ถัดไป</p>
 <figure>
-<p><img alt="Singly linked list."
+<p><img alt="Singly linked list ที่มี 3 node"
 src="assets/diagrams/linked-list.svg"
 style="width:86.0%" /></p>
-<figcaption><p>Singly linked list. Original diagram for this
-guide.</p></figcaption>
+<figcaption><p>Singly linked list ที่มี 3 node</p></figcaption>
 </figure>
 <p>จากรูป node แรกเก็บ 12 และชี้ไปที่ node ที่เก็บ 99 ซึ่งชี้ต่อไปที่ 37 และ node
 สุดท้ายชี้ไปที่ <code>nullptr</code> (ไม่มี node ถัดไป) เราจำแค่ตำแหน่งของ node แรก
@@ -164,9 +163,15 @@ guide.</p></figcaption>
 <td><span class="math inline">O(1)</span> แก้ pointer</td>
 </tr>
 <tr>
-<td>แทรก/ลบ ท้าย</td>
+<td>แทรกท้าย</td>
 <td><span class="math inline">O(1)</span> เฉลี่ย</td>
 <td><span class="math inline">O(1)</span> ถ้าเก็บ tail</td>
+</tr>
+<tr>
+<td>ลบท้าย</td>
+<td><span class="math inline">O(1)</span></td>
+<td><span class="math inline">O(1)</span> ถ้าเป็น doubly linked list
+(singly ต้องเดินหาตัวก่อนท้าย <span class="math inline">O(n)</span>)</td>
 </tr>
 <tr>
 <td>หน่วยความจำ</td>

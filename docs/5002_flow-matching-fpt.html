@@ -173,8 +173,10 @@ residual graph (augmenting path) ให้ส่ง flow เพิ่มตา�
 <li><p><strong>Dinic</strong>: BFS แบ่ง vertex เป็นชั้นตามระยะจาก <span
 class="math inline">s</span> แล้ว DFS ส่ง flow เฉพาะ edge ที่ไปชั้นถัดไปจนตัน
 (blocking flow) ได้ <span class="math inline">O\left( V^{2}E
-\right)</span> และเร็วกว่านั้นมากในทางปฏิบัติ บนกราฟที่ capacity เป็น 1 ทั้งหมดได้
-<span class="math inline">O\left( E\sqrt{V} \right)</span></p></li>
+\right)</span> และเร็วกว่านั้นมากในทางปฏิบัติ ถ้า capacity เป็น 1 ทั้งหมดได้ <span
+class="math inline">O\left( E\sqrt{E} \right)</span> และบนกราฟของ
+bipartite matching ได้ <span class="math inline">O\left( E\sqrt{V}
+\right)</span></p></li>
 </ul>
 <pre
 class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> Edge <span class="op">{</span> <span class="dt">int</span> to<span class="op">;</span> <span class="dt">long</span> <span class="dt">long</span> cap<span class="op">;</span> <span class="op">};</span></span>
