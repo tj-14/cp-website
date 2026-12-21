@@ -126,7 +126,7 @@
 
   // Thai line breaking may otherwise start a line with ")" or "ๆ".
   show regex("[\u{0e00}-\u{0e7f}]\)"): it => it.text.first() + sym.wj + ")"
-  show " ๆ": "\u{2060}\u{a0}\u{2060}ๆ"
+  show regex("(เรื่อย|ง่าย|ต่าง|อื่น|ตรง|เล็ก|นาน|บ่อย|แคบ|ซ้ำ|จริง|ใหม่|ใหญ่|ใด|ต้น|ต่อ|สั้น|กลาง|ใกล้) ๆ"): box
 
   show link: set text(fill: accent)
   set list(indent: 0.4em, body-indent: 0.6em, spacing: 0.85em, marker: text(fill: accent, "•"))
