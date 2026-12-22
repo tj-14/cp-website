@@ -1,0 +1,41 @@
+This repository uses two licenses.
+
+1. Content: CC BY-NC-SA 4.0
+
+The lessons, diagrams and PDF book are licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License.
+
+Copyright (c) 2023-2026 ทศพร แสงจ้า
+Source: https://tossatree.com/cp-website/
+Summary: https://creativecommons.org/licenses/by-nc-sa/4.0/
+Full text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+2. Code: MIT License
+
+Code, including the code snippets in the lessons, the interactive widgets, the
+stylesheet, and the build scripts and tests, is licensed under the MIT License.
+
+Copyright (c) 2023-2026 ทศพร แสงจ้า
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Third-party material
+
+Linked slides, problems, articles and other external resources are not covered
+by these licenses and belong to their respective owners.
